@@ -171,7 +171,6 @@ export const routes: Routes = [
           },
         ],
       },
-      // Hier fehlen noch: posts, pages, navmenu, settings
     ],
   },
   { path: "**", redirectTo: "blog" },
