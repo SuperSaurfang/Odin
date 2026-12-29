@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { UserService } from 'src/app/core/services';
 import { Router, RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -10,8 +10,13 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     imports: [RouterLink, FontAwesomeModule]
 })
 export class ApplicationBarComponent implements OnInit {
+  private userService = inject(UserService);
+  private route = inject(Router);
 
-  constructor(private userService: UserService, private route: Router) { }
+  
+
+
+  
 
   public isAdmin = false;
   public showStartpageLink = false;

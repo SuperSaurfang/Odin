@@ -1,11 +1,11 @@
 <app-collapsible-content-box>
   <content-box-header>
-    <p>Gefundende Tags: {{tagList?.length}}</p>
+    <p>Gefundende Tags: {{tagList()?.length}}</p>
   </content-box-header>
 
   <content-box-body>
     <div class="tag-list-container">
-      @for (tag of tagList; track tag) {
+      @for (tag of tagList(); track tag) {
         <div class="tag-list-item">
           <div class="tag-list-icon">
             <fa-icon [icon]="['fas', 'tag']"></fa-icon>

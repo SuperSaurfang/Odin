@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RestBase } from 'src/app/core/baseClass';
 import { HttpClient, HttpHeaders,  } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -12,8 +12,12 @@ import { map, catchError } from 'rxjs/operators';
 
 @Injectable()
 export class RestPostsService extends RestBase {
+  private httpClient = inject(HttpClient);
 
-  constructor(private httpClient: HttpClient) {
+  
+
+
+  constructor() {
     super('dashboard/blog');
   }
 

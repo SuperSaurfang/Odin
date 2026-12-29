@@ -22,7 +22,7 @@ export class FooterComponent implements OnInit {
   public html5 = faHtml5;
   public copyright = faCopyright;
 
-  constructor() { }
+  
 
   ngOnInit() {
   }

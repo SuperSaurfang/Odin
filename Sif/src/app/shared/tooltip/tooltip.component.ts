@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, input } from '@angular/core';
 import { NgClass } from '@angular/common';
 
 export type Position = 'left' | 'right' | 'top' | 'bottom' | 'topLeft';
@@ -11,22 +11,20 @@ export type Position = 'left' | 'right' | 'top' | 'bottom' | 'topLeft';
 })
 export class TooltipComponent implements OnInit {
 
-  @Input()
-  public position: Position = 'bottom';
+  public readonly position = input<Position>('bottom');
 
-  @Input()
-  public triggerElement: HTMLElement;
+  public readonly triggerElement = input<HTMLElement>(undefined);
 
   public isShown = false;
 
-  constructor() { }
+  
 
   ngOnInit() {
-    this.triggerElement.addEventListener('mouseover', () => {
+    this.triggerElement().addEventListener('mouseover', () => {
       this.isShown = true;
     })
 
-    this.triggerElement.addEventListener('mouseleave', () => {
+    this.triggerElement().addEventListener('mouseleave', () => {
       this.isShown = false;
     })
   }

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '../../services';
 import { ChangeResponse, Comment, CommentStatus, Status } from 'src/app/core';
 import { CommentFilterService } from '../../services/comment-filter/comment-filter.service';
@@ -20,6 +20,10 @@ import { MenuContentDirective } from '../../../../shared/menu/directives/menu-co
     imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, NgClass, MenuComponent, MenuContentDirective]
 })
 export class DashboardCommentsListComponent implements OnInit, OnDestroy {
+  private commentService = inject(RestCommentService);
+  private filterService = inject(CommentFilterService);
+  private notificationService = inject(NotificationService);
+
 
   public comments: Comment[] = [];
 
@@ -37,9 +41,9 @@ export class DashboardCommentsListComponent implements OnInit, OnDestroy {
 
   private filterSubscription: Subscription;
 
-  constructor(private commentService: RestCommentService,
-    private filterService: CommentFilterService,
-    private notificationService: NotificationService) { }
+  
+
+  
 
   ngOnDestroy(): void {
     this.filterSubscription.unsubscribe();

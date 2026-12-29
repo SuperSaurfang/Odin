@@ -7,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DashboardBlogSettingsComponent implements OnInit {
 
-  constructor() { }
+  
 
   ngOnInit() {
   }

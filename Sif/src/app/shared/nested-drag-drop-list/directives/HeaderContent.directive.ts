@@ -6,6 +6,6 @@ import { Directive } from '@angular/core';
 })
 export class HeaderContentDirective {
 
-  constructor() { }
+  
 
 }

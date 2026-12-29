@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Tag } from 'src/app/core';
@@ -13,6 +13,9 @@ const DEFAULT_EDITING_INDEX = -1;
     styleUrls: ['./dashboard-post-tag-editor.component.scss']
 })
 export class DashboardPostTagEditorComponent implements OnInit, OnDestroy {
+  private tagService = inject(TagService);
+  private formBuilder = inject(FormBuilder);
+
 
   public tagList: Tag[] = [];
   public currentEditing = DEFAULT_EDITING_INDEX;
@@ -25,7 +28,9 @@ export class DashboardPostTagEditorComponent implements OnInit, OnDestroy {
   private restoreValue: string;
   private subscription: Subscription;
 
-  constructor(private tagService: TagService, private formBuilder: FormBuilder) { }
+  
+
+  
 
   ngOnDestroy() {
     this.subscription.unsubscribe();

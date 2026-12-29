@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, Subject } from 'rxjs';
 import { RestService } from '../rest/rest.service';
@@ -16,10 +16,15 @@ const DEFAULF_SEARCH_REQUEST: SearchRequest = {
 
 @Injectable()
 export class SearchService {
+  private router = inject(Router);
+  private restService = inject(RestService);
+
   private searchRequest = DEFAULF_SEARCH_REQUEST;
   private searchResultSubject: Subject<SearchResult> = new Subject<SearchResult>();
 
-  constructor(private router: Router, private restService: RestService) { }
+  
+
+  
 
   /**
    * Search initialization with search term and redirect to search result view

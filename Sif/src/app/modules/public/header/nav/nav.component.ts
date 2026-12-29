@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RestService } from 'src/app/core/services';
 import { NavMenu } from 'src/app/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -11,10 +11,14 @@ import { NgClass } from '@angular/common';
     imports: [RouterLink, RouterLinkActive, NgClass]
 })
 export class NavComponent implements OnInit {
+  private restService = inject(RestService);
+
 
   public isHover = false;
   public navMenu: NavMenu[] = [];
-  constructor(private restService: RestService) {
+
+  
+  constructor() {
 
   }
 

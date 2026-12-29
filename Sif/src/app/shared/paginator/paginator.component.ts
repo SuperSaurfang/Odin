@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit, input, output } from '@angular/core';
 import { Paging } from 'src/app/core/models/paging';
 
 export enum PageChangeType {
@@ -21,20 +21,18 @@ export interface PageChangeEvent {
 })
 export class PaginatorComponent implements OnInit {
 
-  @Input()
-  public paging: Paging = new Paging();
+  public readonly paging = input<Paging>(new Paging());
 
-  @Output()
-  public pageChange: EventEmitter<PageChangeEvent> = new EventEmitter<PageChangeEvent>();
+  public readonly pageChange = output<PageChangeEvent>();
 
-  constructor() { }
+  
 
   ngOnInit() {
   }
 
 
   public firstPage() {
-    const firstPage = this.paging.totalPages / this.paging.totalPages;
+    const firstPage = this.paging().totalPages / this.paging().totalPages;
     this.pageChange.emit({
       page: firstPage,
       type: PageChangeType.FirstPage
@@ -43,16 +41,17 @@ export class PaginatorComponent implements OnInit {
 
   public lastPage() {
     this.pageChange.emit({
-      page: this.paging.totalPages,
+      page: this.paging().totalPages,
       type: PageChangeType.LastPage
     })
   }
 
   public goPage(page: number) {
-    if(page === this.paging.currentPage) return;
+    const paging = this.paging();
+    if(page === paging.currentPage) return;
 
     var type = PageChangeType.PreviousPage;
-    if(page > this.paging.currentPage) {
+    if(page > paging.currentPage) {
       type = PageChangeType.NextPage;
     }
 
@@ -64,7 +63,7 @@ export class PaginatorComponent implements OnInit {
 
   public get pageIterator() {
     const pageNumbers: number[] = [];
-    for (let index = 0; index < this.paging.totalPages; index++) {
+    for (let index = 0; index < this.paging().totalPages; index++) {
       const page = index + 1;
       if(this.validatePageNumber(page)){
         pageNumbers.push(page);
@@ -79,22 +78,23 @@ export class PaginatorComponent implements OnInit {
     const TWO = 2;
     let validPageNumber = 0;
     
-    if(this.paging.currentPage === ONE) {
-      validPageNumber = this.paging.currentPage + TWO;
+    const paging = this.paging();
+    if(paging.currentPage === ONE) {
+      validPageNumber = paging.currentPage + TWO;
       if(page <= validPageNumber) {
         return true;
       }
     }
 
-    if(this.paging.currentPage === this.paging.totalPages) {
-      validPageNumber = this.paging.totalPages - TWO;
+    if(paging.currentPage === paging.totalPages) {
+      validPageNumber = paging.totalPages - TWO;
       if(page >= validPageNumber) {
         return true;
       }
     }
 
-    const previousPage = this.paging.currentPage - ONE;
-    const nextPage = this.paging.currentPage + ONE;
-    return previousPage === page || page === this.paging.currentPage || nextPage === page;
+    const previousPage = paging.currentPage - ONE;
+    const nextPage = paging.currentPage + ONE;
+    return previousPage === page || page === paging.currentPage || nextPage === page;
   }
 }

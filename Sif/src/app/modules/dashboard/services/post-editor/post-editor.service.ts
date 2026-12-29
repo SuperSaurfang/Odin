@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { ArticleTag, Category, ChangeResponse, Status, StatusResponseType, Tag, User } from 'src/app/core';
 import { ArticleEditorService } from 'src/app/core/baseClass';
@@ -7,11 +7,17 @@ import { RestPostsService } from '../rest-posts/rest-posts.service';
 
 @Injectable()
 export class PostEditorService extends ArticleEditorService {
+  private restService = inject(RestPostsService);
+
 
   private categoriesSubject: Subject<Category[]> = new Subject<Category[]>();
   private tagListSubject: Subject<Tag[]> = new Subject<Tag[]>();
 
-  constructor(private restService: RestPostsService, notificationService: NotificationService) {
+  
+
+  constructor() {
+    const notificationService = inject(NotificationService);
+
     super(notificationService);
   }
 

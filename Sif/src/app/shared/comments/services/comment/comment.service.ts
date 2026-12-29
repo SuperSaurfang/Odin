@@ -1,15 +1,19 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RestService } from 'src/app/core/services';
 import { Comment, StatusResponseType } from 'src/app/core/models';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
 @Injectable()
 export class CommentService {
+  private restService = inject(RestService);
+
 
   private commentIdSubject: BehaviorSubject<number> = new BehaviorSubject<number>(null);
   private commentsSubject: BehaviorSubject<Comment[]> = new BehaviorSubject<Comment[]>([]);
 
-  constructor(private restService: RestService) {}
+  
+
+  constructor() {}
 
 
   public loadComments(articleId: number): Observable<Comment[]> {

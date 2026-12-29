@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Article, Category, NavMenu } from 'src/app/core';
 import { NavmenuService, RestNavmenuService } from '../services';
 import { Validators, FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -15,9 +15,13 @@ import { DashboardNavmenuEntryComponent } from './dashboard-navmenu-entry/dashbo
     imports: [FormsModule, ReactiveFormsModule, NgClass, NestedDragDropListComponent, DashboardNavmenuEntryComponent]
 })
 export class DashboardNavmenuEditorComponent implements OnInit {
+  private restNavmenuService = inject(RestNavmenuService);
+  private navMenuService = inject(NavmenuService);
 
-  constructor(private restNavmenuService: RestNavmenuService,
-    private navMenuService: NavmenuService) {
+  
+
+
+  constructor() {
   }
 
   public articles: Article[] = [];

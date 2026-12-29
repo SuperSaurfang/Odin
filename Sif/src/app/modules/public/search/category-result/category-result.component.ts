@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, input } from '@angular/core';
 import { Category } from 'src/app/core';
 import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '../../../../shared/collapsible-content-box/collapsible-content-box.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -13,10 +13,9 @@ import { RouterLink } from '@angular/router';
 export class CategoryResultComponent implements OnInit {
 
 
-  @Input()
-  public categoryList: Category[] = [];
+  public readonly categoryList = input<Category[]>([]);
 
-  constructor() { }
+  
 
   ngOnInit() {
   }

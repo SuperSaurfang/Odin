@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RestBase } from 'src/app/core/baseClass';
 import { HttpClient } from '@angular/common/http';
 import { Article, StatusResponse, StatusResponseType } from 'src/app/core';
@@ -7,8 +7,12 @@ import { catchError, map } from 'rxjs/operators';
 
 @Injectable()
 export class RestPageService extends RestBase {
+  protected httpClient = inject(HttpClient);
 
-  constructor(protected httpClient: HttpClient) {
+  
+
+
+  constructor() {
     super('dashboard/page');
   }
 

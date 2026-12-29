@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { UserService } from 'src/app/core/services';
 import { AuthService } from '@auth0/auth0-angular';
 import { User } from 'src/app/core';
@@ -11,8 +11,12 @@ import { RouterLink } from '@angular/router';
     imports: [RouterLink]
 })
 export class SideBarMetaComponent implements OnInit {
+  private userService = inject(UserService);
 
-  constructor(private userService: UserService) {
+  
+
+
+  constructor() {
 
   }
 

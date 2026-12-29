@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, input, inject } from '@angular/core';
 import { NavMenu } from 'src/app/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NavmenuService } from '../../services';
@@ -12,9 +12,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     imports: [CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody, FormsModule, ReactiveFormsModule, FontAwesomeModule]
 })
 export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
+  private navMenuService = inject(NavmenuService);
 
-  @Input()
-  navMenuEntry: NavMenu;
+
+  readonly navMenuEntry = input<NavMenu>(undefined);
 
   public parentSelectionList: NavMenu[] = [];
 
@@ -26,7 +27,9 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
     selectedParent: new FormControl(0)
   });
 
-  constructor( private navMenuService: NavmenuService) {
+  
+
+  constructor() {
 
   }
 
@@ -37,46 +40,46 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   }
 
   private setFormValue() {
-    const displayText = '' || this.navMenuEntry.displayText;
+    const displayText = '' || this.navMenuEntry().displayText;
     this.navMenuForm.controls['displayText'].setValue(displayText);
 
-    const parentId = this.navMenuEntry.parentId;
+    const parentId = this.navMenuEntry().parentId;
     this.navMenuForm.controls['selectedParent'].setValue(parentId);
   }
 
 
   ngOnInit() {
-    this.navMenuService.getNavMenuChildren(this.navMenuEntry.navmenuId).subscribe(children => {
+    this.navMenuService.getNavMenuChildren(this.navMenuEntry().navmenuId).subscribe(children => {
       this.children = children;
     });
-    this.navMenuService.getNavMenuParent(this.navMenuEntry.navmenuId).subscribe(list => {
+    this.navMenuService.getNavMenuParent(this.navMenuEntry().navmenuId).subscribe(list => {
       this.parentSelectionList = list;
     });
   }
 
   public saveChanges() {
-    this.navMenuService.updateNavMenuEntry(this.navMenuEntry);
+    this.navMenuService.updateNavMenuEntry(this.navMenuEntry());
   }
 
   public deleteEntry() {
-    this.navMenuService.deleteNavMenuEnty(this.navMenuEntry.navmenuId);
+    this.navMenuService.deleteNavMenuEnty(this.navMenuEntry().navmenuId);
   }
 
   public abortEdit() {
-    this.navMenuService.abortEdit(this.navMenuEntry.navmenuId);
+    this.navMenuService.abortEdit(this.navMenuEntry().navmenuId);
   }
 
   public removeParent() {
-    this.navMenuService.removeParent(this.navMenuEntry.navmenuId);
+    this.navMenuService.removeParent(this.navMenuEntry().navmenuId);
   }
 
   public setParent() {
     const parentId = this.navMenuForm.controls['selectedParent'].value;
-    this.navMenuService.setParent(this.navMenuEntry.navmenuId, parentId);
+    this.navMenuService.setParent(this.navMenuEntry().navmenuId, parentId);
   }
 
   public onDisplayTextChange(event: any) {
-    this.navMenuEntry.displayText = event.target.value;
+    this.navMenuEntry().displayText = event.target.value;
   }
 
 

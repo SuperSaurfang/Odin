@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { faEdit, faSave, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -12,6 +12,9 @@ const DEFAULT_EDITING_INDEX = -1;
     styleUrls: ['./dashboard-post-category-editor.component.scss']
 })
 export class DashboardPostCategoryEditorComponent implements OnInit, OnDestroy {
+  private categoryService = inject(CategoryService);
+  private formBuilder = inject(FormBuilder);
+
 
   public editIcon = faEdit;
   public trashIcon = faTrash;
@@ -32,8 +35,9 @@ export class DashboardPostCategoryEditorComponent implements OnInit, OnDestroy {
   private restoreValue: string;
   private subscription: Subscription;
 
-  constructor(private categoryService: CategoryService,
-    private formBuilder: FormBuilder) { }
+  
+
+  
 
   public get selectParentCategoryList(): Category[] {
     const categories = [...this.categoryList];

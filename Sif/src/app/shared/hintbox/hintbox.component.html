@@ -1,15 +1,15 @@
 <div class="hintbox-container"
-  [ngClass]="{'info': hintType === 'info', 'ok': hintType === 'ok', 'warn': hintType === 'warn', 'danger': hintType === 'danger'}">
-  @if (hintType === 'ok') {
+  [ngClass]="{'info': hintType() === 'info', 'ok': hintType() === 'ok', 'warn': hintType() === 'warn', 'danger': hintType() === 'danger'}">
+  @if (hintType() === 'ok') {
     <fa-icon [icon]="['fas', 'check']"></fa-icon>
   }
-  @if (hintType === 'warn') {
+  @if (hintType() === 'warn') {
     <fa-icon [icon]="['fas', 'exclamation-triangle']"></fa-icon>
   }
-  @if (hintType === 'danger') {
+  @if (hintType() === 'danger') {
     <fa-icon [icon]="['fas', 'exclamation-circle']"></fa-icon>
   }
-  @if (hintType === 'info') {
+  @if (hintType() === 'info') {
     <fa-icon [icon]="['fas', 'info']"></fa-icon>
   }
   <div>

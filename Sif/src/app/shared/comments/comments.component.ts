@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, input, inject } from '@angular/core';
 import { Comment } from 'src/app/core';
 import { CommentService } from './services';
 import { CommentComponent } from './comment/comment.component';
@@ -11,19 +11,23 @@ import { CommentFormComponent } from './comment-form/comment-form.component';
     imports: [CommentComponent, CommentFormComponent]
 })
 export class CommentsComponent implements OnChanges {
+  private commentService = inject(CommentService);
 
-  @Input()
-  public articleId: number;
+
+  public readonly articleId = input<number>(undefined);
 
   public isNotAnswer = true;
 
   public comments: Comment[] = [];
 
-  constructor(private commentService: CommentService) { }
+  
+
+  
 
   ngOnChanges(changes: SimpleChanges) {
-    if (this.articleId) {
-      this.commentService.loadComments(this.articleId).subscribe(comments => {
+    const articleId = this.articleId();
+    if (articleId) {
+      this.commentService.loadComments(articleId).subscribe(comments => {
         this.comments = comments;
       });
       this.commentService.isAnswerTo().subscribe(id => {

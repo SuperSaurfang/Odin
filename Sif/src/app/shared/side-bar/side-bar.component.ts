@@ -10,7 +10,7 @@ import { SideBarMetaComponent } from './side-bar-meta/side-bar-meta.component';
 })
 export class SideBarComponent implements OnInit {
 
-  constructor() { }
+  
 
   ngOnInit() {
   }

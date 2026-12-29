@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, output } from '@angular/core';
 import { ArticleStatus } from 'src/app/core';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -32,19 +32,16 @@ export class ListFilterEvent {
 })
 export class ListActionBarComponent implements OnInit {
 
-  constructor() { }
+  
 
   public selectedAction: ArticleStatus;
   public listAction: ListFilterModel = new ListFilterModel();
 
-  @Output()
-  public ListFilterUpdate = new EventEmitter<ListFilterEvent>();
+  public readonly ListFilterUpdate = output<ListFilterEvent>();
 
-  @Output()
-  public ExecuteAction = new EventEmitter<ArticleStatus>();
+  public readonly ExecuteAction = output<ArticleStatus>();
 
-  @Output()
-  public ClearTrash = new EventEmitter();
+  public readonly ClearTrash = output();
 
   ngOnInit() {
   }

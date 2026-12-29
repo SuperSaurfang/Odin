@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Category } from 'src/app/core';
 import { ArticleEditorService } from 'src/app/core/baseClass';
@@ -13,6 +13,9 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     imports: [FormsModule, FontAwesomeModule]
 })
 export class CategorySettingComponent implements OnInit, OnDestroy {
+  private categoryService = inject(CategoryService);
+  private articleEditor = inject(ArticleEditorService);
+
 
   public categories: Category[] = [];
   public selectedCategory: string;
@@ -22,8 +25,9 @@ export class CategorySettingComponent implements OnInit, OnDestroy {
   // easier to manage the subscriptions as list
   private subscriptions: Subscription[] = [];
 
-  constructor(private categoryService: CategoryService,
-    private articleEditor: ArticleEditorService) {
+  
+
+  constructor() {
   }
 
   ngOnDestroy(): void {

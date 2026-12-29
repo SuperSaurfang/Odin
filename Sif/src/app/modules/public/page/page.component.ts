@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Article } from 'src/app/core';
 import { RestService } from 'src/app/core/services';
@@ -11,9 +11,14 @@ import { ArticleContentRendererComponent } from '../shared-public-modules/articl
     imports: [ArticleContentRendererComponent]
 })
 export class PageComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private restService = inject(RestService);
+
   public article: Article;
 
-  constructor(private route: ActivatedRoute, private restService: RestService) { }
+  
+
+  
 
   ngOnInit() {
     this.route.params.subscribe(params => {

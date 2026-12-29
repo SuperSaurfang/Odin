@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, OnChanges, SimpleChanges, inject } from '@angular/core';
 import { ListFilterEvent, FilterType } from '../../shared-dashboard-modules/list-action-bar/list-action-bar.component';
 import { ArticleFilterService } from '../../services/article-filter/article-filter.service';
 import { Article, ArticleStatus, ChangeResponse } from 'src/app/core';
@@ -12,8 +12,13 @@ import { DateFilter } from 'src/app/core/baseClass';
     styleUrls: ['./dashboard-pages-list.component.scss']
 })
 export class DashboardPagesListComponent implements OnInit, OnChanges {
+  private articleFilter = inject(ArticleFilterService);
+  private restService = inject(RestPageService);
 
-  constructor(private articleFilter: ArticleFilterService, private restService: RestPageService) { }
+  
+
+
+  
 
 
   public isIndeterminete = false;

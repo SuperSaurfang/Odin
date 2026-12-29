@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -17,6 +17,11 @@ import { ImageUploadService } from 'src/app/core/services/image-upload/image-upl
     styleUrls: ['./dashboard-post-editor.component.scss']
 })
 export class DashboardPostEditorComponent implements OnInit, OnDestroy {
+  private route = inject(ActivatedRoute);
+  private userService = inject(UserService);
+  private articleService = inject(ArticleEditorService);
+  private imageUploadService = inject(ImageUploadService);
+
   public title = '';
   public editor = ClassicEditor;
 
@@ -27,10 +32,9 @@ export class DashboardPostEditorComponent implements OnInit, OnDestroy {
 
   private subscriptions: Subscription[] = [];
 
-  constructor(private route: ActivatedRoute,
-    private userService: UserService,
-    private articleService: ArticleEditorService,
-    private imageUploadService: ImageUploadService) {
+  
+
+  constructor() {
   }
 
   ngOnDestroy(): void {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, input, inject } from '@angular/core';
 import { faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 import { Article } from 'src/app/core';
@@ -19,6 +19,8 @@ type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' 
     imports: [FontAwesomeModule, NgClass, FormsModule, ToggleSwitchComponent, CategorySettingComponent, TagSettingComponent]
 })
 export class ArticleSettingComponent implements OnInit, OnDestroy {
+  private articleEditor = inject(ArticleEditorService);
+
 
   public isSettingOpen = true;
   public iconStatus = faAngleUp.iconName;
@@ -27,16 +29,15 @@ export class ArticleSettingComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription;
 
-  constructor(private articleEditor: ArticleEditorService) { }
+  
 
-  @Input()
-  public type: SettingType;
+  
 
-  @Input()
-  public name: string;
+  public readonly type = input<SettingType>(undefined);
 
-  @Input()
-  public label: string;
+  public readonly name = input<string>(undefined);
+
+  public readonly label = input<string>(undefined);
 
   ngOnDestroy(): void {
     if (this.subscription) {
@@ -47,7 +48,7 @@ export class ArticleSettingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.subscription = this.articleEditor.getArticle().subscribe(article => {
       this.article = article;
-      if (this.type === 'createDate' && this.displayedDate === undefined) {
+      if (this.type() === 'createDate' && this.displayedDate === undefined) {
         this.displayedDate = this.parseDate(article.creationDate);
       }
     });
@@ -67,7 +68,7 @@ export class ArticleSettingComponent implements OnInit, OnDestroy {
   }
 
   public updateToggle() {
-    switch (this.type) {
+    switch (this.type()) {
       case 'allowComments':
         this.articleEditor.updateCommentsEnabled(this.article.hasCommentsEnabled);
         break;

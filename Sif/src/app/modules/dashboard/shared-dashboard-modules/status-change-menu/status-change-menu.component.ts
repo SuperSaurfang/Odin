@@ -13,7 +13,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 })
 export class StatusChangeMenuComponent implements OnInit {
 
-  constructor() { }
+  
 
   @Input()
   public isOpen = true;

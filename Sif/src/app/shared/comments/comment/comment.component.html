@@ -8,18 +8,18 @@
         </fa-stack>
       }
       @if (isUser) {
-        <img [src]="comment?.user.picture" class="user-profile-picture-small">
+        <img [src]="comment()?.user.picture" class="user-profile-picture-small">
       }
       <span>{{userName}} schreibt:</span>
     </div>
     <div>
       <fa-icon class="comment-actionline-smallspace" [icon]="['fas', 'calendar-day']"></fa-icon>
       <span>
-        {{comment?.creationDate.toLocaleDateString()}} um {{comment?.creationDate.toLocaleTimeString()}}
+        {{comment()?.creationDate.toLocaleDateString()}} um {{comment()?.creationDate.toLocaleTimeString()}}
       </span>
     </div>
   </div>
-  <p>{{comment?.commentText}}</p>
+  <p>{{comment()?.commentText}}</p>
   <div class="comment-footer">
     <button (click)="onShowCommentForm()" title="Antworten" class="comment-actionline-space btn btn-light">
       <fa-icon [icon]="['fas', 'share']"></fa-icon>
@@ -34,12 +34,12 @@
     }
   </div>
 </div>
-@if (comment?.replies && comment?.replies.length > 0 || isAnswerTo) {
+@if (comment()?.replies && comment()?.replies.length > 0 || isAnswerTo) {
   <div class="comment-answer-container">
     @if (isAnswerTo) {
-      <app-comment-form [articleId]="comment?.articleId" [commentId]="comment?.commentId"></app-comment-form>
+      <app-comment-form [articleId]="comment()?.articleId" [commentId]="comment()?.commentId"></app-comment-form>
     }
-    @for (reply of comment?.replies; track reply) {
+    @for (reply of comment()?.replies; track reply) {
       <app-comment [comment]="reply"></app-comment>
     }
   </div>

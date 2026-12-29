@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ArticleEditorService, Tag } from 'src/app/core';
 import { TagService } from '../../../services';
@@ -12,14 +12,18 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     imports: [FormsModule, FontAwesomeModule]
 })
 export class TagSettingComponent implements OnInit, OnDestroy {
+  private tagService = inject(TagService);
+  private articleEditor = inject(ArticleEditorService);
+
   public selectedTag: string;
   public tagList: Tag[] = [];
   public connectedTagList: Tag[] = [];
 
   private subscriptions: Subscription[] = [];
 
-  constructor(private tagService: TagService,
-    private articleEditor: ArticleEditorService) { }
+  
+
+  
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => {

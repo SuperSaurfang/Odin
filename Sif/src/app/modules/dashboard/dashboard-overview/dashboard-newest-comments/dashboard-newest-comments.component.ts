@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '../../services';
 import { ChangeResponse, Comment, CommentStatus, Status } from '../../../../core/models';
 import { map, take } from 'rxjs';
@@ -17,10 +17,15 @@ import { CommentStatusPipe } from 'src/app/core/pipes/comment-status/comment-sta
     imports: [FontAwesomeModule, NgClass, TooltipComponent, MenuComponent, MenuContentDirective, DatePipe, CommentStatusPipe]
 })
 export class DashboardNewestCommentsComponent implements OnInit {
+  private commentService = inject(RestCommentService);
+  private notificationService = inject(NotificationService);
+
 
   public comments: Comment[] = [];
   public statusmenuopen = -1;
-  constructor(private commentService: RestCommentService, private notificationService: NotificationService) { }
+
+  
+  
 
   ngOnInit() {
     this.commentService.getCommentList().pipe(

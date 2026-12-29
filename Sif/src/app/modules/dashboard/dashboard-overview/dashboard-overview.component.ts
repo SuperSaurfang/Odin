@@ -17,7 +17,7 @@ import { DashboardItemDirective } from '../../../core/directive/dashboard-item.d
 export class DashboardOverviewComponent implements OnInit {
   
 
-  constructor() { }
+  
 
   public config: GridsterConfig
 

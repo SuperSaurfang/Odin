@@ -28,7 +28,7 @@ export class CollapsibleContentBoxComponent implements OnInit {
   public isOpen = false;
   public currentAngleIcon = faAngleDown.iconName;
   public currentTooltip = SHOW;
-  constructor() { }
+  
 
   
   ngOnInit() {

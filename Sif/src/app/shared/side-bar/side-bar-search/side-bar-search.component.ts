@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { SearchService } from 'src/app/core/services/search/search.service';
 import { FormsModule } from '@angular/forms';
 
@@ -9,9 +9,13 @@ import { FormsModule } from '@angular/forms';
     imports: [FormsModule]
 })
 export class SideBarSearchComponent implements OnInit {
+  private searchService = inject(SearchService);
+
 
   public term = '';
-  constructor(private searchService: SearchService) { }
+
+  
+  
 
   ngOnInit() {
   }

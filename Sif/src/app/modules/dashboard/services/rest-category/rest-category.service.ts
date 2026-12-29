@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Category, StatusResponse, StatusResponseType } from 'src/app/core';
@@ -7,8 +7,12 @@ import { RestBase } from 'src/app/core/baseClass';
 
 @Injectable()
 export class RestCategoryService extends RestBase {
+  private httpClient = inject(HttpClient);
 
-  constructor(private httpClient: HttpClient) {
+  
+
+
+  constructor() {
     super('dashboard/category');
   }
 

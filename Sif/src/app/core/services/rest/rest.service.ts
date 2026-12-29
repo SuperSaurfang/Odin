@@ -1,4 +1,4 @@
-import { Injectable} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -18,8 +18,12 @@ import { RestBase } from '../../baseClass';
 
 @Injectable()
 export class RestService extends RestBase {
+  protected httpClient = inject(HttpClient);
 
-  constructor(protected httpClient: HttpClient) {
+  
+
+
+  constructor() {
     super('public');
   }
 

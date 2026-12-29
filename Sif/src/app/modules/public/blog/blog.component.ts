@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Article, Paging } from 'src/app/core/models';
 import { RestService } from 'src/app/core/services/rest/rest.service';
 import { PageChangeEvent } from 'src/app/shared/paginator';
@@ -13,6 +13,8 @@ import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
     imports: [ArticleContentRendererComponent, PaginatorComponent, SideBarComponent]
 })
 export class BlogComponent implements OnInit {
+  private restService = inject(RestService);
+
   public articles: Article[] = [];
   public paging: Paging = {
     currentPage: 1,
@@ -20,7 +22,9 @@ export class BlogComponent implements OnInit {
     totalPages: 1,
   }
 
-  constructor(private restService: RestService) { }
+  
+
+  
 
   ngOnInit() {
     this.loadArticles()

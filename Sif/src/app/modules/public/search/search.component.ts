@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { SearchRequest, SearchResult } from 'src/app/core';
@@ -17,6 +17,9 @@ import { TagResultComponent } from './tag-result/tag-result.component';
     imports: [CollapsibleContentBoxComponent, ContentBoxHeader, FontAwesomeModule, ContentBoxBody, FormsModule, ReactiveFormsModule, CheckboxComponent, ArticleResultComponent, CategoryResultComponent, TagResultComponent]
 })
 export class SearchComponent implements OnInit, OnDestroy {
+  private searchService = inject(SearchService);
+  private formBuilder = inject(FormBuilder);
+
   public searchRequest: SearchRequest = new SearchRequest();
 
   public searchForm = this.formBuilder.group({
@@ -33,7 +36,9 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription;
 
-  constructor(private searchService: SearchService, private formBuilder: FormBuilder) { }
+  
+
+  
 
   ngOnInit() {
     this.searchRequest = this.searchService.getSearchRequest();

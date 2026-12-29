@@ -1,10 +1,10 @@
 <app-collapsible-content-box>
   <content-box-header>
-    <p>Gefundende Artikel: {{articles?.length}}</p>
+    <p>Gefundende Artikel: {{articles()?.length}}</p>
   </content-box-header>
 
   <content-box-body>
-    @for (article of articles; track article) {
+    @for (article of articles(); track article) {
       <div class="article-result-container">
         <h1>{{article.title}}</h1>
         <div class="article-info">

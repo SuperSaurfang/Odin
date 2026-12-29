@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, input, output } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
@@ -10,18 +10,15 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 })
 export class MenuComponent {
 
-  @Input()
-  public menuTitle = 'Mein Menu';
+  public readonly menuTitle = input('Mein Menu');
 
-  @Input()
-  public isOpen: boolean;
+  public readonly isOpen = input<boolean>(undefined);
   
-  @Output()
-  public close = new EventEmitter<boolean>();
+  public readonly close = output<boolean>();
 
   public onClose() {
     this.isOpen = false;
-    this.close.emit(this.isOpen);
+    this.close.emit(this.isOpen());
   }
 
 }

@@ -1,11 +1,11 @@
 <app-collapsible-content-box>
   <content-box-header>
-    <p>Gefundende Kategorien: {{categoryList?.length}}</p>
+    <p>Gefundende Kategorien: {{categoryList()?.length}}</p>
   </content-box-header>
 
   <content-box-body>
     <div class="category-list-container">
-      @for (category of categoryList; track category) {
+      @for (category of categoryList(); track category) {
         <div class="category-list-item">
           <div class="category-list-icon">
             <fa-icon [icon]="['fas', 'folder']"></fa-icon>

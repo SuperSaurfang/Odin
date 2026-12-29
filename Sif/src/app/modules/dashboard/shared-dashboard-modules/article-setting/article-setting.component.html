@@ -1,12 +1,12 @@
 <div class="setting-container">
   <div class="setting-header" (click)="openStatusSettings()">
-    <span>{{name}}</span>
+    <span>{{name()}}</span>
     <span>
       <fa-icon [icon]="['fas', iconStatus]"></fa-icon>
     </span>
   </div>
   <div class="setting-body" [ngClass]="{'open': isSettingOpen === true}">
-    @if (type === 'status') {
+    @if (type() === 'status') {
       <div>
         <select [(ngModel)]="article.status" (ngModelChange)="updateStatus()" class="mr-1">
           <option value="public">Öffentlich</option>
@@ -19,22 +19,22 @@
       </div>
     }
 
-    @if (type === 'allowComments') {
-      <app-toggle-switch [(isToggleOn)]="article.hasCommentsEnabled" (isToggleOnChange)="updateToggle()" [label]="label"></app-toggle-switch>
+    @if (type() === 'allowComments') {
+      <app-toggle-switch [(isToggleOn)]="article.hasCommentsEnabled" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
     }
-    @if (type === 'showDateAuthor') {
-      <app-toggle-switch [(isToggleOn)]="article.hasDateAuthorEnabled" (isToggleOnChange)="updateToggle()" [label]="label"></app-toggle-switch>
+    @if (type() === 'showDateAuthor') {
+      <app-toggle-switch [(isToggleOn)]="article.hasDateAuthorEnabled" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
     }
 
-    @if (type === 'createDate') {
+    @if (type() === 'createDate') {
       <input type="date" [(ngModel)]="displayedDate" (ngModelChange)="updateCreationDate()">
     }
 
-    @if (type === 'category') {
+    @if (type() === 'category') {
       <app-category-setting></app-category-setting>
     }
 
-    @if (type === 'tag') {
+    @if (type() === 'tag') {
       <app-tag-setting></app-tag-setting>
     }
   </div>

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, input, inject } from '@angular/core';
 import { FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Comment, User } from 'src/app/core';
 import { UserService } from 'src/app/core/services';
@@ -13,12 +13,13 @@ import { HintboxComponent } from '../../hintbox/hintbox.component';
     imports: [FormsModule, HintboxComponent, ReactiveFormsModule]
 })
 export class CommentFormComponent implements OnInit {
+  private commentService = inject(CommentService);
+  private userService = inject(UserService);
 
-  @Input()
-  public articleId: number;
 
-  @Input()
-  public commentId: number = null;
+  public readonly articleId = input<number>(undefined);
+
+  public readonly commentId = input<number>(null);
 
   public isAuthenticated = false;
   public user: User = null;
@@ -26,9 +27,9 @@ export class CommentFormComponent implements OnInit {
 
   public comment = new FormControl('', Validators.required)
 
-  constructor(
-    private commentService: CommentService, 
-    private userService: UserService) { }
+  
+
+  
 
   ngOnInit() {
     this.userService.getUser().subscribe(user => {
@@ -60,8 +61,8 @@ export class CommentFormComponent implements OnInit {
     }
 
     const comment: Comment = {
-      articleId: this.articleId,
-      answerOfId: this.commentId,
+      articleId: this.articleId(),
+      answerOfId: this.commentId(),
       commentText: this.comment.value,
       creationDate: new Date(Date.now()),
       userId: this.isAuthenticated && this.user ? this.user.sub : 'guest'

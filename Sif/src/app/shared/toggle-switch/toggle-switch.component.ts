@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, OnChanges, SimpleChanges, input, output } from '@angular/core';
 import { faToggleOff, faToggleOn } from '@fortawesome/free-solid-svg-icons';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -12,24 +12,21 @@ import { NgClass } from '@angular/common';
 })
 export class ToggleSwitchComponent implements OnInit, OnChanges {
 
-  constructor() { }
+  
   
   public currentIcon = faToggleOff.iconName;
 
-  @Input()
-  public isToggleOn = false;
+  public readonly isToggleOn = input(false);
 
-  @Input()
-  public label: string = 'none'
+  public readonly label = input<string>('none');
 
-  @Output()
-  public isToggleOnChange = new EventEmitter<boolean>();
+  public readonly isToggleOnChange = output<boolean>();
 
   ngOnInit() {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.isToggleOn) {
+    if(this.isToggleOn()) {
       this.currentIcon = faToggleOn.iconName;
     }
   }
