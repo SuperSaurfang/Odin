@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -13,25 +13,28 @@ import { ImageUploadService } from 'src/app/core/services/image-upload/image-upl
 
 
 @Component({
-  selector: 'app-dashboard-pages-editor',
-  templateUrl: './dashboard-pages-editor.component.html',
-  styleUrls: ['./dashboard-pages-editor.component.scss']
+    selector: 'app-dashboard-pages-editor',
+    templateUrl: './dashboard-pages-editor.component.html',
+    styleUrls: ['./dashboard-pages-editor.component.scss']
 })
 export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
+  private activatedRoute = inject(ActivatedRoute);
+  private userService = inject(UserService);
+  private articleEditor = inject(ArticleEditorService);
+  private imageUploadService = inject(ImageUploadService);
+
   public title = '';
   public editor = ClassicEditor;
 
   public isSaved = false;
 
-  @ViewChild('pageEditor')
-  public pageEditor: CKEditorComponent;
+  public readonly pageEditor = viewChild<CKEditorComponent>('pageEditor');
 
   private subscriptions: Subscription[] = [];
 
-  constructor(private activatedRoute: ActivatedRoute,
-    private userService: UserService,
-    private articleEditor: ArticleEditorService,
-    private imageUploadService: ImageUploadService) { }
+  
+
+  
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => {
@@ -44,7 +47,7 @@ export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
       this.title = article.title;
 
       if (article.articleText) {
-        this.pageEditor.editorInstance.setData(article.articleText);
+        this.pageEditor().editorInstance.setData(article.articleText);
       }
     }));
 

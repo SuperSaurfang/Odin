@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -12,25 +12,28 @@ import { ImageUploadAdapter } from 'src/app/core/adapters/upload-adapter';
 import { ImageUploadService } from 'src/app/core/services/image-upload/image-upload.service';
 
 @Component({
-  selector: 'app-dashboard-post-editor',
-  templateUrl: './dashboard-post-editor.component.html',
-  styleUrls: ['./dashboard-post-editor.component.scss']
+    selector: 'app-dashboard-post-editor',
+    templateUrl: './dashboard-post-editor.component.html',
+    styleUrls: ['./dashboard-post-editor.component.scss']
 })
 export class DashboardPostEditorComponent implements OnInit, OnDestroy {
+  private route = inject(ActivatedRoute);
+  private userService = inject(UserService);
+  private articleService = inject(ArticleEditorService);
+  private imageUploadService = inject(ImageUploadService);
+
   public title = '';
   public editor = ClassicEditor;
 
   public isSaved = false;
 
-  @ViewChild('blogEditor')
-  public blogEditor: CKEditorComponent;
+  public readonly blogEditor = viewChild<CKEditorComponent>('blogEditor');
 
   private subscriptions: Subscription[] = [];
 
-  constructor(private route: ActivatedRoute,
-    private userService: UserService,
-    private articleService: ArticleEditorService,
-    private imageUploadService: ImageUploadService) {
+  
+
+  constructor() {
   }
 
   ngOnDestroy(): void {
@@ -45,7 +48,7 @@ export class DashboardPostEditorComponent implements OnInit, OnDestroy {
       this.title = article.title;
 
       if (article.articleText) {
-        this.blogEditor.editorInstance.setData(article.articleText);
+        this.blogEditor().editorInstance.setData(article.articleText);
       }
     }));
 

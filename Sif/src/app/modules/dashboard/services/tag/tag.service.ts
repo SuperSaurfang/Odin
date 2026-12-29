@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { ChangeResponse, Notification, Status, StatusResponseType, Tag } from 'src/app/core';
 import { NotificationService } from '../notification/notification.service';
@@ -6,11 +6,15 @@ import { RestTagService } from '../rest-tag/rest-tag.service';
 
 @Injectable()
 export class TagService {
+  private restService = inject(RestTagService);
+  private notificationService = inject(NotificationService);
+
 
   private tagList: Tag[] = [];
   private tagListSubject = new Subject<Tag[]>();
-  constructor(private restService: RestTagService,
-    private notificationService: NotificationService) { }
+
+  
+  
 
   public getTagList(): Observable<Tag[]> {
     this.restService.getTagList().subscribe(tagList => {

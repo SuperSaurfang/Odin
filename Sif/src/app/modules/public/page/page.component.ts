@@ -1,17 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Article } from 'src/app/core';
 import { RestService } from 'src/app/core/services';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
 
 @Component({
-  selector: 'app-page',
-  templateUrl: './page.component.html',
-  styleUrls: ['./page.component.scss']
+    selector: 'app-page',
+    templateUrl: './page.component.html',
+    styleUrls: ['./page.component.scss'],
+    imports: [ArticleContentRendererComponent]
 })
 export class PageComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private restService = inject(RestService);
+
   public article: Article;
 
-  constructor(private route: ActivatedRoute, private restService: RestService) { }
+  
+
+  
 
   ngOnInit() {
     this.route.params.subscribe(params => {

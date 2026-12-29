@@ -1,7 +1,0 @@
-<label>
-  <input [(ngModel)]="isToggleOn" (click)="toggle($event)" type="checkbox">
-  <fa-icon [ngClass]="{'ok-text': isToggleOn}" [icon]="['fas', currentIcon]" size="2x"></fa-icon>
-  <span class="first-span">{{label}}: </span>
-  <span *ngIf="isToggleOn">An</span>
-  <span *ngIf="!isToggleOn">Aus</span>
-</label>

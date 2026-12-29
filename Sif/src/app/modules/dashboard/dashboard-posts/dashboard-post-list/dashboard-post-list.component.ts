@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Article, ArticleStatus, ChangeResponse, Status } from 'src/app/core';
 
 import { ArticleFilterService, RestPostsService } from '../../services';
@@ -8,15 +8,19 @@ import { DateFilter } from 'src/app/core/baseClass';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-post-list',
-  templateUrl: './dashboard-post-list.component.html',
-  styleUrls: ['./dashboard-post-list.component.scss']
+    selector: 'app-dashboard-post-list',
+    templateUrl: './dashboard-post-list.component.html',
+    styleUrls: ['./dashboard-post-list.component.scss']
 })
 export class DashboardPostListComponent implements OnInit {
+  private restService = inject(RestPostsService);
+  private articleFilter = inject(ArticleFilterService);
+  private notificationService = inject(NotificationService);
 
-  constructor(private restService: RestPostsService,
-    private articleFilter: ArticleFilterService,
-    private notificationService: NotificationService) { }
+  
+
+
+  
 
   public articles: Article[] = [];
   public isAllSelected = false;

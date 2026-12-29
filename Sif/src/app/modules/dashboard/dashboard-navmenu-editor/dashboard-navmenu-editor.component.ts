@@ -1,19 +1,27 @@
-import { Component, OnInit } from '@angular/core';
-import { Article, Category, NavMenu } from 'src/app/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { Article, Category, NavMenu } from '../../../core/models';
 import { NavmenuService, RestNavmenuService } from '../services';
-import { Validators, FormGroup, FormControl } from '@angular/forms';
+import { Validators, FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { createNavMenuLink, MenuType } from './navmenu-factory';
-import { NestedDragDropDatasource } from 'src/app/shared-modules/nested-drag-drop-list/nested-drag-drop-datasource';
+import { NestedDragDropDatasource } from '../../../shared/nested-drag-drop-list/nested-drag-drop-datasource';
+import { NgClass } from '@angular/common';
+import { NestedDragDropListComponent } from '../../../shared/nested-drag-drop-list/nested-drag-drop-list.component';
+import { DashboardNavmenuEntryComponent } from './dashboard-navmenu-entry/dashboard-navmenu-entry.component';
 
 @Component({
-  selector: 'app-dashboard-navmenu-editor',
-  templateUrl: './dashboard-navmenu-editor.component.html',
-  styleUrls: ['./dashboard-navmenu-editor.component.scss']
+    selector: 'app-dashboard-navmenu-editor',
+    templateUrl: './dashboard-navmenu-editor.component.html',
+    styleUrls: ['./dashboard-navmenu-editor.component.scss'],
+    imports: [FormsModule, ReactiveFormsModule, NgClass, NestedDragDropListComponent, DashboardNavmenuEntryComponent]
 })
 export class DashboardNavmenuEditorComponent implements OnInit {
+  private restNavmenuService = inject(RestNavmenuService);
+  private navMenuService = inject(NavmenuService);
 
-  constructor(private restNavmenuService: RestNavmenuService,
-    private navMenuService: NavmenuService) {
+  
+
+
+  constructor() {
   }
 
   public articles: Article[] = [];

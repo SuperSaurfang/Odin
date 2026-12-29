@@ -1,14 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Article, Paging } from 'src/app/core/models';
 import { RestService } from 'src/app/core/services/rest/rest.service';
-import { PageChangeEvent } from 'src/app/shared-modules/paginator';
+import { PageChangeEvent } from 'src/app/shared/paginator';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { PaginatorComponent } from '../../../shared/paginator/paginator.component';
+import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
 
 @Component({
-  selector: 'app-blog',
-  templateUrl: './blog.component.html',
-  styleUrls: ['./blog.component.scss']
+    selector: 'app-blog',
+    templateUrl: './blog.component.html',
+    styleUrls: ['./blog.component.scss'],
+    imports: [ArticleContentRendererComponent, PaginatorComponent, SideBarComponent]
 })
 export class BlogComponent implements OnInit {
+  private restService = inject(RestService);
+
   public articles: Article[] = [];
   public paging: Paging = {
     currentPage: 1,
@@ -16,7 +22,9 @@ export class BlogComponent implements OnInit {
     totalPages: 1,
   }
 
-  constructor(private restService: RestService) { }
+  
+
+  
 
   ngOnInit() {
     this.loadArticles()

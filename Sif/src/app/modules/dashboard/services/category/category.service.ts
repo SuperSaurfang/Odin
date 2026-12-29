@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { Category, ChangeResponse, Notification, Status, StatusResponseType } from 'src/app/core';
 import { NotificationService } from '../notification/notification.service';
@@ -6,11 +6,15 @@ import { RestCategoryService } from '../rest-category/rest-category.service';
 
 @Injectable()
 export class CategoryService {
+  private restService = inject(RestCategoryService);
+  private notificationService = inject(NotificationService);
+
 
   private categories: Category[] = [];
   private categoryList = new Subject<Category[]>();
-  constructor(private restService: RestCategoryService,
-    private notificationService: NotificationService) { }
+
+  
+  
 
 
   public getCategoryList(): Observable<Category[]> {

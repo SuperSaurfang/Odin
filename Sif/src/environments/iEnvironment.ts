@@ -1,8 +1,8 @@
-import * as authConfig from 'auth_config.json';
+import authConfig from '../../auth_config.json';
 
 export const AUTH_CONFIG = authConfig;
 
-export interface IEnvironemnt {
+export type Environemnt = {
   auth0: {
     domain: string;
     clientId: string,

@@ -1,0 +1,24 @@
+<h2>Meta</h2>
+<div class="profile-container mb-2">
+  @if (user && isAuthenticated) {
+    <div class="profile-info mb-2">
+      <img class="user-profile-picture" [src]="user.picture">
+      <div class="ml-2">
+        <div>Hallo, {{user.name}}</div>
+        <div>Profil verwalten</div>
+        <div>Letzter Login: {{user.updatedAt}}</div>
+      </div>
+    </div>
+  }
+  @if (isAuthenticated) {
+    <button class="btn btn-primary" (click)="logout()">Logout</button>
+  }
+  @if (!isAuthenticated) {
+    <button class="btn btn-primary" (click)="login()">Login</button>
+  }
+</div>
+@if (isAdmin()) {
+  <a [routerLink]="['/dashboard']">Website Administration</a>
+}
+
+

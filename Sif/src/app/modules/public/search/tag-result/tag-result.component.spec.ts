@@ -11,8 +11,8 @@ describe('TagResultComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ TagResultComponent ]
-    })
+    imports: [TagResultComponent]
+})
     .compileComponents();
   }));
 

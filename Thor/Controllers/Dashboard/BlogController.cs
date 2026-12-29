@@ -7,6 +7,8 @@ using Thor.Extensions;
 using Thor.DatabaseProvider.Services.Api;
 using Microsoft.AspNetCore.Authorization;
 using Thor.Models.Dto.Responses;
+using Thor.Models.Mapping;
+using System.Linq;
 
 namespace Thor.Controllers.Dashboard
 {
@@ -14,11 +16,11 @@ namespace Thor.Controllers.Dashboard
   [Route("api/dashboard/[controller]")]
   public class BlogController : ControllerBase
   {
-    private readonly IThorBlogService blogService;
+    private readonly IThorArticleRepository blogService;
 
-    private readonly IRestClientService restClient;
+    private readonly IOAuthService restClient;
 
-    public BlogController(IThorBlogService blogService, IRestClientService restClient)
+    public BlogController(IThorArticleRepository blogService, IOAuthService restClient)
     {
       this.blogService = blogService;
       this.restClient = restClient;
@@ -33,13 +35,14 @@ namespace Thor.Controllers.Dashboard
       {
         return BadRequest("Title cannot be null");
       }
-      var result = await blogService.GetArticle(title);
+      var result = await blogService.GetBlogArticle(title);
       if (result == null)
       {
         return InternalError();
       }
-      result.User = await restClient.MapUserIdToUser(result);
-      return Ok(result);
+      var article = result.ToArticleDto();
+      article.User = await restClient.MapUserIdToUser(article);
+      return Ok(article);
     }
 
     /// <summary>
@@ -51,13 +54,15 @@ namespace Thor.Controllers.Dashboard
     [Authorize("author")]
     public async Task<ActionResult<IEnumerable<Article>>> GetAllArticles()
     {
-      var result = await blogService.GetArticles();
-      if (result == null)
+      var query = blogService.GetArticles();
+      if (query == null)
       {
         return InternalError();
       }
-      await restClient.MapUserIdToUser(result);
-      return Ok(result);
+      var filtered = query.Where(x => x.IsBlog);
+      var articles = filtered.ToArticleDto();
+      await restClient.MapUserIdToUser(articles);
+      return Ok(articles);
     }
 
     /// <summary>
@@ -75,8 +80,8 @@ namespace Thor.Controllers.Dashboard
         return BadRequest("the article id cannot be zero.");
       }
 
-      var response = await blogService.UpdateArticle(article);
-      return Ok(response);
+      var result = await blogService.UpdateArticle(article.ToBlogArticleDb());
+      return Ok(result.ToUpdateResponse());
     }
 
     /// <summary>
@@ -94,81 +99,80 @@ namespace Thor.Controllers.Dashboard
         return BadRequest("UserId cannot be zero");
       }
 
-      var response = await blogService.CreateArticle(article);
-      return Ok(response);
+      var statusResponse = await blogService.CreateArticle(article.ToBlogArticleDb());    
+      return Ok(statusResponse.ToCreateResponse());
     }
 
     /// <summary>
     /// Delete the given blog post completly
     /// </summary>
-    /// <param name="id">The id of the blogpost to delete</param>
     /// <returns></returns>
     [Produces("application/json")]
     [HttpDelete]
     [Authorize("author")]
     public async Task<ActionResult<StatusResponse<IEnumerable<Article>>>> DeleteBlogArticle()
     {
-      var response = await blogService.DeleteArticles();
-      return Ok(response);
+        var status = await blogService.DeleteBlogArticles();
+        return Ok(status.ToDeleteResponse());
     }
 
     [Produces("application/json")]
     [HttpPost]
-    [Route("Category")]
+    [Route("Category/{id}")]
     [Authorize("author")]
-    public async Task<ActionResult<StatusResponse<ArticleCategory>>> AddCategoryToBlogPost(ArticleCategory articleCategory)
+    public async Task<ActionResult<StatusResponse<Article>>> AddCategoryToBlogPost(Category category, int id)
     {
-      if(articleCategory is null)
+      if(category is null)
       {
         return BadRequest("Cannot be null.");
       }
-      var response = await blogService.AddCategory(articleCategory);
-      return Ok(response);
+      var response = await blogService.AddCategory(category.ToCategoryDb(), id);
+      return Ok(response.ToCreateResponse());
     }
 
     [Produces("application/json")]
     [HttpDelete]
-    [Route("Category")]
+    [Route("Category/{id}")]
     [Authorize("author")]
-    public async Task<ActionResult<StatusResponse<IEnumerable<ArticleCategory>>>> RemoveCategoryFromBlogPost(ArticleCategory articleCategory)
+    public async Task<ActionResult<StatusResponse<Article>>> RemoveCategoryFromBlogPost(Category category, int id)
     {
-      if(articleCategory is null)
+      if(category is null)
       {
         return BadRequest("Cannot be null.");
       }
 
-      var response = await blogService.RemoveCategory(articleCategory);
-      return Ok(response);
+      var response = await blogService.RemoveCategory(category.ToCategoryDb(), id);
+      return Ok(response.ToDeleteResponse());
     }
 
     [Produces("application/json")]
     [HttpPost]
-    [Route("Tag")]
+    [Route("Tag/{id}")]
     [Authorize("author")]
-    public async Task<ActionResult<StatusResponse<ArticleTag>>> AddTagToBlogPost(ArticleTag articleTag)
+    public async Task<ActionResult<StatusResponse<Article>>> AddTagToBlogPost(Tag tag, int id)
     {
-      if(articleTag is null)
+      if(tag is null)
       {
         return BadRequest("Cannot be null");
       }
 
-      var response = await blogService.AddTag(articleTag);
-      return Ok(response);
+      var response = await blogService.AddTag(tag.ToTagDb(), id);
+      return Ok(response.ToCreateResponse());
     }
 
     [Produces("application/json")]
     [HttpDelete]
     [Route("Tag")]
     [Authorize("author")]
-    public async Task<ActionResult<StatusResponse<IEnumerable<ArticleTag>>>> RemoveTagFromBlogPost(ArticleTag articleTag)
+    public async Task<ActionResult<StatusResponse<Article>>> RemoveTagFromBlogPost(Tag tag, int id)
     {
-      if(articleTag is null)
+      if(tag is null)
       {
         return BadRequest("Cannot be null");
       }
 
-      var response = await blogService.RemoveTag(articleTag);
-      return Ok(response);
+      var response = await blogService.RemoveTag(tag.ToTagDb(), id);
+      return Ok(response.ToDeleteResponse());
     }
 
     private ObjectResult InternalError(string message = "Internal Server Error")

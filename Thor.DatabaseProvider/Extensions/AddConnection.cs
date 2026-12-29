@@ -5,6 +5,7 @@ using Thor.DatabaseProvider.Context;
 using Thor.DatabaseProvider.Services.Api;
 using Thor.DatabaseProvider.Services.Implementations;
 using Thor.Models.Config;
+using Microsoft.EntityFrameworkCore;
 
 namespace Thor.DatabaseProvider.Extensions
 {
@@ -21,16 +22,17 @@ namespace Thor.DatabaseProvider.Extensions
       {
         case "mariadb":
         case "maria":
-          services.AddDbContext<ThorContext>();
+          services.AddDbContext<ThorContext>(options => 
+          {
+            var connectionString = config.ConnectionSettings.GetMariaConnectionString();
+            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+          });
 
-          services.AddTransient<IThorBlogService, DefaultBlogService>();
-          services.AddTransient<IThorCategoryService, DefaultCategoryService>();
-          services.AddTransient<IThorCommentService, DefaultCommentService>();
-          services.AddTransient<IThorNavmenuService, DefaultNavmenuService>();
-          services.AddTransient<IThorPageService, DefaultPageService>();
-          services.AddTransient<IThorPublicService, DefaultPublicService>();
-          services.AddTransient<IThorTagService, DefaultTagService>();
-          services.AddTransient<IThorSearchService, DefaultSearchService>();
+          services.AddTransient<IThorArticleRepository, DefaultArticleRepository>();
+          services.AddTransient<IThorCategoryRepository, DefaultCategoryRepository>();
+          services.AddTransient<IThorCommentRepository, DefaultCommentRepository>();
+          services.AddTransient<IThorNavmenuRepository, DefaultNavmenuRepository>();
+          services.AddTransient<IThorTagRepository, DefaultTagRepository>();
           break;
         case "mongo":
         case "mongodb":

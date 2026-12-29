@@ -31,7 +31,6 @@ export class CommentFilterService extends FilterBase<Comment> {
       filtered = filtered.filter(comment =>
         comment.user.nickname.includes(this.currentFilter.searchTerm)
         || comment.commentText.includes(this.currentFilter.searchTerm)
-        || comment.articleTitle.includes(this.currentFilter.searchTerm)
         );
     }
     this.filteredObject.next(filtered);

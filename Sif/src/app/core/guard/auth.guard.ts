@@ -1,11 +1,16 @@
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { UserService } from '../services';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable()
-export class AuthGuard implements CanActivate {
+export class AuthGuard  {
+  private router = inject(Router);
+  private userService = inject(UserService);
 
-  constructor(private router: Router, private userService: UserService) {}
+  
+
+
+  constructor() {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     const hasPermission = this.userService.hasUserPermission(route.data.roles);

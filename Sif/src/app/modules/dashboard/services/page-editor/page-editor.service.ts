@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { Category, ChangeResponse, Status, StatusResponseType, Tag, User } from 'src/app/core';
 import { ArticleEditorService } from 'src/app/core/baseClass';
@@ -7,8 +7,14 @@ import { RestPageService } from '../rest-page/rest-page.service';
 
 @Injectable()
 export class PageEditorService extends ArticleEditorService {
+  private restService = inject(RestPageService);
 
-  constructor(private restService: RestPageService, notficationService: NotificationService) {
+  
+
+
+  constructor() {
+    const notficationService = inject(NotificationService);
+
     super(notficationService);
   }
 

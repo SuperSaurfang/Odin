@@ -11,8 +11,8 @@ describe('DashboardNavmenuEntryComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardNavmenuEntryComponent ]
-    })
+    imports: [DashboardNavmenuEntryComponent]
+})
     .compileComponents();
   }));
 

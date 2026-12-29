@@ -1,6 +1,6 @@
-import { IEnvironemnt, AUTH_CONFIG } from './iEnvironment';
+import { Environemnt, AUTH_CONFIG } from './iEnvironment';
 
-export const environment: IEnvironemnt  = {
+export const environment: Environemnt  = {
   auth0: {
     domain: AUTH_CONFIG.domain,
     clientId: AUTH_CONFIG.clientId,

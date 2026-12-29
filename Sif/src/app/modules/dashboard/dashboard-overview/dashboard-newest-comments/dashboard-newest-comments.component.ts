@@ -1,18 +1,31 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '../../services';
-import { Comment, CommentStatus } from '../../../../core/models';
+import { ChangeResponse, Comment, CommentStatus, Status } from '../../../../core/models';
 import { map, take } from 'rxjs';
+import { NotificationService } from '../../services/notification/notification.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { NgClass, DatePipe } from '@angular/common';
+import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
+import { MenuComponent } from '../../../../shared/menu/menu.component';
+import { MenuContentDirective } from '../../../../shared/menu/directives/menu-content.directive';
+import { CommentStatusPipe } from 'src/app/core/pipes/comment-status/comment-status.pipe';
 
 @Component({
-  selector: 'app-dashboard-newest-comments',
-  templateUrl: './dashboard-newest-comments.component.html',
-  styleUrls: ['./dashboard-newest-comments.component.scss']
+    selector: 'app-dashboard-newest-comments',
+    templateUrl: './dashboard-newest-comments.component.html',
+    styleUrls: ['./dashboard-newest-comments.component.scss'],
+    imports: [FontAwesomeModule, NgClass, TooltipComponent, MenuComponent, MenuContentDirective, DatePipe, CommentStatusPipe]
 })
 export class DashboardNewestCommentsComponent implements OnInit {
+  private commentService = inject(RestCommentService);
+  private notificationService = inject(NotificationService);
+
 
   public comments: Comment[] = [];
   public statusmenuopen = -1;
-  constructor(private commentService: RestCommentService) { }
+
+  
+  
 
   ngOnInit() {
     this.commentService.getCommentList().pipe(
@@ -42,10 +55,31 @@ export class DashboardNewestCommentsComponent implements OnInit {
   updateStatus(index: number, status: CommentStatus): void {
     this.comments[index].status = status;
     this.onClose();
+    this.commentService.putComment(this.comments[index]).subscribe(response => {
+      switch (response.change) {
+        case ChangeResponse.Change:
+          this.pushNotification('Der Status wurde aktualisiert.', Status.Ok);
+          break;
+        case ChangeResponse.Error:
+          this.pushNotification('Fehler beim aktualisieren des Status.', Status.Error);
+          break;
+        case ChangeResponse.NoChange:
+          this.pushNotification('Der Status konnte nicht aktualisiert werden.', Status.Info);
+          break;
+      }
+    });
   }
 
   private sortByDate(a: Comment, b: Comment) {
     return b.creationDate.getTime() - a.creationDate.getTime();
+  }
+
+  private pushNotification(message: string, status: Status) {
+    this.notificationService.pushNotification({
+      date: new Date(Date.now()),
+      message: message,
+      status: status
+    });
   }
 
 }

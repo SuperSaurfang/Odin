@@ -1,22 +1,28 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, input, inject } from '@angular/core';
 import { Article } from 'src/app/core';
 import { UserService } from 'src/app/core/services';
+import { RouterLink } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { KeepHtmlPipe } from 'src/app/core/pipes';
 
 type ArticleType = 'blog' | 'page';
 
 @Component({
-  selector: 'app-article-content-renderer',
-  templateUrl: './article-content-renderer.component.html',
-  styleUrls: ['./article-content-renderer.component.scss']
+    selector: 'app-article-content-renderer',
+    templateUrl: './article-content-renderer.component.html',
+    styleUrls: ['./article-content-renderer.component.scss'],
+    imports: [RouterLink, FontAwesomeModule, KeepHtmlPipe]
 })
 export class ArticleContentRendererComponent implements OnInit {
-  @Input()
-  public article: Article;
+  private userService = inject(UserService);
 
-  @Input()
-  public articleType: ArticleType = 'blog';
+  public readonly article = input<Article>(undefined);
 
-  constructor(private userService: UserService) { }
+  public readonly articleType = input<ArticleType>('blog');
+
+  
+
+  
 
   ngOnInit() {
   }

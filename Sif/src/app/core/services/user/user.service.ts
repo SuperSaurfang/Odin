@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { AuthService, User } from '@auth0/auth0-angular';
 import { ACCESS_TOKEN_KEY } from '../../const';
@@ -6,8 +6,13 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 
 @Injectable()
 export class UserService {
+  private authService = inject(AuthService);
+  private helper = inject(JwtHelperService);
 
-  constructor(private authService: AuthService, private helper: JwtHelperService) {
+  
+
+
+  constructor() {
     this.authService.isAuthenticated$.subscribe(isAuthenticated => {
       if (isAuthenticated) {
         this.authService.getAccessTokenSilently().subscribe(token => {

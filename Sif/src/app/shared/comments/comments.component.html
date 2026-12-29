@@ -1,0 +1,6 @@
+@for (comment of comments; track comment) {
+  <app-comment [comment]="comment"></app-comment>
+}
+@if (isNotAnswer) {
+  <app-comment-form [articleId]="articleId()"></app-comment-form>
+}

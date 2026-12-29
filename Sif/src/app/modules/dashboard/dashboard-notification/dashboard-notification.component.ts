@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 
 import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSpinner, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -6,11 +6,13 @@ import { Status } from 'src/app/core';
 import { NotificationService } from '../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-notification',
-  templateUrl: './dashboard-notification.component.html',
-  styleUrls: ['./dashboard-notification.component.scss']
+    selector: 'app-dashboard-notification',
+    templateUrl: './dashboard-notification.component.html',
+    styleUrls: ['./dashboard-notification.component.scss']
 })
 export class DashboardNotificationComponent implements OnInit, OnDestroy {
+  private notificationService = inject(NotificationService);
+
 
   public spinnerIcon = faCheck.iconName;
   public isSpinning = false;
@@ -24,7 +26,9 @@ export class DashboardNotificationComponent implements OnInit, OnDestroy {
   public isNotificationLogOpen = false;
 
   private subscriptions: Subscription[] = [];
-  constructor(private notificationService: NotificationService) { }
+
+  
+  
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => {

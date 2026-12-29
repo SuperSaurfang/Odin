@@ -7,6 +7,8 @@ using Thor.Models.Dto;
 using Thor.Services.Api;
 using Thor.Extensions;
 using Thor.Models.Dto.Responses;
+using Thor.Models.Mapping;
+using Microsoft.EntityFrameworkCore;
 
 namespace Thor.Controllers.Dashboard
 {
@@ -14,14 +16,13 @@ namespace Thor.Controllers.Dashboard
   [Route("api/dashboard/[controller]")]
   public class CommentController : ControllerBase
   {
-    private readonly IThorCommentService commentService;
+    private readonly IThorCommentRepository _commentService;
+    private readonly IOAuthService _oAuthService;
 
-    private readonly IRestClientService restClient;
-
-    public CommentController(IThorCommentService commentService, IRestClientService restClient)
+    public CommentController(IThorCommentRepository commentService, IOAuthService oAuthService)
     {
-      this.commentService = commentService;
-      this.restClient = restClient;
+      _commentService = commentService;
+      _oAuthService = oAuthService;
     }
 
     [Produces("application/json")]
@@ -29,9 +30,11 @@ namespace Thor.Controllers.Dashboard
     [Authorize("author")]
     public async Task<ActionResult<IEnumerable<Comment>>> GetComments()
     {
-      var result = await commentService.GetComments();
-      await restClient.MapUserIdToUser(result);
-      return Ok(result);
+      var result = _commentService.GetComments()
+        .Include(c => c.Article);
+      var comments = result.ToCommentDtos();
+      await _oAuthService.MapUserIdToUser(comments);
+      return Ok(comments);
     }
 
     [Produces("application/json")]
@@ -44,9 +47,10 @@ namespace Thor.Controllers.Dashboard
         return BadRequest("The comment id cannot be 0.");
       }
 
-      var result = await commentService.UpdateComment(comment);
-      await restClient.MapUserIdToUser(result.Model);
-      return Ok(result);
+      var result = await _commentService.UpdateComment(comment.ToCommentDb());
+      var response = result.ToUpdateResponse();
+      await _oAuthService.MapUserIdToUser(response.Model);
+      return Ok(response);
     }
 
     [Produces("application/json")]
@@ -54,8 +58,9 @@ namespace Thor.Controllers.Dashboard
     [Authorize("author")]
     public async Task<ActionResult<StatusResponse<IEnumerable<Comment>>>> DeleteComments()
     {
-      var result = await commentService.DeleteComments();
-      await restClient.MapUserIdToUser(result.Model);
+      var result = await _commentService.DeleteComments();
+      var response = result.ToDeleteResponse();
+      await _oAuthService.MapUserIdToUser(response.Model);
       return Ok(result);
     }
 
@@ -68,18 +73,9 @@ namespace Thor.Controllers.Dashboard
       {
         return BadRequest("The article id cannot be 0");
       }
-      var result = await commentService.CreateComment(comment);
-      await restClient.MapUserIdToUser(result.Model);
-      return Ok(result);
-    }
-
-    [Produces("application/json")]
-    [HttpGet("article-list")]
-    [Authorize("author")]
-    public async Task<ActionResult<IEnumerable<Article>>> GetArticleList()
-    {
-      var result = await commentService.GetArticles();
-      await restClient.MapUserIdToUser(result);
+      var result = await _commentService.CreateComment(comment.ToCommentDb());
+      var response = result.ToCreateResponse();
+      await _oAuthService.MapUserIdToUser(response.Model);
       return Ok(result);
     }
 

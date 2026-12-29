@@ -1,23 +1,25 @@
 <app-collapsible-content-box>
   <content-box-header>
-    <p>Gefundende Tags: {{tagList?.length}}</p>
+    <p>Gefundende Tags: {{tagList()?.length}}</p>
   </content-box-header>
 
   <content-box-body>
     <div class="tag-list-container">
-      <div class="tag-list-item" *ngFor="let tag of tagList">
-        <div class="tag-list-icon">
-          <fa-icon [icon]="['fas', 'tag']"></fa-icon>
+      @for (tag of tagList(); track tag) {
+        <div class="tag-list-item">
+          <div class="tag-list-icon">
+            <fa-icon [icon]="['fas', 'tag']"></fa-icon>
+          </div>
+          <div class="tag-list-text-container">
+            <p>Name: {{tag.name}}</p>
+            <p>Artikel mit diesem Tag: {{tag.articleCount}}</p>
+            <a [routerLink]="['/tag', tag.name]">
+              <span>Artikel ansehen</span>
+              <fa-icon [icon]="['fas', 'external-link-alt']"></fa-icon>
+            </a>
+          </div>
         </div>
-        <div class="tag-list-text-container">
-          <p>Name: {{tag.name}}</p>
-          <p>Artikel mit diesem Tag: {{tag.articleCount}}</p>
-          <a [routerLink]="['/tag', tag.name]">
-            <span>Artikel ansehen</span>
-            <fa-icon [icon]="['fas', 'external-link-alt']"></fa-icon>
-          </a>
-        </div>
-      </div>
+      }
     </div>
   </content-box-body>
 </app-collapsible-content-box>

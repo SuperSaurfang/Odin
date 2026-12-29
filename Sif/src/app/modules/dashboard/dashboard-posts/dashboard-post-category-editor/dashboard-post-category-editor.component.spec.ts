@@ -11,8 +11,8 @@ describe('DashboardPostCategoryEditorComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardPostCategoryEditorComponent ]
-    })
+    imports: [DashboardPostCategoryEditorComponent]
+})
     .compileComponents();
   }));
 

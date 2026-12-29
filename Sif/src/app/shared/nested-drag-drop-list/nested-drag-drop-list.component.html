@@ -1,0 +1,69 @@
+<ng-template #listItem let-item="item">
+  <div class="node-root">
+    <div>
+      <ng-container
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: item.data }"
+      ></ng-container>
+    </div>
+
+    <div
+      class="child child-root-container"
+      cdkDropList
+      [cdkDropListData]="item.children"
+      [cdkDropListConnectedTo]="connectedIds"
+      [id]="item.id"
+      (cdkDropListDropped)="onDragDrop($event)"
+      >
+      @for (child of item.children; track child) {
+        <div cdkDrag>
+          <ng-container
+            *ngTemplateOutlet="listItem; context: { item: child }"
+          ></ng-container>
+          <ng-container
+            [ngTemplateOutlet]="previewContent"
+            [ngTemplateOutletContext]="{ $implicit: item.data }"
+            *cdkDragPreview
+          ></ng-container>
+        </div>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<div>
+  <div class="drag-drop-header-container">
+    <ng-content select="[headerContent]"></ng-content>
+    <div class="actions">
+      <button class="btn btn-icon" (click)="saveNestedList()">
+        <fa-icon [icon]="['fas', 'save']"></fa-icon>
+      </button>
+      <button class="btn btn-icon" (click)="resetNestedList()">
+        <fa-icon [icon]="['fas', 'rotate-back']"></fa-icon>
+      </button>
+    </div>
+  </div>
+
+
+  <div
+    class="drag-root-container"
+    cdkDropList
+    [id]="'root'"
+    [cdkDropListConnectedTo]="connectedIds"
+    [cdkDropListData]="dataSource"
+    (cdkDropListDropped)="onDragDrop($event)"
+    >
+    @for (item of dataSource; track item) {
+      <div cdkDrag>
+        <ng-container
+          *ngTemplateOutlet="listItem; context: { item: item }"
+        ></ng-container>
+        <ng-container
+          [ngTemplateOutlet]="previewContent"
+          [ngTemplateOutletContext]="{ $implicit: item.data }"
+          *cdkDragPreview
+        ></ng-container>
+      </div>
+    }
+  </div>
+</div>

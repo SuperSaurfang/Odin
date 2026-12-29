@@ -11,8 +11,8 @@ describe('TagSettingComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ TagSettingComponent ]
-    })
+    imports: [TagSettingComponent]
+})
     .compileComponents();
   }));
 

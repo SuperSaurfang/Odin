@@ -1,4 +1,6 @@
-<app-application-bar *ngIf="isAuthenticated"></app-application-bar>
+@if (isAuthenticated) {
+  <app-application-bar></app-application-bar>
+}
 <app-header></app-header>
 <div class="site-wrapper">
   <router-outlet></router-outlet>

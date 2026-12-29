@@ -1,0 +1,48 @@
+import { Component, OnInit, input, inject } from '@angular/core';
+import { Comment } from 'src/app/core/models';
+import { CommentService } from '../services';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { CommentFormComponent } from '../comment-form/comment-form.component';
+
+
+@Component({
+    selector: 'app-comment',
+    templateUrl: './comment.component.html',
+    styleUrls: ['./comment.component.scss'],
+    imports: [FontAwesomeModule, CommentFormComponent]
+})
+export class CommentComponent implements OnInit {
+  private commentService = inject(CommentService);
+
+
+  public readonly comment = input<Comment>(undefined);
+
+  public isAnswerTo = false;
+
+  
+
+  
+
+  ngOnInit() {
+    this.commentService.isAnswerTo().subscribe(id => {
+      this.isAnswerTo = id === this.comment()?.commentId ? true : false;
+    });
+  }
+
+  public onShowCommentForm() {
+    this.commentService.setAnswer(this.comment().commentId);
+  }
+
+  public get userName() {
+    const comment = this.comment();
+    if (!comment.user) {
+      return "Gast"
+    }
+    return comment.user.nickname;
+  }
+
+  public get isUser(): boolean {
+    return this.comment().userId !== 'guest'
+  }
+
+}

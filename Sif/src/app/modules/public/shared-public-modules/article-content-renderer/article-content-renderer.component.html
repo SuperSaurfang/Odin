@@ -1,53 +1,79 @@
-<h1 class="article-header" *ngIf="articleType === 'blog'">
-  <a [routerLink]="['/blog/', article?.title]">{{article?.title}}</a>
-</h1>
-<h1 class="article-header page-header" *ngIf="articleType === 'page'">
-  <a [routerLink]="['/page/', article?.title]">{{article?.title}}</a>
-</h1>
+@if (articleType() === 'blog') {
+  <h1 class="article-header">
+    <a [routerLink]="['/blog/', $safeNavigationMigration(article()?.title)]">{{article()?.title}}</a>
+  </h1>
+}
+@if (articleType() === 'page') {
+  <h1 class="article-header page-header">
+    <a [routerLink]="['/page/', $safeNavigationMigration(article()?.title)]">{{article()?.title}}</a>
+  </h1>
+}
 
-<div class="article-info" *ngIf="article?.hasDateAuthorEnabled">
-  <span class="icon-label">
-    <fa-icon [icon]="['fas', 'user']"></fa-icon>
-    <span>{{article?.user?.nickname}}</span>
-  </span>
-  <span class="spacer">/</span>
-  <span class="icon-label">
-    <fa-icon [icon]="['fas', 'calendar-day']"></fa-icon>
-    <span>verfasst am {{article.creationDate.toLocaleDateString()}}</span>
-  </span>
-  <div class="inline" *ngIf="articleType ==='blog' && article?.categories?.length > 0">
+@if (article()?.hasDateAuthorEnabled) {
+  <div class="article-info">
+    <span class="icon-label">
+      <fa-icon [icon]="['fas', 'user']"></fa-icon>
+      <span>{{article()?.user?.nickname}}</span>
+    </span>
     <span class="spacer">/</span>
     <span class="icon-label">
-      <fa-icon [icon]="['fas', 'folder']"></fa-icon>
-      <span>Kategorien: </span>
-      <span *ngFor="let category of article?.categories; let last = last">
-        <a [routerLink]="['/category', category.name]">{{category.name}}</a>
-        <span *ngIf="!last">, </span>
-      </span>
+      <fa-icon [icon]="['fas', 'calendar-day']"></fa-icon>
+      <span>verfasst am {{article().creationDate.toLocaleDateString()}}</span>
     </span>
+    @if (articleType() ==='blog' && article()?.categories?.length > 0) {
+      <div class="inline">
+        <span class="spacer">/</span>
+        <span class="icon-label">
+          <fa-icon [icon]="['fas', 'folder']"></fa-icon>
+          <span>Kategorien: </span>
+          @for (category of article()?.categories; track category; let last = $last) {
+            <span>
+              <a [routerLink]="['/category', category.name]">{{category.name}}</a>
+              @if (!last) {
+                <span>, </span>
+              }
+            </span>
+          }
+        </span>
+      </div>
+    }
   </div>
-</div>
+}
 
-<div class="article-content ck-content" [innerHTML]="article?.articleText | keepHtml"></div>
+<div class="article-content ck-content" [innerHTML]="$safeNavigationMigration(article()?.articleText) | keepHtml"></div>
 
 <div class="article-footer">
-  <div class="inline" *ngIf="articleType === 'blog' && article?.tags?.length > 0">
-    <span class="icon-label">
-      <fa-icon [icon]="['fas', 'tag']"></fa-icon>
-      <span>Tags: </span>
-      <span *ngFor="let tag of article?.tags; let last = last">
-        <a [routerLink]="['/tag', tag.name]">{{tag.name}}</a>
-        <span *ngIf="!last">, </span>
+  @if (articleType() === 'blog' && article()?.tags?.length > 0) {
+    <div class="inline">
+      <span class="icon-label">
+        <fa-icon [icon]="['fas', 'tag']"></fa-icon>
+        <span>Tags: </span>
+        @for (tag of article()?.tags; track tag; let last = $last) {
+          <span>
+            <a [routerLink]="['/tag', tag.name]">{{tag.name}}</a>
+            @if (!last) {
+              <span>, </span>
+            }
+          </span>
+        }
       </span>
-    </span>
-    <span class="spacer" *ngIf="hasPermisson()">/</span>
-  </div>
-  <div class="inline" *ngIf="hasPermisson()">
-    <span class="icon-label">
-      <fa-icon [icon]="['fas', 'edit']"></fa-icon>
-      <a [routerLink]="['/dashboard/posts/edit', article?.title]" *ngIf="articleType === 'blog'">Bearbeiten</a>
-      <a [routerLink]="['/dashboard/pages/edit', article?.title]" *ngIf="articleType === 'page'">Bearbeiten</a>
-    </span>
-  </div>
+      @if (hasPermisson()) {
+        <span class="spacer">/</span>
+      }
+    </div>
+  }
+  @if (hasPermisson()) {
+    <div class="inline">
+      <span class="icon-label">
+        <fa-icon [icon]="['fas', 'edit']"></fa-icon>
+        @if (articleType() === 'blog') {
+          <a [routerLink]="['/dashboard/posts/edit', $safeNavigationMigration(article()?.title)]">Bearbeiten</a>
+        }
+        @if (articleType() === 'page') {
+          <a [routerLink]="['/dashboard/pages/edit', $safeNavigationMigration(article()?.title)]">Bearbeiten</a>
+        }
+      </span>
+    </div>
+  }
 
 </div>

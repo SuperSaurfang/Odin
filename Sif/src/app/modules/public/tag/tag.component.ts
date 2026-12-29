@@ -1,15 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Article, ArticleRequest, Paging } from 'src/app/core';
 import { RestService } from 'src/app/core/services';
-import { PageChangeEvent } from 'src/app/shared-modules/paginator';
+import { PageChangeEvent } from 'src/app/shared/paginator';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { PaginatorComponent } from '../../../shared/paginator/paginator.component';
+import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
 
 @Component({
-  selector: 'app-tag',
-  templateUrl: './tag.component.html',
-  styleUrls: ['./tag.component.scss']
+    selector: 'app-tag',
+    templateUrl: './tag.component.html',
+    styleUrls: ['./tag.component.scss'],
+    imports: [FontAwesomeModule, ArticleContentRendererComponent, PaginatorComponent, SideBarComponent]
 })
 export class TagComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private restService = inject(RestService);
+
   public tag = '';
   public articles: Article[] = [];
   public paging: Paging = {
@@ -18,8 +26,9 @@ export class TagComponent implements OnInit {
     totalPages: 1,
   }
 
-  constructor(private route: ActivatedRoute,
-    private restService: RestService) { }
+  
+
+  
 
   ngOnInit() {
     this.route.params.subscribe(params => {

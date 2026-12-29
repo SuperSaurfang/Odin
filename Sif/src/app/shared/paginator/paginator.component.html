@@ -1,0 +1,7 @@
+<div class="control-group horizontal-group">
+  <button class="btn btn-primary" (click)="firstPage()">Erste Seite</button>
+  @for (page of pageIterator; track page) {
+    <button class="btn btn-primary" (click)="goPage(page)">{{page}}</button>
+  }
+  <button class="btn btn-primary" (click)="lastPage()">Letzte Seite</button>
+</div>

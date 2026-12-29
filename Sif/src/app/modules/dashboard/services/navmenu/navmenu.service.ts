@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ChangeResponse, NavMenu, Notification, Status, StatusResponseType } from 'src/app/core';
@@ -7,13 +7,17 @@ import { RestNavmenuService } from '../rest-navmenu/rest-navmenu.service';
 
 @Injectable()
 export class NavmenuService {
+  private restService = inject(RestNavmenuService);
+  private notificationService = inject(NotificationService);
+
 
   private navMenuList: NavMenu[] = [];
   private originalList: NavMenu[] = [];
   private navMenuListSubject: BehaviorSubject<NavMenu[]> = new BehaviorSubject(this.navMenuList);
 
-  constructor(private restService: RestNavmenuService,
-    private notificationService: NotificationService) {
+  
+
+  constructor() {
   }
 
   public loadNavMenu() {

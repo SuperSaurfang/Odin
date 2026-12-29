@@ -11,8 +11,8 @@ describe('DashboardSitesEditorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardPagesEditorComponent ]
-    })
+    imports: [DashboardPagesEditorComponent]
+})
     .compileComponents();
   }));
 

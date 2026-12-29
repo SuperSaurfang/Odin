@@ -1,22 +1,24 @@
 <app-collapsible-content-box [initialState]="false">
   <content-box-header>
-    <p>{{navMenuEntry.displayText}}</p>
+    <p>{{navMenuEntry().displayText}}</p>
   </content-box-header>
   <content-box-body>
     <form [formGroup]="navMenuForm" (ngSubmit)="saveChanges()" (reset)="abortEdit()">
       <div class="control-container control-group horizontal-group mb-2">
-        <label for="display-text-{{navMenuEntry.navmenuId}}">
-            Anzeige Text
+        <label for="display-text-{{navMenuEntry().navmenuId}}">
+          Anzeige Text
         </label>
-        <input type="text" id="display-text-{{navMenuEntry.navmenuId}}" formControlName="displayText" (input)="onDisplayTextChange($event)">
+        <input type="text" id="display-text-{{navMenuEntry().navmenuId}}" formControlName="displayText" (input)="onDisplayTextChange($event)">
       </div>
 
       <div class="control-container control-group horizontal-group mb-2">
-        <label for="parent-select-{{navMenuEntry.navmenuId}}">
+        <label for="parent-select-{{navMenuEntry().navmenuId}}">
           Übergeordnetes Menuelemt
         </label>
-        <select id="parent-select-{{navMenuEntry.navmenuId}}" formControlName="selectedParent" (change)="setParent()">
-          <option *ngFor="let navMenu of parentSelectionList" [ngValue]="navMenu.navmenuId" [selected]="navMenu.navmenuId === navMenuEntry.parentId">{{navMenu.displayText}}</option>
+        <select id="parent-select-{{navMenuEntry().navmenuId}}" formControlName="selectedParent" (change)="setParent()">
+          @for (navMenu of parentSelectionList; track navMenu) {
+            <option [ngValue]="navMenu.navmenuId" [selected]="navMenu.navmenuId === navMenuEntry().parentId">{{navMenu.displayText}}</option>
+          }
         </select>
         <button type="button" class="btn btn-icon" (click)="removeParent()">
           <fa-icon [icon]="['fas', 'times']"></fa-icon>

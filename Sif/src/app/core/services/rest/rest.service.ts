@@ -1,4 +1,4 @@
-import { Injectable} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -18,8 +18,12 @@ import { RestBase } from '../../baseClass';
 
 @Injectable()
 export class RestService extends RestBase {
+  protected httpClient = inject(HttpClient);
 
-  constructor(protected httpClient: HttpClient) {
+  
+
+
+  constructor() {
     super('public');
   }
 
@@ -83,9 +87,9 @@ export class RestService extends RestBase {
     );
   }
 
-  public postComment(comment: Comment): Observable<StatusResponse<Comment>> {
-    return this.httpClient.post<StatusResponse<Comment>>(`${this.basePath}/comment`, comment).pipe(
-      catchError(this.handleError<StatusResponse<Comment>>('Failed to save comment', this.errorResponse<Comment>(StatusResponseType.Create, new Comment())))
+  public postComment(comment: Comment): Observable<object> {
+    return this.httpClient.post(`${this.basePath}/comment`, comment).pipe(
+      catchError(this.handleError<object>('Failed to save comment', { }))
     );
   }
 

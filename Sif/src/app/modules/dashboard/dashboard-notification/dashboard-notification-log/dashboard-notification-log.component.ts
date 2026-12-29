@@ -1,20 +1,24 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { Notification } from 'src/app/core';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-notification-log',
-  templateUrl: './dashboard-notification-log.component.html',
-  styleUrls: ['./dashboard-notification-log.component.scss']
+    selector: 'app-dashboard-notification-log',
+    templateUrl: './dashboard-notification-log.component.html',
+    styleUrls: ['./dashboard-notification-log.component.scss']
 })
 export class DashboardNotificationLogComponent implements OnInit, OnDestroy {
+  private notificationService = inject(NotificationService);
+
 
   public history: Notification[] = [];
 
   private subscription: Subscription;
-  constructor(private notificationService: NotificationService) { }
+
+  
+  
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();

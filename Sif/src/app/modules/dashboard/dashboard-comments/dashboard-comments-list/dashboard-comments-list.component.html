@@ -85,70 +85,82 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let comment of comments; let i = index">
-      <td>
-        <app-checkbox [isChecked]="selectedComments[i]" (change)="setSelectedComment(i)"></app-checkbox>
-      </td>
-      <td>{{comment.commentId}}</td>
-      <td>
-        <div>
-          <div *ngIf="comment.userId === 'guest'" class="flex user-info-container">
-            <fa-stack>
-              <fa-icon class="avatar-background" [icon]="['fas', 'circle']" stackItemSize="2x" ></fa-icon>
-              <fa-icon class="avatar-foreground" [icon]="['fas', 'user']" stackItemSize="1x"></fa-icon>
-            </fa-stack>
-            <span class="ml-1">Gast</span>
+    @for (comment of comments; track comment; let i = $index) {
+      <tr>
+        <td>
+          <app-checkbox [isChecked]="selectedComments[i]" (change)="setSelectedComment(i)"></app-checkbox>
+        </td>
+        <td>{{comment.commentId}}</td>
+        <td>
+          <div>
+            @if (comment.userId === 'guest') {
+              <div class="flex user-info-container">
+                <fa-stack>
+                  <fa-icon class="avatar-background" [icon]="['fas', 'circle']" stackItemSize="2x" ></fa-icon>
+                  <fa-icon class="avatar-foreground" [icon]="['fas', 'user']" stackItemSize="1x"></fa-icon>
+                </fa-stack>
+                <span class="ml-1">Gast</span>
+              </div>
+            }
+            @if (comment.userId !== 'guest') {
+              <div class="flex user-info-container">
+                <img  [src]="comment.user.picture" alt="profile image" class="user-profile-picture-small image">
+                <span class="ml-1">{{comment.user.nickname}}</span>
+              </div>
+            }
           </div>
-          <div *ngIf="comment.userId !== 'guest'" class="flex user-info-container">
-            <img  [src]="comment.user.picture" alt="profile image" class="user-profile-picture-small image">
-            <span class="ml-1">{{comment.user.nickname}}</span>
-          </div>
-        </div>
-      </td>
-      <td>{{comment.commentText}}</td>
-      <td>
-        <div #commentStatusTooltip class="pos-relative">
-          <button class="btn btn-icon " (click)="openMenu(i)">
-            <fa-icon *ngIf="comment.status !== 'trash'"
-            [icon]="['fas', 'circle']"
+        </td>
+        <td>{{comment.commentText}}</td>
+        <td>
+          <div #commentStatusTooltip class="pos-relative">
+            <button class="btn btn-icon " (click)="openMenu(i)">
+              @if (comment.status !== 'trash') {
+                <fa-icon
+                  [icon]="['fas', 'circle']"
             [ngClass]="{
               'danger-text': comment.status === 'spam',
               'warn-text': comment.status === 'new',
               'ok-text': comment.status === 'released'
             }"></fa-icon>
-          </button>
-          <fa-icon class="danger-text" *ngIf="comment.status === 'trash'" [icon]="['fas', 'trash']"></fa-icon>
-          <app-tooltip [triggerElement]="commentStatusTooltip" position="top">
-            {{getTooltipText(comment.status)}}
-          </app-tooltip>
-        </div>
-        <app-menu [isOpen]="statusmenuopen === i" menuTitle="Status ändern" (close)="onClose()">
-          <div appMenuContent class="control-group vertical-group">
-            <button class="btn btn-light text-left" (click)="updateStatus(i, 'spam')">
-              <fa-icon class="danger-text" [icon]="['fas', 'circle']"></fa-icon>
-              Als Spam markieren
+              }
             </button>
-            <button class="btn btn-light text-left" (click)="updateStatus(i, 'new')">
-              <fa-icon class="warn-text" [icon]="['fas', 'circle']"></fa-icon>
-              Als neu markieren
-            </button>
-            <button class="btn btn-light text-left" (click)="updateStatus(i, 'released')">
-              <fa-icon class="ok-text" [icon]="['fas', 'circle']"></fa-icon>
-              Veröffentlichen
-            </button>
-            <button class="btn btn-light text-left" (click)="updateStatus(i, 'trash')">
+            @if (comment.status === 'trash') {
               <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
-              In den Papierkorb verschieben
-            </button>
+            }
+            <app-tooltip [triggerElement]="commentStatusTooltip" position="top">
+              {{getTooltipText(comment.status)}}
+            </app-tooltip>
           </div>
-        </app-menu>
-      </td>
-      <td>
-        <div>Artikel: {{comment.articleTitle}}</div>
-        <div *ngIf="comment.answerOf !== undefined">Kommentar: {{comment.answerOf}}</div>
-      </td>
-      <td>{{comment.creationDate.toLocaleDateString()}}</td>
-    </tr>
+          <app-menu [isOpen]="statusmenuopen === i" menuTitle="Status ändern" (close)="onClose()">
+            <div appMenuContent class="control-group vertical-group">
+              <button class="btn btn-light text-left" (click)="updateStatus(i, 'spam')">
+                <fa-icon class="danger-text" [icon]="['fas', 'circle']"></fa-icon>
+                Als Spam markieren
+              </button>
+              <button class="btn btn-light text-left" (click)="updateStatus(i, 'new')">
+                <fa-icon class="warn-text" [icon]="['fas', 'circle']"></fa-icon>
+                Als neu markieren
+              </button>
+              <button class="btn btn-light text-left" (click)="updateStatus(i, 'released')">
+                <fa-icon class="ok-text" [icon]="['fas', 'circle']"></fa-icon>
+                Veröffentlichen
+              </button>
+              <button class="btn btn-light text-left" (click)="updateStatus(i, 'trash')">
+                <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
+                In den Papierkorb verschieben
+              </button>
+            </div>
+          </app-menu>
+        </td>
+        <td>
+          <div>Artikel: {{comment.article.title}}</div>
+          @if (comment.answerOf !== undefined) {
+            <div>Kommentar: {{comment.answerOf}}</div>
+          }
+        </td>
+        <td>{{comment.creationDate.toLocaleDateString()}}</td>
+      </tr>
+    }
   </tbody>
   <tfoot>
     <tr>

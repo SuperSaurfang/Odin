@@ -1,21 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { GridsterItem, GridsterConfig, GridsterComponentInterface } from 'angular-gridster2';
+import { GridsterItem, GridsterConfig, GridsterComponentInterface, GridsterComponent, GridsterItemComponent } from 'angular-gridster2';
 import { GridsterItemComponentInterface } from 'angular-gridster2/public_api';
 import { ArticleEditorService, GridsterItemWithComponent } from 'src/app/core';
 import { DashboardQuickCreateComponent } from './dashboard-quick-create/dashboard-quick-create.component';
 import { DashboardNewestCommentsComponent } from './dashboard-newest-comments/dashboard-newest-comments.component';
 import { DashboardNoticesComponent } from './dashboard-notices/dashboard-notices.component';
 import { PostEditorService } from '../services';
+import { DashboardItemDirective } from '../../../core/directive/dashboard-item.directive';
 
 @Component({
-  selector: 'app-dashboard-overview',
-  templateUrl: './dashboard-overview.component.html',
-  styleUrls: ['./dashboard-overview.component.scss']
+    selector: 'app-dashboard-overview',
+    templateUrl: './dashboard-overview.component.html',
+    styleUrls: ['./dashboard-overview.component.scss'],
+    imports: [GridsterComponent, GridsterItemComponent, DashboardItemDirective]
 })
 export class DashboardOverviewComponent implements OnInit {
   
 
-  constructor() { }
+  
 
   public config: GridsterConfig
 

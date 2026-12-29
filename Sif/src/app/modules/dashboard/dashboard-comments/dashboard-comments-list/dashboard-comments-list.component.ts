@@ -1,17 +1,29 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '../../services';
-import { ChangeResponse, Comment, CommentStatus, Status } from 'src/app/core';
+import { ChangeResponse, Comment, CommentStatus, Status } from '../../../../core/models';
 import { CommentFilterService } from '../../services/comment-filter/comment-filter.service';
-import { DateFilter } from 'src/app/core/baseClass';
+import { DateFilter } from '../../../../core/baseClass';
 import { Subscription } from 'rxjs';
 import { NotificationService } from '../../services/notification/notification.service';
+import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
+import { CheckboxComponent } from '../../../../shared/checkbox/checkbox.component';
+import { NgClass } from '@angular/common';
+import { MenuComponent } from '../../../../shared/menu/menu.component';
+import { MenuContentDirective } from '../../../../shared/menu/directives/menu-content.directive';
 
 @Component({
-  selector: 'app-dashboard-comments-list',
-  templateUrl: './dashboard-comments-list.component.html',
-  styleUrls: ['./dashboard-comments-list.component.scss']
+    selector: 'app-dashboard-comments-list',
+    templateUrl: './dashboard-comments-list.component.html',
+    styleUrls: ['./dashboard-comments-list.component.scss'],
+    imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, NgClass, MenuComponent, MenuContentDirective]
 })
 export class DashboardCommentsListComponent implements OnInit, OnDestroy {
+  private commentService = inject(RestCommentService);
+  private filterService = inject(CommentFilterService);
+  private notificationService = inject(NotificationService);
+
 
   public comments: Comment[] = [];
 
@@ -29,9 +41,9 @@ export class DashboardCommentsListComponent implements OnInit, OnDestroy {
 
   private filterSubscription: Subscription;
 
-  constructor(private commentService: RestCommentService,
-    private filterService: CommentFilterService,
-    private notificationService: NotificationService) { }
+  
+
+  
 
   ngOnDestroy(): void {
     this.filterSubscription.unsubscribe();

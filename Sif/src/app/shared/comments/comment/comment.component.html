@@ -1,0 +1,46 @@
+<div class="content-container">
+  <div class="comment-header">
+    <div class="comment-author">
+      @if (!isUser) {
+        <fa-stack>
+          <fa-icon class="avatar-background" [icon]="['fas', 'circle']" stackItemSize="2x" ></fa-icon>
+          <fa-icon class="avatar-foreground" [icon]="['fas', 'user']" stackItemSize="1x"></fa-icon>
+        </fa-stack>
+      }
+      @if (isUser) {
+        <img [src]="$safeNavigationMigration(comment()?.user.picture)" class="user-profile-picture-small">
+      }
+      <span>{{userName}} schreibt:</span>
+    </div>
+    <div>
+      <fa-icon class="comment-actionline-smallspace" [icon]="['fas', 'calendar-day']"></fa-icon>
+      <span>
+        {{comment()?.creationDate.toLocaleDateString()}} um {{comment()?.creationDate.toLocaleTimeString()}}
+      </span>
+    </div>
+  </div>
+  <p>{{comment()?.commentText}}</p>
+  <div class="comment-footer">
+    <button (click)="onShowCommentForm()" title="Antworten" class="comment-actionline-space btn btn-light">
+      <fa-icon [icon]="['fas', 'share']"></fa-icon>
+      Antworten
+    </button>
+    <!--Feature not implemented yet-->
+    @if (false) {
+      <button title="Melden" class="comment-actionline-space btn btn-light">
+        <fa-icon [icon]="['fas', 'exclamation']"></fa-icon>
+        Melden
+      </button>
+    }
+  </div>
+</div>
+@if (comment()?.replies && comment()?.replies.length > 0 || isAnswerTo) {
+  <div class="comment-answer-container">
+    @if (isAnswerTo) {
+      <app-comment-form [articleId]="$safeNavigationMigration(comment()?.articleId)" [commentId]="$safeNavigationMigration(comment()?.commentId)"></app-comment-form>
+    }
+    @for (reply of comment()?.replies; track reply) {
+      <app-comment [comment]="reply"></app-comment>
+    }
+  </div>
+}

@@ -11,8 +11,8 @@ describe('DashboardNoticesComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardNoticesComponent ]
-    })
+    imports: [DashboardNoticesComponent]
+})
     .compileComponents();
   }));
 

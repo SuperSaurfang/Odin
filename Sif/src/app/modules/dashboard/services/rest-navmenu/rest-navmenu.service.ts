@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RestBase } from 'src/app/core/baseClass';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,8 +7,13 @@ import { catchError } from 'rxjs/operators';
 
 @Injectable()
 export class RestNavmenuService extends RestBase {
+protected httpClient = inject(HttpClient);
 
-constructor(protected httpClient: HttpClient) {
+/** Inserted by Angular inject() migration for backwards compatibility */
+constructor(...args: unknown[]);
+
+
+constructor() {
   super('dashboard/navmenu');
  }
 
