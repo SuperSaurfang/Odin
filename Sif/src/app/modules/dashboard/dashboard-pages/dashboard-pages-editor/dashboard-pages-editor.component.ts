@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -28,8 +28,7 @@ export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
 
   public isSaved = false;
 
-  @ViewChild('pageEditor')
-  public pageEditor: CKEditorComponent;
+  public readonly pageEditor = viewChild<CKEditorComponent>('pageEditor');
 
   private subscriptions: Subscription[] = [];
 
@@ -48,7 +47,7 @@ export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
       this.title = article.title;
 
       if (article.articleText) {
-        this.pageEditor.editorInstance.setData(article.articleText);
+        this.pageEditor().editorInstance.setData(article.articleText);
       }
     }));
 
