@@ -8,9 +8,10 @@ import { DashboardNoticesComponent } from './dashboard-notices/dashboard-notices
 import { PostEditorService } from '../services';
 
 @Component({
-  selector: 'app-dashboard-overview',
-  templateUrl: './dashboard-overview.component.html',
-  styleUrls: ['./dashboard-overview.component.scss']
+    selector: 'app-dashboard-overview',
+    templateUrl: './dashboard-overview.component.html',
+    styleUrls: ['./dashboard-overview.component.scss'],
+    standalone: false
 })
 export class DashboardOverviewComponent implements OnInit {
   

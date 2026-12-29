@@ -6,9 +6,10 @@ import { Status } from 'src/app/core';
 import { NotificationService } from '../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-notification',
-  templateUrl: './dashboard-notification.component.html',
-  styleUrls: ['./dashboard-notification.component.scss']
+    selector: 'app-dashboard-notification',
+    templateUrl: './dashboard-notification.component.html',
+    styleUrls: ['./dashboard-notification.component.scss'],
+    standalone: false
 })
 export class DashboardNotificationComponent implements OnInit, OnDestroy {
 

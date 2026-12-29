@@ -3,9 +3,10 @@ import { ArticleStatus } from 'src/app/core';
 
 
 @Component({
-  selector: 'app-status-change-menu',
-  templateUrl: './status-change-menu.component.html',
-  styleUrls: ['./status-change-menu.component.scss']
+    selector: 'app-status-change-menu',
+    templateUrl: './status-change-menu.component.html',
+    styleUrls: ['./status-change-menu.component.scss'],
+    standalone: false
 })
 export class StatusChangeMenuComponent implements OnInit {
 

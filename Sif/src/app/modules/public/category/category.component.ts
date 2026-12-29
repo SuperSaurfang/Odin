@@ -5,9 +5,10 @@ import { RestService } from 'src/app/core/services';
 import { PageChangeEvent } from 'src/app/shared-modules/paginator';
 
 @Component({
-  selector: 'app-category',
-  templateUrl: './category.component.html',
-  styleUrls: ['./category.component.scss']
+    selector: 'app-category',
+    templateUrl: './category.component.html',
+    styleUrls: ['./category.component.scss'],
+    standalone: false
 })
 export class CategoryComponent implements OnInit {
   public category = '';

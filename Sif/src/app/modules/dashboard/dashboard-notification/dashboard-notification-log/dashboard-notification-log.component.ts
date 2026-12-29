@@ -5,9 +5,10 @@ import { Notification } from 'src/app/core';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-notification-log',
-  templateUrl: './dashboard-notification-log.component.html',
-  styleUrls: ['./dashboard-notification-log.component.scss']
+    selector: 'app-dashboard-notification-log',
+    templateUrl: './dashboard-notification-log.component.html',
+    styleUrls: ['./dashboard-notification-log.component.scss'],
+    standalone: false
 })
 export class DashboardNotificationLogComponent implements OnInit, OnDestroy {
 

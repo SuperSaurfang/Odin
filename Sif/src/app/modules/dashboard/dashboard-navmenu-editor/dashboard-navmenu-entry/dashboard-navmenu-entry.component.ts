@@ -4,9 +4,10 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { NavmenuService } from '../../services';
 
 @Component({
-  selector: 'app-dashboard-navmenu-entry',
-  templateUrl: './dashboard-navmenu-entry.component.html',
-  styleUrls: ['./dashboard-navmenu-entry.component.scss']
+    selector: 'app-dashboard-navmenu-entry',
+    templateUrl: './dashboard-navmenu-entry.component.html',
+    styleUrls: ['./dashboard-navmenu-entry.component.scss'],
+    standalone: false
 })
 export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
 

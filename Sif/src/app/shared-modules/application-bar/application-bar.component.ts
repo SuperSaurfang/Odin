@@ -3,9 +3,10 @@ import { UserService } from 'src/app/core/services';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-application-bar',
-  templateUrl: './application-bar.component.html',
-  styleUrls: ['./application-bar.component.scss']
+    selector: 'app-application-bar',
+    templateUrl: './application-bar.component.html',
+    styleUrls: ['./application-bar.component.scss'],
+    standalone: false
 })
 export class ApplicationBarComponent implements OnInit {
 

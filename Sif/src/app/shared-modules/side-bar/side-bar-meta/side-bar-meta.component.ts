@@ -4,9 +4,10 @@ import { AuthService } from '@auth0/auth0-angular';
 import { User } from 'src/app/core';
 
 @Component({
-  selector: 'app-side-bar-meta',
-  templateUrl: './side-bar-meta.component.html',
-  styleUrls: ['./side-bar-meta.component.scss']
+    selector: 'app-side-bar-meta',
+    templateUrl: './side-bar-meta.component.html',
+    styleUrls: ['./side-bar-meta.component.scss'],
+    standalone: false
 })
 export class SideBarMetaComponent implements OnInit {
 

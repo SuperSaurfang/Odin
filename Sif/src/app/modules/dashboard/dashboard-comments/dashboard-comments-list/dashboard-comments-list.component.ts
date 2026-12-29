@@ -7,9 +7,10 @@ import { Subscription } from 'rxjs';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-comments-list',
-  templateUrl: './dashboard-comments-list.component.html',
-  styleUrls: ['./dashboard-comments-list.component.scss']
+    selector: 'app-dashboard-comments-list',
+    templateUrl: './dashboard-comments-list.component.html',
+    styleUrls: ['./dashboard-comments-list.component.scss'],
+    standalone: false
 })
 export class DashboardCommentsListComponent implements OnInit, OnDestroy {
 

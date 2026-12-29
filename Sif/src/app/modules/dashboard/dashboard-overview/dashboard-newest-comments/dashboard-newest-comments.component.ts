@@ -5,9 +5,10 @@ import { map, take } from 'rxjs';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-newest-comments',
-  templateUrl: './dashboard-newest-comments.component.html',
-  styleUrls: ['./dashboard-newest-comments.component.scss']
+    selector: 'app-dashboard-newest-comments',
+    templateUrl: './dashboard-newest-comments.component.html',
+    styleUrls: ['./dashboard-newest-comments.component.scss'],
+    standalone: false
 })
 export class DashboardNewestCommentsComponent implements OnInit {
 

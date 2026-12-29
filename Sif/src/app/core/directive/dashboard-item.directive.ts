@@ -2,7 +2,8 @@ import { Directive, Input, Type, ViewContainerRef } from '@angular/core';
 import { DashboardItemComponent } from '../baseClass';
 
 @Directive({
-  selector: '[dashboardItem]'
+    selector: '[dashboardItem]',
+    standalone: false
 })
 export class DashboardItemDirective {
   private isViewCreated = false;

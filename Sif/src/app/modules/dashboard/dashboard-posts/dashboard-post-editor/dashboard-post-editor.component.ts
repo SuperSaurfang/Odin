@@ -12,9 +12,10 @@ import { ImageUploadAdapter } from 'src/app/core/adapters/upload-adapter';
 import { ImageUploadService } from 'src/app/core/services/image-upload/image-upload.service';
 
 @Component({
-  selector: 'app-dashboard-post-editor',
-  templateUrl: './dashboard-post-editor.component.html',
-  styleUrls: ['./dashboard-post-editor.component.scss']
+    selector: 'app-dashboard-post-editor',
+    templateUrl: './dashboard-post-editor.component.html',
+    styleUrls: ['./dashboard-post-editor.component.scss'],
+    standalone: false
 })
 export class DashboardPostEditorComponent implements OnInit, OnDestroy {
   public title = '';

@@ -6,9 +6,10 @@ import { CommentService } from '../services';
 import { faInfo } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-comment-form',
-  templateUrl: './comment-form.component.html',
-  styleUrls: ['./comment-form.component.scss']
+    selector: 'app-comment-form',
+    templateUrl: './comment-form.component.html',
+    styleUrls: ['./comment-form.component.scss'],
+    standalone: false
 })
 export class CommentFormComponent implements OnInit {
 

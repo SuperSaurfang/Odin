@@ -7,9 +7,10 @@ import { Subscription } from 'rxjs';
 import { DateFilter } from 'src/app/core/baseClass';
 
 @Component({
-  selector: 'app-dashboard-pages-list',
-  templateUrl: './dashboard-pages-list.component.html',
-  styleUrls: ['./dashboard-pages-list.component.scss']
+    selector: 'app-dashboard-pages-list',
+    templateUrl: './dashboard-pages-list.component.html',
+    styleUrls: ['./dashboard-pages-list.component.scss'],
+    standalone: false
 })
 export class DashboardPagesListComponent implements OnInit, OnChanges {
 

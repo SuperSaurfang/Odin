@@ -22,9 +22,10 @@ export class ListFilterEvent {
 
 
 @Component({
-  selector: 'app-list-action-bar',
-  templateUrl: './list-action-bar.component.html',
-  styleUrls: ['./list-action-bar.component.scss']
+    selector: 'app-list-action-bar',
+    templateUrl: './list-action-bar.component.html',
+    styleUrls: ['./list-action-bar.component.scss'],
+    standalone: false
 })
 export class ListActionBarComponent implements OnInit {
 

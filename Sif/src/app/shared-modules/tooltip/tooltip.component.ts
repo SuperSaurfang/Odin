@@ -3,9 +3,10 @@ import { Component, Input, OnInit } from '@angular/core';
 export type Position = 'left' | 'right' | 'top' | 'bottom' | 'topLeft';
 
 @Component({
-  selector: 'app-tooltip',
-  templateUrl: './tooltip.component.html',
-  styleUrls: ['./tooltip.component.scss']
+    selector: 'app-tooltip',
+    templateUrl: './tooltip.component.html',
+    styleUrls: ['./tooltip.component.scss'],
+    standalone: false
 })
 export class TooltipComponent implements OnInit {
 

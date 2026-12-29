@@ -2,9 +2,10 @@ import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChange
 import { faToggleOff, faToggleOn } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-toggle-switch',
-  templateUrl: './toggle-switch.component.html',
-  styleUrls: ['./toggle-switch.component.scss']
+    selector: 'app-toggle-switch',
+    templateUrl: './toggle-switch.component.html',
+    styleUrls: ['./toggle-switch.component.scss'],
+    standalone: false
 })
 export class ToggleSwitchComponent implements OnInit, OnChanges {
 

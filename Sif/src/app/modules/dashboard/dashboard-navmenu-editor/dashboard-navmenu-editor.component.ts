@@ -6,9 +6,10 @@ import { createNavMenuLink, MenuType } from './navmenu-factory';
 import { NestedDragDropDatasource } from 'src/app/shared-modules/nested-drag-drop-list/nested-drag-drop-datasource';
 
 @Component({
-  selector: 'app-dashboard-navmenu-editor',
-  templateUrl: './dashboard-navmenu-editor.component.html',
-  styleUrls: ['./dashboard-navmenu-editor.component.scss']
+    selector: 'app-dashboard-navmenu-editor',
+    templateUrl: './dashboard-navmenu-editor.component.html',
+    styleUrls: ['./dashboard-navmenu-editor.component.scss'],
+    standalone: false
 })
 export class DashboardNavmenuEditorComponent implements OnInit {
 

@@ -8,9 +8,10 @@ import { DateFilter } from 'src/app/core/baseClass';
 import { NotificationService } from '../../services/notification/notification.service';
 
 @Component({
-  selector: 'app-dashboard-post-list',
-  templateUrl: './dashboard-post-list.component.html',
-  styleUrls: ['./dashboard-post-list.component.scss']
+    selector: 'app-dashboard-post-list',
+    templateUrl: './dashboard-post-list.component.html',
+    styleUrls: ['./dashboard-post-list.component.scss'],
+    standalone: false
 })
 export class DashboardPostListComponent implements OnInit {
 

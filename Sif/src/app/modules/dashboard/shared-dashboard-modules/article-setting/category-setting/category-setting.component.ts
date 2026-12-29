@@ -5,9 +5,10 @@ import { ArticleEditorService } from 'src/app/core/baseClass';
 import { CategoryService } from '../../../services/category/category.service';
 
 @Component({
-  selector: 'app-category-setting',
-  templateUrl: './category-setting.component.html',
-  styleUrls: ['./category-setting.component.scss']
+    selector: 'app-category-setting',
+    templateUrl: './category-setting.component.html',
+    styleUrls: ['./category-setting.component.scss'],
+    standalone: false
 })
 export class CategorySettingComponent implements OnInit, OnDestroy {
 

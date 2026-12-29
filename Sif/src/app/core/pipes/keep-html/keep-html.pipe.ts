@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Pipe({
-  name: 'keepHtml'
+    name: 'keepHtml',
+    standalone: false
 })
 export class KeepHtmlPipe implements PipeTransform {
 

@@ -6,9 +6,10 @@ const SHOW = "Ausklappen"
 
 
 @Component({
-  selector: 'app-collapsible-content-box',
-  templateUrl: './collapsible-content-box.component.html',
-  styleUrls: ['./collapsible-content-box.component.scss']
+    selector: 'app-collapsible-content-box',
+    templateUrl: './collapsible-content-box.component.html',
+    styleUrls: ['./collapsible-content-box.component.scss'],
+    standalone: false
 })
 export class CollapsibleContentBoxComponent implements OnInit {
 
@@ -48,11 +49,13 @@ export class CollapsibleContentBoxComponent implements OnInit {
 }
 
 @Directive({
-  selector: 'content-box-header'
+    selector: 'content-box-header',
+    standalone: false
 })
 export class ContentBoxHeader {}
 
 @Directive({
-  selector: 'content-box-body'
+    selector: 'content-box-body',
+    standalone: false
 })
 export class ContentBoxBody {}

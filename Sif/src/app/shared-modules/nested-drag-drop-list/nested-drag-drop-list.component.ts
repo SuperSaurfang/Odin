@@ -3,9 +3,10 @@ import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, OnChanges,
 import { BaseNode, NestedDragDropDatasource } from './nested-drag-drop-datasource';
 
 @Component({
-  selector: 'app-nested-drag-drop-list',
-  templateUrl: './nested-drag-drop-list.component.html',
-  styleUrls: ['./nested-drag-drop-list.component.scss']
+    selector: 'app-nested-drag-drop-list',
+    templateUrl: './nested-drag-drop-list.component.html',
+    styleUrls: ['./nested-drag-drop-list.component.scss'],
+    standalone: false
 })
 export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnChanges {
 

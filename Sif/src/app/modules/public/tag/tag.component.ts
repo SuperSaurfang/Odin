@@ -5,9 +5,10 @@ import { RestService } from 'src/app/core/services';
 import { PageChangeEvent } from 'src/app/shared-modules/paginator';
 
 @Component({
-  selector: 'app-tag',
-  templateUrl: './tag.component.html',
-  styleUrls: ['./tag.component.scss']
+    selector: 'app-tag',
+    templateUrl: './tag.component.html',
+    styleUrls: ['./tag.component.scss'],
+    standalone: false
 })
 export class TagComponent implements OnInit {
   public tag = '';

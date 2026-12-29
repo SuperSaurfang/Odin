@@ -3,9 +3,10 @@ import { Comment } from 'src/app/core';
 import { CommentService } from './services';
 
 @Component({
-  selector: 'app-comments',
-  templateUrl: './comments.component.html',
-  styleUrls: ['./comments.component.scss']
+    selector: 'app-comments',
+    templateUrl: './comments.component.html',
+    styleUrls: ['./comments.component.scss'],
+    standalone: false
 })
 export class CommentsComponent implements OnChanges {
 

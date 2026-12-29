@@ -13,9 +13,10 @@ import { ImageUploadService } from 'src/app/core/services/image-upload/image-upl
 
 
 @Component({
-  selector: 'app-dashboard-pages-editor',
-  templateUrl: './dashboard-pages-editor.component.html',
-  styleUrls: ['./dashboard-pages-editor.component.scss']
+    selector: 'app-dashboard-pages-editor',
+    templateUrl: './dashboard-pages-editor.component.html',
+    styleUrls: ['./dashboard-pages-editor.component.scss'],
+    standalone: false
 })
 export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
   public title = '';

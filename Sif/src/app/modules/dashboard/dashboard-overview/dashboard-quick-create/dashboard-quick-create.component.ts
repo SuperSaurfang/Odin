@@ -5,12 +5,13 @@ import { UserService } from 'src/app/core/services';
 import { PostEditorService } from '../../services';
 
 @Component({
-  selector: 'app-dashboard-quick-create',
-  templateUrl: './dashboard-quick-create.component.html',
-  styleUrls: ['./dashboard-quick-create.component.scss'],
-  providers: [
-    {provide: ArticleEditorService, useClass: PostEditorService}
-  ]
+    selector: 'app-dashboard-quick-create',
+    templateUrl: './dashboard-quick-create.component.html',
+    styleUrls: ['./dashboard-quick-create.component.scss'],
+    providers: [
+        { provide: ArticleEditorService, useClass: PostEditorService }
+    ],
+    standalone: false
 })
 export class DashboardQuickCreateComponent extends DashboardItemComponent implements OnInit {
 

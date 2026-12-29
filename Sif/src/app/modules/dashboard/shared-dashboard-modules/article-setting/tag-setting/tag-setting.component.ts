@@ -4,9 +4,10 @@ import { ArticleEditorService, Tag } from 'src/app/core';
 import { TagService } from '../../../services';
 
 @Component({
-  selector: 'app-tag-setting',
-  templateUrl: './tag-setting.component.html',
-  styleUrls: ['./tag-setting.component.scss']
+    selector: 'app-tag-setting',
+    templateUrl: './tag-setting.component.html',
+    styleUrls: ['./tag-setting.component.scss'],
+    standalone: false
 })
 export class TagSettingComponent implements OnInit, OnDestroy {
   public selectedTag: string;

@@ -7,9 +7,10 @@ import { ArticleEditorService } from 'src/app/core/baseClass';
 type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' | 'category' | 'tag';
 
 @Component({
-  selector: 'app-article-setting',
-  templateUrl: './article-setting.component.html',
-  styleUrls: ['./article-setting.component.scss']
+    selector: 'app-article-setting',
+    templateUrl: './article-setting.component.html',
+    styleUrls: ['./article-setting.component.scss'],
+    standalone: false
 })
 export class ArticleSettingComponent implements OnInit, OnDestroy {
 
