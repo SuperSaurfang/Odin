@@ -1,0 +1,63 @@
+import { Component, OnInit, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+@Component({
+    selector: 'app-checkbox',
+    templateUrl: './checkbox.component.html',
+    styleUrls: ['./checkbox.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => CheckboxComponent),
+            multi: true
+        }
+    ],
+    imports: [FontAwesomeModule]
+})
+export class CheckboxComponent implements OnInit, ControlValueAccessor {
+
+  @Input()
+  public isIndeterminate = false;
+
+  @Input()
+  public isChecked = false;
+
+  @Input()
+  public label = '';
+
+  @Output()
+  public change = new EventEmitter<boolean>();
+
+  controlValueAccessorChangeFn = (_: any) => { };
+  controlValueAccessorOnTouchedFn = (_: any) => { };
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+  writeValue(value: any): void {
+    if (value) {
+      this.isChecked = value;
+    }
+  }
+
+  registerOnChange(fn: any): void {
+    this.controlValueAccessorChangeFn = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.controlValueAccessorOnTouchedFn = fn;
+  }
+
+  public onClick(event: MouseEvent) {
+    this.isChecked = !this.isChecked;
+    event.stopPropagation();
+    this.controlValueAccessorChangeFn(this.isChecked);
+    this.change.emit(this.isChecked);
+  }
+
+  public onChange(event: Event) {
+    event.stopPropagation();
+  }
+}

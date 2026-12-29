@@ -10,8 +10,7 @@ const DEFAULT_EDITING_INDEX = -1;
 @Component({
     selector: 'app-dashboard-post-tag-editor',
     templateUrl: './dashboard-post-tag-editor.component.html',
-    styleUrls: ['./dashboard-post-tag-editor.component.scss'],
-    standalone: false
+    styleUrls: ['./dashboard-post-tag-editor.component.scss']
 })
 export class DashboardPostTagEditorComponent implements OnInit, OnDestroy {
 

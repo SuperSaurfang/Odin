@@ -1,5 +1,8 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ArticleStatus } from 'src/app/core';
+import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
 
 export enum FilterType {
   Status,
@@ -25,7 +28,7 @@ export class ListFilterEvent {
     selector: 'app-list-action-bar',
     templateUrl: './list-action-bar.component.html',
     styleUrls: ['./list-action-bar.component.scss'],
-    standalone: false
+    imports: [FormsModule, FontAwesomeModule, TooltipComponent]
 })
 export class ListActionBarComponent implements OnInit {
 

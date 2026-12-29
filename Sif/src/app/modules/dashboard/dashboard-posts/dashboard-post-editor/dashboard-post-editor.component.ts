@@ -14,8 +14,7 @@ import { ImageUploadService } from 'src/app/core/services/image-upload/image-upl
 @Component({
     selector: 'app-dashboard-post-editor',
     templateUrl: './dashboard-post-editor.component.html',
-    styleUrls: ['./dashboard-post-editor.component.scss'],
-    standalone: false
+    styleUrls: ['./dashboard-post-editor.component.scss']
 })
 export class DashboardPostEditorComponent implements OnInit, OnDestroy {
   public title = '';

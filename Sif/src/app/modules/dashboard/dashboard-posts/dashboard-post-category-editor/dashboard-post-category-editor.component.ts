@@ -9,8 +9,7 @@ const DEFAULT_EDITING_INDEX = -1;
 @Component({
     selector: 'app-dashboard-post-category-editor',
     templateUrl: './dashboard-post-category-editor.component.html',
-    styleUrls: ['./dashboard-post-category-editor.component.scss'],
-    standalone: false
+    styleUrls: ['./dashboard-post-category-editor.component.scss']
 })
 export class DashboardPostCategoryEditorComponent implements OnInit, OnDestroy {
 

@@ -11,8 +11,8 @@ describe('DashboardNewestCommentsComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardNewestCommentsComponent ]
-    })
+    imports: [DashboardNewestCommentsComponent]
+})
     .compileComponents();
   }));
 

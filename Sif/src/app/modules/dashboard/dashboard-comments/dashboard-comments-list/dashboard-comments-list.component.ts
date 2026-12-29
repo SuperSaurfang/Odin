@@ -5,12 +5,19 @@ import { CommentFilterService } from '../../services/comment-filter/comment-filt
 import { DateFilter } from 'src/app/core/baseClass';
 import { Subscription } from 'rxjs';
 import { NotificationService } from '../../services/notification/notification.service';
+import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
+import { CheckboxComponent } from '../../../../shared/checkbox/checkbox.component';
+import { NgClass } from '@angular/common';
+import { MenuComponent } from '../../../../shared/menu/menu.component';
+import { MenuContentDirective } from '../../../../shared/menu/directives/menu-content.directive';
 
 @Component({
     selector: 'app-dashboard-comments-list',
     templateUrl: './dashboard-comments-list.component.html',
     styleUrls: ['./dashboard-comments-list.component.scss'],
-    standalone: false
+    imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, NgClass, MenuComponent, MenuContentDirective]
 })
 export class DashboardCommentsListComponent implements OnInit, OnDestroy {
 

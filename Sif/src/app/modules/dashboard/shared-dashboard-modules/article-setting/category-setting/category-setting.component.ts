@@ -3,12 +3,14 @@ import { Subscription } from 'rxjs';
 import { Category } from 'src/app/core';
 import { ArticleEditorService } from 'src/app/core/baseClass';
 import { CategoryService } from '../../../services/category/category.service';
+import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
     selector: 'app-category-setting',
     templateUrl: './category-setting.component.html',
     styleUrls: ['./category-setting.component.scss'],
-    standalone: false
+    imports: [FormsModule, FontAwesomeModule]
 })
 export class CategorySettingComponent implements OnInit, OnDestroy {
 

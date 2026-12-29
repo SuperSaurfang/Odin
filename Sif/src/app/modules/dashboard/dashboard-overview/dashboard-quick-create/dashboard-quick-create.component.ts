@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ArticleEditorService, DashboardItemComponent } from 'src/app/core';
 import { UserService } from 'src/app/core/services';
 import { PostEditorService } from '../../services';
@@ -11,7 +11,7 @@ import { PostEditorService } from '../../services';
     providers: [
         { provide: ArticleEditorService, useClass: PostEditorService }
     ],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule]
 })
 export class DashboardQuickCreateComponent extends DashboardItemComponent implements OnInit {
 

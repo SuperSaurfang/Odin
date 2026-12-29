@@ -11,8 +11,8 @@ describe('DashboardQuickCreateComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardQuickCreateComponent ]
-    })
+    imports: [DashboardQuickCreateComponent]
+})
     .compileComponents();
   }));
 

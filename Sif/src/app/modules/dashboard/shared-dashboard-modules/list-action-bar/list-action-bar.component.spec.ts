@@ -11,8 +11,8 @@ describe('ListActionBarComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ListActionBarComponent ]
-    })
+    imports: [ListActionBarComponent]
+})
     .compileComponents();
   }));
 

@@ -11,8 +11,8 @@ describe('DashboardSitesListComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DashboardPagesListComponent ]
-    })
+    imports: [DashboardPagesListComponent]
+})
     .compileComponents();
   }));
 

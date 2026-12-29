@@ -1,13 +1,15 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NavMenu } from 'src/app/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NavmenuService } from '../../services';
+import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '../../../../shared/collapsible-content-box/collapsible-content-box.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
     selector: 'app-dashboard-navmenu-entry',
     templateUrl: './dashboard-navmenu-entry.component.html',
     styleUrls: ['./dashboard-navmenu-entry.component.scss'],
-    standalone: false
+    imports: [CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody, FormsModule, ReactiveFormsModule, FontAwesomeModule]
 })
 export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
 

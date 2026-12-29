@@ -2,12 +2,14 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ArticleEditorService, Tag } from 'src/app/core';
 import { TagService } from '../../../services';
+import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
     selector: 'app-tag-setting',
     templateUrl: './tag-setting.component.html',
     styleUrls: ['./tag-setting.component.scss'],
-    standalone: false
+    imports: [FormsModule, FontAwesomeModule]
 })
 export class TagSettingComponent implements OnInit, OnDestroy {
   public selectedTag: string;

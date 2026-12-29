@@ -10,8 +10,7 @@ import { NotificationService } from '../../services/notification/notification.se
 @Component({
     selector: 'app-dashboard-post-list',
     templateUrl: './dashboard-post-list.component.html',
-    styleUrls: ['./dashboard-post-list.component.scss'],
-    standalone: false
+    styleUrls: ['./dashboard-post-list.component.scss']
 })
 export class DashboardPostListComponent implements OnInit {
 

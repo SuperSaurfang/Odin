@@ -9,8 +9,7 @@ import { DateFilter } from 'src/app/core/baseClass';
 @Component({
     selector: 'app-dashboard-pages-list',
     templateUrl: './dashboard-pages-list.component.html',
-    styleUrls: ['./dashboard-pages-list.component.scss'],
-    standalone: false
+    styleUrls: ['./dashboard-pages-list.component.scss']
 })
 export class DashboardPagesListComponent implements OnInit, OnChanges {
 

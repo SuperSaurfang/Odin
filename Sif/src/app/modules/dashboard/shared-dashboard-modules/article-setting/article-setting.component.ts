@@ -3,6 +3,12 @@ import { faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 import { Article } from 'src/app/core';
 import { ArticleEditorService } from 'src/app/core/baseClass';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { NgClass } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ToggleSwitchComponent } from '../../../../shared/toggle-switch/toggle-switch.component';
+import { CategorySettingComponent } from './category-setting/category-setting.component';
+import { TagSettingComponent } from './tag-setting/tag-setting.component';
 
 type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' | 'category' | 'tag';
 
@@ -10,7 +16,7 @@ type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' 
     selector: 'app-article-setting',
     templateUrl: './article-setting.component.html',
     styleUrls: ['./article-setting.component.scss'],
-    standalone: false
+    imports: [FontAwesomeModule, NgClass, FormsModule, ToggleSwitchComponent, CategorySettingComponent, TagSettingComponent]
 })
 export class ArticleSettingComponent implements OnInit, OnDestroy {
 

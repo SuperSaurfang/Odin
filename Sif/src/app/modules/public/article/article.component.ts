@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Article } from 'src/app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { RestService } from 'src/app/core/services';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { CommentsComponent } from '../../../shared/comments/comments.component';
 
 @Component({
     selector: 'app-article',
     templateUrl: './article.component.html',
     styleUrls: ['./article.component.scss'],
-    standalone: false
+    imports: [ArticleContentRendererComponent, FontAwesomeModule, CommentsComponent]
 })
 export class ArticleComponent implements OnInit {
   public article: Article;

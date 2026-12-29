@@ -8,8 +8,8 @@ describe('PublicComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ PublicComponent ]
-    })
+    imports: [PublicComponent]
+})
     .compileComponents();
   }));
 

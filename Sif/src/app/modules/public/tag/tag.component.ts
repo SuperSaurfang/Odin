@@ -2,13 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Article, ArticleRequest, Paging } from 'src/app/core';
 import { RestService } from 'src/app/core/services';
-import { PageChangeEvent } from 'src/app/shared-modules/paginator';
+import { PageChangeEvent } from 'src/app/shared/paginator';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { PaginatorComponent } from '../../../shared/paginator/paginator.component';
+import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
 
 @Component({
     selector: 'app-tag',
     templateUrl: './tag.component.html',
     styleUrls: ['./tag.component.scss'],
-    standalone: false
+    imports: [FontAwesomeModule, ArticleContentRendererComponent, PaginatorComponent, SideBarComponent]
 })
 export class TagComponent implements OnInit {
   public tag = '';

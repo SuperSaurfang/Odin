@@ -11,8 +11,8 @@ describe('ArticleResultComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ArticleResultComponent ]
-    })
+    imports: [ArticleResultComponent]
+})
     .compileComponents();
   }));
 

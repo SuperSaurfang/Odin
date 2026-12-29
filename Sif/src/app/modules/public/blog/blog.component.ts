@@ -1,13 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { Article, Paging } from 'src/app/core/models';
 import { RestService } from 'src/app/core/services/rest/rest.service';
-import { PageChangeEvent } from 'src/app/shared-modules/paginator';
+import { PageChangeEvent } from 'src/app/shared/paginator';
+import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { PaginatorComponent } from '../../../shared/paginator/paginator.component';
+import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
 
 @Component({
     selector: 'app-blog',
     templateUrl: './blog.component.html',
     styleUrls: ['./blog.component.scss'],
-    standalone: false
+    imports: [ArticleContentRendererComponent, PaginatorComponent, SideBarComponent]
 })
 export class BlogComponent implements OnInit {
   public articles: Article[] = [];
