@@ -21,9 +21,6 @@
               "base": "dist"
             },
             "index": "src/index.html",
-            "polyfills": [
-              "src/polyfills.ts"
-            ],
             "tsConfig": "src/tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
@@ -77,8 +74,7 @@
               "aot": false,
               "styles": [
                 "src/styles.scss"
-              ],
-              "polyfills": "src/polyfills.ts"
+              ]
             }
           },
           "defaultConfiguration": ""
