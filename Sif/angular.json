@@ -27,8 +27,7 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss",
-              "src/app/core/scss/ckcontent.scss"
+              "src/styles.scss"
             ],
             "scripts": [],
             "extractLicenses": false,

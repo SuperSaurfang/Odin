@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '../../services';
-import { ChangeResponse, Comment, CommentStatus, Status } from 'src/app/core';
+import { ChangeResponse, Comment, CommentStatus, Status } from '../../../../core/models';
 import { CommentFilterService } from '../../services/comment-filter/comment-filter.service';
-import { DateFilter } from 'src/app/core/baseClass';
+import { DateFilter } from '../../../../core/baseClass';
 import { Subscription } from 'rxjs';
 import { NotificationService } from '../../services/notification/notification.service';
 import { FormsModule } from '@angular/forms';

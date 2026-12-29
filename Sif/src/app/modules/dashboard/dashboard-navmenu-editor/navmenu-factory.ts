@@ -1,4 +1,4 @@
-import { NavMenu } from 'src/app/core';
+import { NavMenu } from '../../../core/models';
 
 export type MenuType = 'page' | 'category' | 'label';
 
