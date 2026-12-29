@@ -38,7 +38,7 @@
     "core-js": "^3.27.2",
     "rxjs": "^7.8.0",
     "tslib": "^2.1.0",
-    "zone.js": "~0.13.3"
+    "zone.js": "~0.14.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^16.2.16",
@@ -61,6 +61,6 @@
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "^1.5.0",
     "ts-node": "~7.0.0",
-    "typescript": "^5.1.6"
+    "typescript": "~5.4.2"
   }
 }
