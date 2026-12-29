@@ -7,7 +7,7 @@ using Microsoft.Extensions.FileProviders;
 using Thor.Services;
 using Thor.Authorization;
 using Thor.Models.Config;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Thor.Services.Api;
@@ -19,6 +19,7 @@ using Thor.DatabaseProvider.Extensions;
 using Thor.DatabaseProvider;
 using Refit;
 using System;
+using System.Net.Http;
 using Thor.Services.Core;
 
 namespace Thor
@@ -40,21 +41,25 @@ namespace Thor
       services.AddTransient(optione => optione.GetRequiredService<IOptions<RestClientConfig>>().Value);
 
 
-            services.AddSingleton<IOAuthTokenProvider, OAuthTokenProvider>();
-            services.AddTransient<OAuthHttpMessageHandler>();
-            services.AddRefitClient<IOAuthTokenService>().ConfigureHttpClient((sp, c) => 
-            {
-                var config = sp.GetRequiredService<RestClientConfig>();
-                c.BaseAddress = new Uri($"https://{config.Domain}");
-            });
+      services.AddSingleton<IOAuthTokenProvider, OAuthTokenProvider>();
+      services.AddTransient<OAuthHttpMessageHandler>();
+      services.AddHttpClient("OAuthToken", (sp, client) =>
+      {
+        var config = sp.GetRequiredService<RestClientConfig>();
+        client.BaseAddress = new Uri($"https://{config.Domain}");
+      });
+      services.AddSingleton(sp => RestService.For<IOAuthTokenService>(
+        sp.GetRequiredService<IHttpClientFactory>().CreateClient("OAuthToken")));
 
-      services.AddRefitClient<IOAuthService>()
-            .ConfigureHttpClient((sp, c) => 
+      services.AddHttpClient("OAuth")
+            .ConfigureHttpClient((sp, client) =>
             {
-                var config = sp.GetRequiredService<RestClientConfig>();   
-                c.BaseAddress = new Uri($"https://{config.Domain}");
+              var config = sp.GetRequiredService<RestClientConfig>();
+              client.BaseAddress = new Uri($"https://{config.Domain}");
             })
             .AddHttpMessageHandler<OAuthHttpMessageHandler>();
+      services.AddSingleton(sp => RestService.For<IOAuthService>(
+        sp.GetRequiredService<IHttpClientFactory>().CreateClient("OAuth")));
       services.AddTransient<IFileStoreService, FileStoreService>();
       services.AddTransient<IThorPublicService, DefaultPublicService>();
       services.AddTransient<IThorSearchService, DefaultSearchService>();

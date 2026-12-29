@@ -1,10 +1,7 @@
-using Lucene.Net.Index;
-using Lucene.Net.Search;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Web;
 using Thor.Models.Dto;
 using Thor.Services.Api;
 
@@ -87,9 +84,10 @@ namespace Thor.Extensions
 
         private static string GetUserSearchQuery(IEnumerable<string> userIds)
         {
-            var rr = string.Join(" ", userIds);
-            var tt = new TermQuery(new Term("user_id", rr));
-            return tt.ToString();
+          return string.Join(" OR ", userIds
+            .Where(userId => !string.IsNullOrWhiteSpace(userId))
+            .Distinct(StringComparer.Ordinal)
+            .Select(userId => $"user_id:\"{userId}\""));
         }
 
   }
