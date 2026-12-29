@@ -79,21 +79,21 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Sif:build"
+            "buildTarget": "Sif:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "Sif:build:production"
+              "buildTarget": "Sif:build:production"
             },
             "docker": {
-              "browserTarget": "Sif:build:docker"
+              "buildTarget": "Sif:build:docker"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Sif:build"
+            "buildTarget": "Sif:build"
           }
         },
         "test": {
