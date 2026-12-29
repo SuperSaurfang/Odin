@@ -3,7 +3,7 @@
   <div>
     <div class="comment-container" *ngFor="let comment of comments; let i = index">
       <div class="commen-article-info">
-        <span>Neuer Kommentar zu {{comment.articleTitle}}</span>
+        <span>Neuer Kommentar zu {{comment.article.title}}</span>
       </div>
       <div class="comment-info-container">
         <div *ngIf="comment.userId === 'guest'" class="comment-user">

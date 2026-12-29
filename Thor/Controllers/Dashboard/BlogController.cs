@@ -112,8 +112,7 @@ namespace Thor.Controllers.Dashboard
     [Authorize("author")]
     public async Task<ActionResult<StatusResponse<IEnumerable<Article>>>> DeleteBlogArticle()
     {
-        var trash = blogService.GetArticles().Where(a => a.Status == Models.Database.ArticleStatus.Trash);
-        var status = await blogService.DeleteBlogArticles(trash);
+        var status = await blogService.DeleteBlogArticles();
         return Ok(status.ToDeleteResponse());
     }
 

@@ -7,7 +7,7 @@ import { CommentService } from './services';
   templateUrl: './comments.component.html',
   styleUrls: ['./comments.component.scss']
 })
-export class CommentsComponent implements OnInit, OnChanges {
+export class CommentsComponent implements OnChanges {
 
   @Input()
   public articleId: number;
@@ -24,16 +24,8 @@ export class CommentsComponent implements OnInit, OnChanges {
         this.comments = comments;
       });
       this.commentService.isAnswerTo().subscribe(id => {
-        if (id === null) {
-          this.isNotAnswer = true;
-        } else {
-          this.isNotAnswer = false;
-        }
+        this.isNotAnswer = id === null ? true : false;
       });
     }
   }
-
-  ngOnInit() {
-  }
-
 }

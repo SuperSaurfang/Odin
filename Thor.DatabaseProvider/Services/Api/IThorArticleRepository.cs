@@ -15,8 +15,8 @@ public interface IThorArticleRepository
     Task<Article> GetArticle(int articleId);
     Task<Article> UpdateArticle(Article article);
     Task<Article> CreateArticle(Article article);
-    Task<IEnumerable<Article>> DeleteBlogArticles(IEnumerable<Article> articles);
-    Task<IEnumerable<Article>> DeletePageArticles(IEnumerable<Article> articles);
+    Task<IEnumerable<Article>> DeleteBlogArticles();
+    Task<IEnumerable<Article>> DeletePageArticles();
     Task<Article> AddCategory(Category category, int articleId);
     Task<Article> RemoveCategory(Category category, int articleId);
     Task<Article> AddTag(Tag tag, int articleId);

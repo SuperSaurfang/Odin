@@ -27,22 +27,22 @@ internal class DefaultArticleRepository : IThorArticleRepository
         return article;
     }
 
-    public async Task<IEnumerable<Article>> DeleteBlogArticles(IEnumerable<Article> articles)
+    public async Task<IEnumerable<Article>> DeleteBlogArticles()
     {
-        var trash = articles.Where(a => a.Status == ArticleStatus.Trash && a.IsBlog);
-        context.Articles.RemoveRange(trash);
+        var articles = GetArticles()
+            .Where(a => a.Status == ArticleStatus.Trash && a.IsBlog);
+        context.Articles.RemoveRange(articles);
         await context.SaveChangesAsync();
-        articles = GetArticles();
-        return articles.Where(a => a.IsBlog);
+        return GetArticles().Where(a => a.IsBlog);
     }
 
-    public async Task<IEnumerable<Article>> DeletePageArticles(IEnumerable<Article> articles) 
+    public async Task<IEnumerable<Article>> DeletePageArticles() 
     {
-        var trash = articles.Where(a => a.Status == ArticleStatus.Trash && a.IsPage);
-        context.Articles.RemoveRange(trash);
+        var articles = GetArticles()
+            .Where(a => a.Status == ArticleStatus.Trash && a.IsPage);
+        context.Articles.RemoveRange(articles);
         await context.SaveChangesAsync();
-        articles = GetArticles();
-        return articles.Where(a => a.IsPage);
+        return GetArticles().Where(a => a.IsPage);
     }
 
     public async Task<Article> GetBlogArticle(string title)

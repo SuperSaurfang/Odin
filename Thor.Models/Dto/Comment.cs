@@ -7,7 +7,8 @@ namespace Thor.Models.Dto;
 public class Comment
 {
     public int CommentId { get; set; }
-    public Article Article { get; set; }
+    public int ArticleId { get; set; }
+    public int AnswerOfId { get; set; }
     public string UserId { get; set; }
     public User User { get; set; }
     public Comment AnswerOf { get; set; }
@@ -15,4 +16,5 @@ public class Comment
     public DateTime CreationDate { get; set; }
     public string Status { get; set; }
     public IEnumerable<Comment> Replies { get; set; }
+    public Article Article { get; set; }
 }

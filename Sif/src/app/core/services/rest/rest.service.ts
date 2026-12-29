@@ -83,9 +83,9 @@ export class RestService extends RestBase {
     );
   }
 
-  public postComment(comment: Comment): Observable<StatusResponse<Comment>> {
-    return this.httpClient.post<StatusResponse<Comment>>(`${this.basePath}/comment`, comment).pipe(
-      catchError(this.handleError<StatusResponse<Comment>>('Failed to save comment', this.errorResponse<Comment>(StatusResponseType.Create, new Comment())))
+  public postComment(comment: Comment): Observable<object> {
+    return this.httpClient.post(`${this.basePath}/comment`, comment).pipe(
+      catchError(this.handleError<object>('Failed to save comment', { }))
     );
   }
 

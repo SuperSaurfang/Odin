@@ -123,19 +123,17 @@ internal class DefaultPublicService : IThorPublicService
         return navmenus.ToNavmenuDtos();
     }
 
-    public async Task<Comment> CreateComment(Comment comment)
+    public async Task CreateComment(Comment comment)
     {
         try
         {
             // ToDo This need improvement e.q spam detection and much more
-            comment.Status = comment.UserId.Equals("guest") ? "new" : "released";
+            comment.Status = comment.User is null ? "new" : "released";
             await _commentRepository.CreateComment(comment.ToCommentDb());
-            return _commentRepository.GetComments().FirstOrDefault(i => i.Id == comment.CommentId).ToCommentDto();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Exception on creating new user comment: ");
-            return null;
         }
     }
 
@@ -143,7 +141,7 @@ internal class DefaultPublicService : IThorPublicService
     {
         var comments = await _commentRepository.GetComments()
           .Include(c => c.Replies.Where(c => c.Status == Models.Database.CommentStatus.Released))
-          .Where(c => c.Status == Models.Database.CommentStatus.Released && c.Article.Id.Equals(articleId) && c.AnswerOf == null)
+          .Where(c => c.Status == Models.Database.CommentStatus.Released && c.ArticleId.Equals(articleId) && c.AnswerOf == null)
           .OrderByDescending(x => x.CreationDate)
           .ToListAsync();
 

@@ -17,14 +17,9 @@ export class CommentComponent implements OnInit {
 
   constructor(private commentService: CommentService) { }
 
-
   ngOnInit() {
     this.commentService.isAnswerTo().subscribe(id => {
-      if (id === this.comment?.commentId) {
-        this.isAnswerTo = true;
-      } else {
-        this.isAnswerTo = false;
-      }
+      this.isAnswerTo = id === this.comment?.commentId ? true : false;
     });
   }
 

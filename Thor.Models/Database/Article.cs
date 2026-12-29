@@ -16,7 +16,6 @@ public class Article : IEntity<int>
     public ArticleStatus Status { get; set; }
     public bool IsBlog { get; set; }
     public bool IsPage { get; set; }
-    public virtual ICollection<Comment> Comments { get; set; }
-    public virtual ICollection<Category> Categories { get; set; }
-    public virtual ICollection<Tag> Tags { get; set; }
+    public virtual ICollection<Category> Categories { get; set; } = [];
+    public virtual ICollection<Tag> Tags { get; set; } = [];
 }

@@ -9,7 +9,7 @@ public interface IThorCommentRepository
 {
   IQueryable<Comment> GetComments();
   Comment GetComment(int id);
-  Task UpdateComment(Comment comment);
-  Task DeleteComments(IEnumerable<Comment> comments);
-  Task CreateComment(Comment comment);
+  Task<Comment> UpdateComment(Comment comment);
+  Task<IEnumerable<Comment>> DeleteComments();
+  Task<Comment> CreateComment(Comment comment);
 }

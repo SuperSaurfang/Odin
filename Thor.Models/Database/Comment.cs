@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using DTO = Thor.Models.Dto;
 
 namespace Thor.Models.Database;
 
 public class Comment : IEntity<int>
 {
     public int Id { get; set; }
+    public int ArticleId { get; set; }
     public string UserId { get; set; }
+    public int AnswerOfId { get; set; }
     public string CommentText { get; set; }
     public DateTime CreationDate { get; set; }
     public CommentStatus Status { get; set; }
-    public virtual ICollection<Comment> Replies { get; set; }
+    public virtual ICollection<Comment> Replies { get; set; } = [];
     public virtual Comment AnswerOf { get; set; }
     public virtual Article Article { get; set; }
 }

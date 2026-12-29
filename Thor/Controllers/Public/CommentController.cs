@@ -23,14 +23,14 @@ namespace Thor.Controllers
 
     [Produces("application/json")]
     [HttpPost]
-    public async Task<ActionResult<StatusResponse<Comment>>> PostComment(Comment comment)
+    public async Task<ActionResult> PostComment(Comment comment)
     {
-      if (comment.Article is null || comment.Article.ArticleId == 0)
+      if (comment.ArticleId == 0)
       {
         return BadRequest("The article id cannot be 0");
       }
-      var result = await _publicService.CreateComment(comment);
-      return Ok(result);
+      await _publicService.CreateComment(comment);
+      return Ok();
     }
 
     [Produces("application/json")]

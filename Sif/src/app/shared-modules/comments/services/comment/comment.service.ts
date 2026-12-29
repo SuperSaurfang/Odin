@@ -20,17 +20,8 @@ export class CommentService {
   }
 
   public saveComment(comment: Comment) {
-    this.restService.postComment(comment).subscribe(response => {
-        switch (response.responseType) {
-          case StatusResponseType.Create:
-            this.restService.getComment(comment.articleId).subscribe(response => {
-              this.commentsSubject.next(response);
-              this.commentIdSubject.next(null);
-            });
-            break;
-          default:
-            break;
-      }
+    this.restService.postComment(comment).subscribe(() => {
+      this.commentIdSubject.next(null);
     });
   }
 

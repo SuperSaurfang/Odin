@@ -59,7 +59,7 @@ export class CommentFormComponent implements OnInit {
 
     const comment: Comment = {
       articleId: this.articleId,
-      answerOf: this.commentId,
+      answerOfId: this.commentId,
       commentText: this.comment.value,
       creationDate: new Date(Date.now()),
       userId: this.isAuthenticated && this.user ? this.user.sub : 'guest'

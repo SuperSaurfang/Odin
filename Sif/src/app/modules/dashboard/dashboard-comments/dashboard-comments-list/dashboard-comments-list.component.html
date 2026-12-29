@@ -144,7 +144,7 @@
         </app-menu>
       </td>
       <td>
-        <div>Artikel: {{comment.articleTitle}}</div>
+        <div>Artikel: {{comment.article.title}}</div>
         <div *ngIf="comment.answerOf !== undefined">Kommentar: {{comment.answerOf}}</div>
       </td>
       <td>{{comment.creationDate.toLocaleDateString()}}</td>

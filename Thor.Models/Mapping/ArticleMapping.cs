@@ -33,11 +33,6 @@ public static class ArticleMapping
             articleDto.Link = $"/page/{article.Title}";
         }
 
-        if (article.Comments is not null && article.Comments.Count > 0)
-        {
-            //articleDto.Comments = article.Comments;
-        }
-
         if (article.Categories is not null  && article.Categories.Count > 0)
         {
             articleDto.Categories = article.Categories.ToCategoryDtos();

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Thor.DatabaseProvider.Context;
 using Thor.DatabaseProvider.Services.Api;
-using System;
 using Microsoft.Extensions.Logging;
 using Thor.Models.Database;
 
@@ -20,17 +19,11 @@ internal class DefaultCommentRepository : IThorCommentRepository
         this.logger = logger;
     }
 
-    public async Task CreateComment(Comment comment)
+    public async Task<Comment> CreateComment(Comment comment)
     {
-        try
-        {
-            context.Comments.Add(comment);
-            await context.SaveChangesAsync();
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error on creating new comment", ex);
-        }
+        context.Comments.Add(comment);
+        await context.SaveChangesAsync();
+        return comment;
     }
 
     public Comment GetComment(int id) 
@@ -38,35 +31,24 @@ internal class DefaultCommentRepository : IThorCommentRepository
         return context.Comments.FirstOrDefault(i => i.Id == id);
     }
 
-    public async Task DeleteComments(IEnumerable<Comment> comments)
+    public async Task<IEnumerable<Comment>> DeleteComments()
     {
-        try
-        {
-            var trash = comments.Where(a => a.Status == CommentStatus.Trash);
-            context.Comments.RemoveRange(trash);
-            await context.SaveChangesAsync();
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error on deleting comment", ex);
-        }
+        var comments = GetComments().Where(c => c.Status == CommentStatus.Trash);
+        context.Comments.RemoveRange(comments);
+        await context.SaveChangesAsync();
+        return GetComments();
     }
 
     public IQueryable<Comment> GetComments()
     {
-        return context.Comments.AsQueryable();
+        return context.Comments
+            .AsQueryable();
     }
 
-    public async Task UpdateComment(Comment comment)
+    public async Task<Comment> UpdateComment(Comment comment)
     {
-        try
-        {
-            context.Comments.Update(comment);
-            await context.SaveChangesAsync();
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error on updating comment", ex);
-        }
+        context.Comments.Update(comment);
+        await context.SaveChangesAsync();
+        return comment;
     }
 }
