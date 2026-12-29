@@ -1,20 +1,7 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
-
-import { environment } from './environments/environment';
-import { ENV, getEnv } from 'src/environments/environemnt.provider';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { AppRoutingModule } from './app/app.routing';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
 
-if (environment.production) {
-  enableProdMode();
-}
+import { appConfig } from "./app/app.config";
 
-bootstrapApplication(AppComponent, {
-    providers: [
-        importProvidersFrom(BrowserModule, AppRoutingModule, FontAwesomeModule),
-        { provide: ENV, useFactory: getEnv },
-    ]
-})
-  .catch(err => console.error(err));
+
+bootstrapApplication(AppComponent, appConfig).catch(err => console.error(err));
