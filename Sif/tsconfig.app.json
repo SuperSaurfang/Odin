@@ -5,7 +5,7 @@
     "types": []
   },
   "files": [
-    "main.ts"
+    "./src/main.ts"
   ],
   "angularCompilerOptions": {
     "extendedDiagnostics": {
