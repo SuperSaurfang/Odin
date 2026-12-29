@@ -1,11 +1,11 @@
 @if (articleType() === 'blog') {
   <h1 class="article-header">
-    <a [routerLink]="['/blog/', article()?.title]">{{article()?.title}}</a>
+    <a [routerLink]="['/blog/', $safeNavigationMigration(article()?.title)]">{{article()?.title}}</a>
   </h1>
 }
 @if (articleType() === 'page') {
   <h1 class="article-header page-header">
-    <a [routerLink]="['/page/', article()?.title]">{{article()?.title}}</a>
+    <a [routerLink]="['/page/', $safeNavigationMigration(article()?.title)]">{{article()?.title}}</a>
   </h1>
 }
 
@@ -40,7 +40,7 @@
   </div>
 }
 
-<div class="article-content ck-content" [innerHTML]="article()?.articleText | keepHtml"></div>
+<div class="article-content ck-content" [innerHTML]="$safeNavigationMigration(article()?.articleText) | keepHtml"></div>
 
 <div class="article-footer">
   @if (articleType() === 'blog' && article()?.tags?.length > 0) {
@@ -67,10 +67,10 @@
       <span class="icon-label">
         <fa-icon [icon]="['fas', 'edit']"></fa-icon>
         @if (articleType() === 'blog') {
-          <a [routerLink]="['/dashboard/posts/edit', article()?.title]">Bearbeiten</a>
+          <a [routerLink]="['/dashboard/posts/edit', $safeNavigationMigration(article()?.title)]">Bearbeiten</a>
         }
         @if (articleType() === 'page') {
-          <a [routerLink]="['/dashboard/pages/edit', article()?.title]">Bearbeiten</a>
+          <a [routerLink]="['/dashboard/pages/edit', $safeNavigationMigration(article()?.title)]">Bearbeiten</a>
         }
       </span>
     </div>
