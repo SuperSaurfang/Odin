@@ -1,4 +1,4 @@
-[![Build Status](https://dev.azure.com/radiergummi90/Odin/_apis/build/status/SuperSaurfang.Odin?branchName=master)](https://dev.azure.com/radiergummi90/Odin/_build/latest?definitionId=3&branchName=master)
+[![Build Status](https://dev.azure.com/StephanFeige/Odin/_apis/build/status%2FOdin?branchName=master)](https://dev.azure.com/StephanFeige/Odin/_build/latest?definitionId=3&branchName=master)
 # Odin
 
 Odin is a dotnet webapi called 'Thor' with a webclient app called 'Sif'. At the moment Odin isn't ready for production enviroments, but you can setup this on a local
