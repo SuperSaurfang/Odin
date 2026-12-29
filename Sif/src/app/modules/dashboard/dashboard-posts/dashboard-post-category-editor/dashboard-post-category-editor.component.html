@@ -31,7 +31,9 @@
           </div>
           <select formControlName="parent">
             <option selected [value]="null">--</option>
-            <option *ngFor="let category of categoryList" [ngValue]="category">{{category.name}}</option>
+            @for (category of categoryList; track category) {
+              <option [ngValue]="category">{{category.name}}</option>
+            }
           </select>
         </label>
         <p class="input-helper-text">Wähle hier eine Übergeordnete Kategorie aus.</p>
@@ -53,48 +55,72 @@
         </tr>
       </thead>
       <tbody>
-          <tr *ngFor="let category of categoryList; index as i">
+        @for (category of categoryList; track category; let i = $index) {
+          <tr>
             <td>
-              <div *ngIf="currentEditing !== i">{{category.name}}</div>
-              <div *ngIf="currentEditing === i">
-                <input type="text" [(ngModel)]="category.name">
-            </div>
+              @if (currentEditing !== i) {
+                <div>{{category.name}}</div>
+              }
+              @if (currentEditing === i) {
+                <div>
+                  <input type="text" [(ngModel)]="category.name">
+                </div>
+              }
             </td>
             <td>
-              <div *ngIf="currentEditing !== i">{{category.description}}</div>
-              <div *ngIf="currentEditing === i">
+              @if (currentEditing !== i) {
+                <div>{{category.description}}</div>
+              }
+              @if (currentEditing === i) {
+                <div>
                   <input type="text" [(ngModel)]="category.description">
-              </div>
+                </div>
+              }
             </td>
             <td>
-              <div *ngIf="currentEditing !== i">{{category.parent?.name}}</div>
-              <div *ngIf="currentEditing === i">
-                <select [(ngModel)]="category.parent">
-                  <option value=""></option>
-                  <option *ngFor="let optionItem of selectParentCategoryList" [ngValue]="optionItem">{{optionItem.name}}</option>
-                </select>
-              </div>
+              @if (currentEditing !== i) {
+                <div>{{category.parent?.name}}</div>
+              }
+              @if (currentEditing === i) {
+                <div>
+                  <select [(ngModel)]="category.parent">
+                    <option value=""></option>
+                    @for (optionItem of selectParentCategoryList; track optionItem) {
+                      <option [ngValue]="optionItem">{{optionItem.name}}</option>
+                    }
+                  </select>
+                </div>
+              }
             </td>
             <td>
               <div>{{category.articleCount || 0}}</div>
             </td>
             <td>
               <div class="flex">
-                <button *ngIf="currentEditing !== i" class="btn btn-icon" (click)="setCurrentEditing(i)">
-                  <fa-icon [icon]="editIcon"></fa-icon>
-                </button>
-                <button *ngIf="currentEditing !== i" class="btn btn-icon danger-text" (click)="deleteCategory(i)">
-                  <fa-icon [icon]="trashIcon"></fa-icon>
-                </button>
-                <button *ngIf="currentEditing === i" class="btn btn-icon" (click)="updateCategory(i)">
-                  <fa-icon [icon]="saveIcon"></fa-icon>
-                </button>
-                <button *ngIf="currentEditing === i" class="btn btn-icon danger-text" (click)="clearCurrentEditing()">
-                  <fa-icon [icon]="abortIcon"></fa-icon>
-                </button>
+                @if (currentEditing !== i) {
+                  <button class="btn btn-icon" (click)="setCurrentEditing(i)">
+                    <fa-icon [icon]="editIcon"></fa-icon>
+                  </button>
+                }
+                @if (currentEditing !== i) {
+                  <button class="btn btn-icon danger-text" (click)="deleteCategory(i)">
+                    <fa-icon [icon]="trashIcon"></fa-icon>
+                  </button>
+                }
+                @if (currentEditing === i) {
+                  <button class="btn btn-icon" (click)="updateCategory(i)">
+                    <fa-icon [icon]="saveIcon"></fa-icon>
+                  </button>
+                }
+                @if (currentEditing === i) {
+                  <button class="btn btn-icon danger-text" (click)="clearCurrentEditing()">
+                    <fa-icon [icon]="abortIcon"></fa-icon>
+                  </button>
+                }
               </div>
             </td>
           </tr>
+        }
       </tbody>
       <tfoot>
         <tr>

@@ -17,7 +17,9 @@
             </div>
             <select id="articile-selection" formControlName="selectedArticle">
               <option value="" disabled selected hidden>---</option>
-              <option *ngFor="let article of articles" [ngValue]="article.title">{{article.title}}</option>
+              @for (article of articles; track article) {
+                <option [ngValue]="article.title">{{article.title}}</option>
+              }
             </select>
           </label>
           <button type="submit" class="btn btn-dark" [ngClass]="{'btn-disabled': !addPageForm.valid}" [disabled]="!addPageForm.valid">Speichern</button>
@@ -34,7 +36,9 @@
             </div>
             <select id="articile-selection" formControlName="selectedCategory">
               <option value="" disabled selected hidden>---</option>
-              <option *ngFor="let category of categories" [ngValue]="category.name">{{category.name}}</option>
+              @for (category of categories; track category) {
+                <option [ngValue]="category.name">{{category.name}}</option>
+              }
             </select>
           </label>
           <button type="submit" class="btn btn-dark" [ngClass]="{'btn-disabled': !addCategoryForm.valid}" [disabled]="!addCategoryForm.valid">Speichern</button>
@@ -58,10 +62,10 @@
   </div>
   <div class="outer-container">
     <div class="content-container">
-      <app-nested-drag-drop-list [dataSource]="dataSource" 
-                [content]="navEntry" 
-                [previewContent]="preview"
-                (onSaveNestedList)="updateNavMenu($event)">
+      <app-nested-drag-drop-list [dataSource]="dataSource"
+        [content]="navEntry"
+        [previewContent]="preview"
+        (onSaveNestedList)="updateNavMenu($event)">
         <div headerContent>
           <h1>Navigations Menu Struktur</h1>
         </div>

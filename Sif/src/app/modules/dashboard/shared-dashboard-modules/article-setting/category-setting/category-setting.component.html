@@ -1,14 +1,18 @@
 <input type="text" list="categories-list" [(ngModel)]="selectedCategory" (change)="onChange($event)">
 
 <datalist id="categories-list">
-  <option *ngFor="let item of categories" [ngValue]="item">{{item.name}}</option>
+  @for (item of categories; track item) {
+    <option [ngValue]="item">{{item.name}}</option>
+  }
 </datalist>
 
 <div class="badge-container">
-  <span class="badge" *ngFor="let item of contectedCategories">
-    <span class="badge-content">{{item.name}}</span>
-    <button class="badge-remove" (click)="remove(item)">
-      <fa-icon [icon]="['fas', 'times']"></fa-icon>
-    </button>
-  </span>
+  @for (item of contectedCategories; track item) {
+    <span class="badge">
+      <span class="badge-content">{{item.name}}</span>
+      <button class="badge-remove" (click)="remove(item)">
+        <fa-icon [icon]="['fas', 'times']"></fa-icon>
+      </button>
+    </span>
+  }
 </div>

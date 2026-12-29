@@ -9,12 +9,22 @@
   </div>
 </div>
 <div class="notification-log-container">
-  <div *ngFor="let entry of history" class="notification-log-entry">
-    <fa-icon [icon]="['fas', 'exclamation-triangle']" class="danger-text" *ngIf="entry.status === 0"></fa-icon>
-    <fa-icon [icon]="['fas', 'exclamation-circle']" class="warn-text" *ngIf="entry.status === 1"></fa-icon>
-    <fa-icon [icon]="['fas', 'info-circle']" class="info-text" *ngIf="entry.status === 2"></fa-icon>
-    <fa-icon [icon]="['fas', 'check-circle']" class="ok-text" *ngIf="entry.status === 3"></fa-icon>
-    <span class="mx-1">{{entry.date | date: 'dd.MM.yy HH:mm:ss'}}: </span>
-    <span>{{entry.message}}</span>
-  </div>
+  @for (entry of history; track entry) {
+    <div class="notification-log-entry">
+      @if (entry.status === 0) {
+        <fa-icon [icon]="['fas', 'exclamation-triangle']" class="danger-text"></fa-icon>
+      }
+      @if (entry.status === 1) {
+        <fa-icon [icon]="['fas', 'exclamation-circle']" class="warn-text"></fa-icon>
+      }
+      @if (entry.status === 2) {
+        <fa-icon [icon]="['fas', 'info-circle']" class="info-text"></fa-icon>
+      }
+      @if (entry.status === 3) {
+        <fa-icon [icon]="['fas', 'check-circle']" class="ok-text"></fa-icon>
+      }
+      <span class="mx-1">{{entry.date | date: 'dd.MM.yy HH:mm:ss'}}: </span>
+      <span>{{entry.message}}</span>
+    </div>
+  }
 </div>

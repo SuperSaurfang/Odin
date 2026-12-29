@@ -14,18 +14,19 @@
       [cdkDropListConnectedTo]="connectedIds"
       [id]="item.id"
       (cdkDropListDropped)="onDragDrop($event)"
-    >
-      <div *ngFor="let child of item.children" cdkDrag>
-        <ng-container
-          *ngTemplateOutlet="listItem; context: { item: child }"
-        ></ng-container>
-
-        <ng-container
-          [ngTemplateOutlet]="previewContent"
-          [ngTemplateOutletContext]="{ $implicit: item.data }"
-          *cdkDragPreview
-        ></ng-container>
-      </div>
+      >
+      @for (child of item.children; track child) {
+        <div cdkDrag>
+          <ng-container
+            *ngTemplateOutlet="listItem; context: { item: child }"
+          ></ng-container>
+          <ng-container
+            [ngTemplateOutlet]="previewContent"
+            [ngTemplateOutletContext]="{ $implicit: item.data }"
+            *cdkDragPreview
+          ></ng-container>
+        </div>
+      }
     </div>
   </div>
 </ng-template>
@@ -42,7 +43,7 @@
       </button>
     </div>
   </div>
-  
+
 
   <div
     class="drag-root-container"
@@ -51,17 +52,18 @@
     [cdkDropListConnectedTo]="connectedIds"
     [cdkDropListData]="dataSource"
     (cdkDropListDropped)="onDragDrop($event)"
-  >
-    <div *ngFor="let item of dataSource" cdkDrag>
-      <ng-container
-        *ngTemplateOutlet="listItem; context: { item: item }"
-      ></ng-container>
-
-      <ng-container
-        [ngTemplateOutlet]="previewContent"
-        [ngTemplateOutletContext]="{ $implicit: item.data }"
-        *cdkDragPreview
-      ></ng-container>
-    </div>
+    >
+    @for (item of dataSource; track item) {
+      <div cdkDrag>
+        <ng-container
+          *ngTemplateOutlet="listItem; context: { item: item }"
+        ></ng-container>
+        <ng-container
+          [ngTemplateOutlet]="previewContent"
+          [ngTemplateOutletContext]="{ $implicit: item.data }"
+          *cdkDragPreview
+        ></ng-container>
+      </div>
+    }
   </div>
 </div>

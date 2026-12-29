@@ -1,11 +1,15 @@
 <div class="content-container">
   <div class="comment-header">
     <div class="comment-author">
-      <fa-stack *ngIf="!isUser">
-        <fa-icon class="avatar-background" [icon]="['fas', 'circle']" stackItemSize="2x" ></fa-icon>
-        <fa-icon class="avatar-foreground" [icon]="['fas', 'user']" stackItemSize="1x"></fa-icon>
-      </fa-stack>
-      <img *ngIf="isUser" [src]="comment?.user.picture" class="user-profile-picture-small">
+      @if (!isUser) {
+        <fa-stack>
+          <fa-icon class="avatar-background" [icon]="['fas', 'circle']" stackItemSize="2x" ></fa-icon>
+          <fa-icon class="avatar-foreground" [icon]="['fas', 'user']" stackItemSize="1x"></fa-icon>
+        </fa-stack>
+      }
+      @if (isUser) {
+        <img [src]="comment?.user.picture" class="user-profile-picture-small">
+      }
       <span>{{userName}} schreibt:</span>
     </div>
     <div>
@@ -17,18 +21,26 @@
   </div>
   <p>{{comment?.commentText}}</p>
   <div class="comment-footer">
-      <button (click)="onShowCommentForm()" title="Antworten" class="comment-actionline-space btn btn-light">
-          <fa-icon [icon]="['fas', 'share']"></fa-icon>
-          Antworten
+    <button (click)="onShowCommentForm()" title="Antworten" class="comment-actionline-space btn btn-light">
+      <fa-icon [icon]="['fas', 'share']"></fa-icon>
+      Antworten
+    </button>
+    <!--Feature not implemented yet-->
+    @if (false) {
+      <button title="Melden" class="comment-actionline-space btn btn-light">
+        <fa-icon [icon]="['fas', 'exclamation']"></fa-icon>
+        Melden
       </button>
-      <!--Feature not implemented yet-->
-      <button *ngIf="false" title="Melden" class="comment-actionline-space btn btn-light">
-          <fa-icon [icon]="['fas', 'exclamation']"></fa-icon>
-          Melden
-      </button>
+    }
   </div>
 </div>
-<div *ngIf="comment?.replies && comment?.replies.length > 0 || isAnswerTo" class="comment-answer-container">
-  <app-comment-form *ngIf="isAnswerTo" [articleId]="comment?.articleId" [commentId]="comment?.commentId"></app-comment-form>
-  <app-comment *ngFor="let reply of comment?.replies" [comment]="reply"></app-comment>
-</div>
+@if (comment?.replies && comment?.replies.length > 0 || isAnswerTo) {
+  <div class="comment-answer-container">
+    @if (isAnswerTo) {
+      <app-comment-form [articleId]="comment?.articleId" [commentId]="comment?.commentId"></app-comment-form>
+    }
+    @for (reply of comment?.replies; track reply) {
+      <app-comment [comment]="reply"></app-comment>
+    }
+  </div>
+}

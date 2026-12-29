@@ -1,12 +1,18 @@
-<div *ngIf="showStartpageLink">
-  <a class="application-bar-link" [routerLink]="['/blog']">
-    <fa-icon [icon]="['fas', 'home']"></fa-icon>
-    Startseite
-  </a>
-</div>
-<div *ngIf="showAdminpageLink">
-  <a class="application-bar-link" *ngIf="isAdmin" [routerLink]="['/dashboard']">
-    <fa-icon [icon]="['fas', 'tachometer-alt']"></fa-icon>
-    Website Administration
-  </a>
-</div>
+@if (showStartpageLink) {
+  <div>
+    <a class="application-bar-link" [routerLink]="['/blog']">
+      <fa-icon [icon]="['fas', 'home']"></fa-icon>
+      Startseite
+    </a>
+  </div>
+}
+@if (showAdminpageLink) {
+  <div>
+    @if (isAdmin) {
+      <a class="application-bar-link" [routerLink]="['/dashboard']">
+        <fa-icon [icon]="['fas', 'tachometer-alt']"></fa-icon>
+        Website Administration
+      </a>
+    }
+  </div>
+}

@@ -10,26 +10,28 @@
       <fa-icon [icon]="['fas', 'edit']"></fa-icon>
       Blog
     </a>
-    <ul *ngIf="rlaBlog.isActive" class="nav-child-list">
-      <li>
-        <a class="nav-entry" [routerLink]="['posts/edit']" routerLinkActive="primary-dark">
-          <fa-icon [icon]="['fas', 'plus']"></fa-icon>
-          Erstellen
-        </a>
-      </li>
-      <li>
-        <a class="nav-entry" [routerLink]="['posts/tags']" routerLinkActive="primary-dark">
-          <fa-icon [icon]="['fas', 'tags']"></fa-icon>
-          Tags
-        </a>
-      </li>
-      <li>
-        <a class="nav-entry" [routerLink]="['posts/categories']" routerLinkActive="primary-dark">
-          <fa-icon [icon]="['fas', 'list']"></fa-icon>
-          Kategorien
-        </a>
-      </li>
-    </ul>
+    @if (rlaBlog.isActive) {
+      <ul class="nav-child-list">
+        <li>
+          <a class="nav-entry" [routerLink]="['posts/edit']" routerLinkActive="primary-dark">
+            <fa-icon [icon]="['fas', 'plus']"></fa-icon>
+            Erstellen
+          </a>
+        </li>
+        <li>
+          <a class="nav-entry" [routerLink]="['posts/tags']" routerLinkActive="primary-dark">
+            <fa-icon [icon]="['fas', 'tags']"></fa-icon>
+            Tags
+          </a>
+        </li>
+        <li>
+          <a class="nav-entry" [routerLink]="['posts/categories']" routerLinkActive="primary-dark">
+            <fa-icon [icon]="['fas', 'list']"></fa-icon>
+            Kategorien
+          </a>
+        </li>
+      </ul>
+    }
   </li>
   <li>
     <a class="nav-entry" [routerLink]="['pages']" routerLinkActive="primary-dark">
