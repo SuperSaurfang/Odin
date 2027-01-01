@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Article, ArticleRequest, Paging } from '@app/core';
 import { RestService } from '@app/core/services';
@@ -18,39 +18,35 @@ export class CategoryComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private restService = inject(RestService);
 
-  public category = '';
-  public articles: Article[] = [];
-  public paging: Paging = {
+  public category = signal<string>('');
+  public articles = signal<Article[]>([]);
+  public paging = signal<Paging>({
     currentPage: 1,
     itemsPerPage: 5,
     totalPages: 1,
-  }
-
-  
-
-  
+  });
 
   ngOnInit() {
     this.route.params.subscribe(params => {
-      this.category = params['category'];
+      this.category.set(params['category']);
 
-      this.loadArticles(this.paging);
+      this.loadArticles(this.paging());
     });
   }
 
   public onPageChange(event: PageChangeEvent) {
-    this.paging.currentPage = event.page;
-    this.loadArticles(this.paging);
+    this.paging.update(paging => ({ ...paging, currentPage: event.page }));
+    this.loadArticles(this.paging());
   }
 
   private loadArticles(paging: Paging) {
     const request: ArticleRequest = {
-      name: this.category,
+      name: this.category(),
       paging: paging
     };
     this.restService.getCategoryByName(request).subscribe(response => {
-      this.articles = response.articles
-      this.paging = response.paging;
+      this.articles.set(response.articles);
+      this.paging.set(response.paging);
     });
   }
 

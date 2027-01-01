@@ -1,11 +1,11 @@
 <div class="flex-grow">
-  @for (article of articles; track article) {
+  @for (article of articles(); track article) {
     <div class="content-container">
       <app-article-content-renderer [article]="article" articleType="blog"></app-article-content-renderer>
     </div>
   }
-  @if (paging.totalPages > 1) {
-    <app-paginator [paging]="paging" (pageChange)="onPageChange($event)"></app-paginator>
+  @if (paging().totalPages > 1) {
+    <app-paginator [paging]="paging()" (pageChange)="onPageChange($event)"></app-paginator>
   }
 </div>
 <app-side-bar></app-side-bar>

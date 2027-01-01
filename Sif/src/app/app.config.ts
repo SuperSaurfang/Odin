@@ -13,6 +13,7 @@ import { fab } from "@fortawesome/free-brands-svg-icons";
 import { provideEnvironment, ENV } from "@environment/environemnt.provider";
 import { routes } from "./app.routing";
 import { UserService, WindowsScrollService, RestService,  SearchService } from "./core/services";
+import { CommentService } from '@app/shared/comments/services'
 import { AuthClientConfig, provideAuth0 } from "@auth0/auth0-angular";
 import { JwtModule } from "@auth0/angular-jwt";
 
@@ -58,6 +59,7 @@ export const appConfig: ApplicationConfig = {
     UserService,
     WindowsScrollService,
     RestService,
-    SearchService
+    SearchService,
+    CommentService,
   ],
 };

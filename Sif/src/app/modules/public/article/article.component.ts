@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Article } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { RestService } from '@app/core/services';
@@ -16,16 +16,12 @@ export class ArticleComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private restService = inject(RestService);
 
-  public article: Article = { categories: [], tags: [] };
-
-  
-
-  
+  public article = signal<Article>({ categories: [], tags: [] });
 
   ngOnInit() {
     this.route.params.subscribe(params => {
       this.restService.getBlogByTitle(params['title']).subscribe(article => {
-        this.article = article;
+        this.article.set(article);
       });
     });
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Article, Paging } from '@app/core/models';
 import { RestService } from '@app/core/services/rest/rest.service';
 import { PageChangeEvent } from '@app/shared/paginator';
@@ -15,30 +15,26 @@ import { SideBarComponent } from '@app/shared/side-bar/side-bar.component';
 export class BlogComponent implements OnInit {
   private restService = inject(RestService);
 
-  public articles: Article[] = [];
-  public paging: Paging = {
+  public articles = signal<Article[]>([]);
+  public paging = signal<Paging>({
     currentPage: 1,
     itemsPerPage: 5,
     totalPages: 1,
-  }
-
-  
-
-  
+  });
 
   ngOnInit() {
     this.loadArticles()
   }
 
   public onPageChange(event: PageChangeEvent) {
-    this.paging.currentPage = event.page;
+    this.paging.update(paging => ({ ...paging, currentPage: event.page }));
     this.loadArticles();
   }
 
   private loadArticles() {
-    this.restService.getBlog(this.paging).subscribe(response => {
-      this.articles = response.articles;
-      this.paging = response.paging;
+    this.restService.getBlog(this.paging()).subscribe(response => {
+      this.articles.set(response.articles);
+      this.paging.set(response.paging);
     })
   }
 

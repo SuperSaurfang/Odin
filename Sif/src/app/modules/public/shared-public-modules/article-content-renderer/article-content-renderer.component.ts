@@ -1,4 +1,4 @@
-import { Component, OnInit, input, inject } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 import { Article } from '@app/core';
 import { UserService } from '@app/core/services';
 import { RouterLink } from '@angular/router';
@@ -13,19 +13,10 @@ type ArticleType = 'blog' | 'page';
     styleUrls: ['./article-content-renderer.component.scss'],
     imports: [RouterLink, FontAwesomeModule, KeepHtmlPipe]
 })
-export class ArticleContentRendererComponent implements OnInit {
+export class ArticleContentRendererComponent {
   private userService = inject(UserService);
-
   public readonly article = input<Article | undefined>(undefined);
-
   public readonly articleType = input<ArticleType>('blog');
-
-  
-
-  
-
-  ngOnInit() {
-  }
 
   public hasPermisson(): boolean {
     return this.userService.hasUserPermission(['admin', 'author']);

@@ -2,18 +2,18 @@
   <div class="content-container">
     <h1 class="header-icon">
       <fa-icon [icon]="['fas', 'folder']"></fa-icon>
-      <span>Beiträge in der Kategorie {{category}}:</span>
+      <span>Beiträge in der Kategorie {{category()}}:</span>
     </h1>
   </div>
 
-  @for (article of articles; track article) {
+  @for (article of articles(); track article.articleId) {
     <div class="content-container">
       <app-article-content-renderer [article]="article" articleType="blog"></app-article-content-renderer>
     </div>
   }
 
-  @if (paging.totalPages > 1) {
-    <app-paginator [paging]="paging" (pageChange)="onPageChange($event)"></app-paginator>
+  @if (paging().totalPages > 1) {
+    <app-paginator [paging]="paging()" (pageChange)="onPageChange($event)"></app-paginator>
   }
 </div>
 

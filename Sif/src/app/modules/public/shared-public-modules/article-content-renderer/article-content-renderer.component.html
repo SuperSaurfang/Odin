@@ -27,7 +27,7 @@
           <span class="icon-label">
             <fa-icon [icon]="['fas', 'folder']"></fa-icon>
             <span>Kategorien: </span>
-            @for (category of currentArticle.categories; track category; let last = $last) {
+            @for (category of currentArticle.categories; track category.categoryId; let last = $last) {
               <span>
                 <a [routerLink]="['/category', category.name]">{{category.name}}</a>
                 @if (!last) {

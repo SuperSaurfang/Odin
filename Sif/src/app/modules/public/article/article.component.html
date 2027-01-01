@@ -1,12 +1,12 @@
 <div class="content-container">
-  <app-article-content-renderer [article]="article" articleType="blog"></app-article-content-renderer>
+  <app-article-content-renderer [article]="article()" articleType="blog"></app-article-content-renderer>
 </div>
 
 <div class="content-container">
   <h2>
     <fa-icon [icon]="['fas', 'comments']"></fa-icon>
-    Kommentare zu "{{article?.title}}"
+    Kommentare zu "{{article()?.title}}"
   </h2>
 </div>
 
-<app-comments [articleId]="article.articleId"></app-comments>
+<app-comments [articleId]="article().articleId"></app-comments>
