@@ -37,13 +37,13 @@ export class RestPostsService extends RestBase {
 
   public createBlog(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.post<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Create, {})))
+      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Create, { categories: [], tags: [] })))
     );
   }
 
   public updateBlog(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.put<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Update, {})))
+      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Update, { categories: [], tags: [] })))
     );
   }
 
@@ -55,7 +55,7 @@ export class RestPostsService extends RestBase {
 
   public addCategoryToArticle(artcileId: number, category: Category): Observable<StatusResponse<Article>> {
     return this.httpClient.post<StatusResponse<Article>>(`${this.basePath}/category/${artcileId}`, category).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Failed to add category', this.errorResponse<Article>(StatusResponseType.Create, { })))
+      catchError(this.handleError<StatusResponse<Article>>('Failed to add category', this.errorResponse<Article>(StatusResponseType.Create, { categories: [], tags: [] })))
     );
   }
 

@@ -26,9 +26,7 @@ export class CommentsComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     const articleId = this.articleId();
     if (articleId) {
-      this.commentService.loadComments(articleId).subscribe(comments => {
-        this.comments.set(comments);
-      });
+      this.comments.set(this.commentService.loadComments(articleId)());
     }
   }
 }

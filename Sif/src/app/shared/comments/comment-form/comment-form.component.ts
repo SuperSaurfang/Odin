@@ -38,7 +38,7 @@ export class CommentFormComponent implements OnInit {
         this.user = user;
       } else {
         this.isAuthenticated = false;
-        this.user = user;
+        this.user = null;
       }
     });
   }
@@ -62,10 +62,11 @@ export class CommentFormComponent implements OnInit {
 
     const comment: Comment = {
       articleId: this.articleId(),
-      answerOfId: this.commentId(),
-      commentText: this.comment.value,
+      answerOfId: this.commentId() ?? undefined,
+      commentText: this.comment.value ?? '',
       creationDate: new Date(Date.now()),
-      userId: this.isAuthenticated && this.user ? this.user.sub : 'guest'
+      userId: this.isAuthenticated && this.user ? this.user.sub : 'guest',
+      replies: []
     };
     this.commentService.saveComment(comment);
   }

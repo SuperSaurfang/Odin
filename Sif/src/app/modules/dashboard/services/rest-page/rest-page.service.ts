@@ -32,13 +32,13 @@ export class RestPageService extends RestBase {
 
   public savePage(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.post<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Unable to save page', this.errorResponse(StatusResponseType.Create, {})))
+      catchError(this.handleError<StatusResponse<Article>>('Unable to save page', this.errorResponse(StatusResponseType.Create, { categories: [], tags: [] })))
     );
   }
 
   public updatePage(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.put<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Unable to update page', this.errorResponse(StatusResponseType.Update, {})))
+      catchError(this.handleError<StatusResponse<Article>>('Unable to update page', this.errorResponse(StatusResponseType.Update, { categories: [], tags: [] })))
     );
   }
 

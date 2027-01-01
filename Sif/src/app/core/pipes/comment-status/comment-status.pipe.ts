@@ -4,7 +4,7 @@ import { CommentStatus } from '@app/core/models';
 @Pipe({ name: 'commentstatus' })
 export class CommentStatusPipe implements PipeTransform {
 
-  transform(value: CommentStatus ): string {
+  transform(value: CommentStatus | null | undefined): string {
     switch (value) {
       case 'new':
         return 'Status: Neu';

@@ -15,7 +15,7 @@ export abstract class ArticleEditorService {
     protected article!: Article;
     protected mode: Mode = 'create';
 
-    protected readonly articleSubject = signal<Article>({});
+    protected readonly articleSubject = signal<Article>({ categories: [], tags: [] });
 
     private readonly articleCreated = signal(false);
 
@@ -79,9 +79,9 @@ export abstract class ArticleEditorService {
         this.saveOrUpdate();
     }
 
-    public quickDraftCreate(data: Partial<{title: string, text: string}>): import('@angular/core').Signal<boolean> {
-      this.article.title = data.title;
-      this.article.articleText = data.text;
+    public quickDraftCreate(data: Partial<{title: string | null, text: string | null}>): import('@angular/core').Signal<boolean> {
+      this.article.title = data.title ?? '';
+      this.article.articleText = data.text ?? '';
       this.article.status = 'draft';
       this.saveOrUpdate();
       return this.articleCreated.asReadonly();

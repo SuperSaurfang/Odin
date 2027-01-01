@@ -145,7 +145,7 @@ export class NavmenuService {
   public getNextOrderValue(): number {
     let currentMax = 0;
     if(this.navMenuList.length > 0) {
-      currentMax = Math.max.apply(currentMax, this.navMenuList.map(value => value.navmenuOrder));
+      currentMax = Math.max.apply(currentMax, this.navMenuList.map(value => value.navmenuOrder ?? 0));
     }
     return ++currentMax;
   }
@@ -218,19 +218,23 @@ export class NavmenuService {
 
   public updateNavMenuStructure(navMenu: NavMenu[], parentId = -1, order = 1) {
     navMenu.forEach(entry => {
+      const navmenuId = entry.navmenuId;
+      if (navmenuId === undefined) {
+        return;
+      }
       if(parentId === -1) {
-        this.removeParent(entry.navmenuId, false);
+        this.removeParent(navmenuId, false);
       } else {
-        this.setParent(entry.navmenuId, parentId, false);
+        this.setParent(navmenuId, parentId, false);
       }
 
-      this.setOrder(entry.navmenuId, order);
+      this.setOrder(navmenuId, order);
       order++;
-      order = this.updateNavMenuStructure(entry.children, entry.navmenuId, order);
+      order = this.updateNavMenuStructure(entry.children, navmenuId, order);
     });
 
     if(parentId === -1) {
-      this.navMenuList.sort((a, b) => a.navmenuOrder - b.navmenuOrder);
+      this.navMenuList.sort((a, b) => (a.navmenuOrder ?? 0) - (b.navmenuOrder ?? 0));
       this.reorderNavMenu(this.navMenuList);
     }
 
@@ -260,7 +264,9 @@ export class NavmenuService {
     list.forEach(item => {
       if (item.parentId === navMenuId) {
         childrenTree = list.filter(f => f.navmenuId === item.navmenuId);
-        childrenTree = childrenTree.concat(this.resolveChildren(item.navmenuId, this.navMenuList));
+        if (item.navmenuId !== undefined) {
+          childrenTree = childrenTree.concat(this.resolveChildren(item.navmenuId, this.navMenuList));
+        }
       }
     });
     return childrenTree;

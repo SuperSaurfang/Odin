@@ -32,6 +32,8 @@ export class PageEditorService extends ArticleEditorService {
       hasCommentsEnabled: true,
       hasDateAuthorEnabled: true,
       userId: user.sub,
+      categories: [],
+      tags: []
     };
     this.setMode('create');
   }

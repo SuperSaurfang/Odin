@@ -1,4 +1,4 @@
-import { Component, OnInit, forwardRef, input, output } from '@angular/core';
+import { Component, OnInit, forwardRef, input, output, signal, effect } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
@@ -20,6 +20,7 @@ export class CheckboxComponent implements OnInit, ControlValueAccessor {
   public readonly isIndeterminate = input(false);
 
   public readonly isChecked = input(false);
+  public readonly checked = signal(false);
 
   public readonly label = input('');
 
@@ -28,15 +29,15 @@ export class CheckboxComponent implements OnInit, ControlValueAccessor {
   controlValueAccessorChangeFn = (_: any) => { };
   controlValueAccessorOnTouchedFn = (_: any) => { };
 
-  
+  constructor() {
+    effect(() => this.checked.set(this.isChecked()));
+  }
 
   ngOnInit() {
   }
 
   writeValue(value: any): void {
-    if (value) {
-      this.isChecked = value;
-    }
+    this.checked.set(Boolean(value));
   }
 
   registerOnChange(fn: any): void {
@@ -47,9 +48,9 @@ export class CheckboxComponent implements OnInit, ControlValueAccessor {
   }
 
   public onClick(event: MouseEvent) {
-    this.isChecked = !this.isChecked();
+    this.checked.update(value => !value);
     event.stopPropagation();
-    const isChecked = this.isChecked();
+    const isChecked = this.checked();
     this.controlValueAccessorChangeFn(isChecked);
     this.change.emit(isChecked);
   }

@@ -44,7 +44,9 @@ export class DashboardQuickCreateComponent extends DashboardItemComponent implem
 
   private initArticle() {
     this.userService.getUser().subscribe(user => {
-      this.postEditor.createArticle(user);
+      if (user) {
+        this.postEditor.createArticle(user);
+      }
     })
   }
 }

@@ -76,7 +76,9 @@ export class DashboardNewestCommentsComponent extends DashboardItemComponent imp
   }
 
   private sortByDate(a: Comment, b: Comment) {
-    return b.creationDate.getTime() - a.creationDate.getTime();
+    const aTime = a.creationDate?.getTime() ?? 0;
+    const bTime = b.creationDate?.getTime() ?? 0;
+    return bTime - aTime;
   }
 
   private pushNotification(message: string, status: Status) {

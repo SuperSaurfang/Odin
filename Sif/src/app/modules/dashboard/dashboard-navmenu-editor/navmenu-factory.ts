@@ -17,7 +17,8 @@ function pageMenu(menu: NavMenu): NavMenu {
   return {
     link: `/page/${menu.displayText}`,
     displayText: menu.displayText,
-    navmenuOrder: menu.navmenuOrder
+    navmenuOrder: menu.navmenuOrder,
+    children: []
   };
 }
 
@@ -25,7 +26,8 @@ function categoryMenu(menu: NavMenu): NavMenu {
   return {
     link: `/category/${menu.displayText}`,
     displayText: menu.displayText,
-    navmenuOrder: menu.navmenuOrder
+    navmenuOrder: menu.navmenuOrder,
+    children: []
   };
 }
 

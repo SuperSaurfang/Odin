@@ -71,11 +71,11 @@ export class DashboardNavmenuEditorComponent implements OnInit {
   private getFormValue(type: MenuType) {
     switch (type) {
       case 'page':
-        return this.addPageForm.value['selectedArticle'];
+        return this.addPageForm.value['selectedArticle'] ?? '';
       case 'category':
-        return this.addCategoryForm.value['selectedCategory'];
+        return this.addCategoryForm.value['selectedCategory'] ?? '';
       case 'label':
-        return this.addLabelForm.value['label'];
+        return this.addLabelForm.value['label'] ?? '';
     }
   }
 

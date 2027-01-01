@@ -13,12 +13,15 @@ export class CommentFilterService extends FilterBase<Comment> {
     let filtered = this.originObject();
     // filter period
     if (!this.currentFilter.dateFilter.startDate && this.currentFilter.dateFilter.endDate) {
-      filtered = filtered.filter(comment => comment.creationDate <= this.currentFilter.dateFilter.endDate);
+      filtered = filtered.filter(comment => comment.creationDate !== undefined
+        && comment.creationDate <= this.currentFilter.dateFilter.endDate!);
     } else if (!this.currentFilter.dateFilter.endDate && this.currentFilter.dateFilter.startDate) {
-      filtered = filtered.filter(comment => comment.creationDate >= this.currentFilter.dateFilter.startDate);
+      filtered = filtered.filter(comment => comment.creationDate !== undefined
+        && comment.creationDate >= this.currentFilter.dateFilter.startDate!);
     } else if (this.currentFilter.dateFilter.endDate && this.currentFilter.dateFilter.startDate) {
-      filtered = filtered.filter(comment => comment.creationDate >= this.currentFilter.dateFilter.startDate
-        && comment.creationDate <= this.currentFilter.dateFilter.endDate);
+      filtered = filtered.filter(comment => comment.creationDate !== undefined
+        && comment.creationDate >= this.currentFilter.dateFilter.startDate!
+        && comment.creationDate <= this.currentFilter.dateFilter.endDate!);
     }
 
     // filter status
@@ -29,8 +32,8 @@ export class CommentFilterService extends FilterBase<Comment> {
     // simple search
     if (this.currentFilter.searchTerm.length > 0) {
       filtered = filtered.filter(comment =>
-        comment.user.nickname.includes(this.currentFilter.searchTerm)
-        || comment.commentText.includes(this.currentFilter.searchTerm)
+        (comment.user?.nickname ?? '').includes(this.currentFilter.searchTerm)
+        || (comment.commentText ?? '').includes(this.currentFilter.searchTerm)
         );
     }
     this.filteredObject.set(filtered);

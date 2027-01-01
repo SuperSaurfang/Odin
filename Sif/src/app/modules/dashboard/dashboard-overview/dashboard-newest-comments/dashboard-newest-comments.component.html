@@ -4,7 +4,7 @@
     @for (comment of comments; track comment; let i = $index) {
       <div class="comment-container">
         <div class="commen-article-info">
-          <span>Neuer Kommentar zu {{comment.article.title}}</span>
+          <span>Neuer Kommentar zu {{comment.article?.title ?? ''}}</span>
         </div>
         <div class="comment-info-container">
           @if (comment.userId === 'guest') {
@@ -18,8 +18,8 @@
           }
           @if (comment.userId !== 'guest') {
             <div class="comment-user">
-              <img class="user-profile-picture-small" [src]="comment.user.picture">
-              <span class="ml-1">{{comment.user.nickname}}</span>
+              <img class="user-profile-picture-small" [src]="comment.user?.picture">
+              <span class="ml-1">{{comment.user?.nickname ?? 'Gast'}}</span>
             </div>
           }
           <div class="comment-date">

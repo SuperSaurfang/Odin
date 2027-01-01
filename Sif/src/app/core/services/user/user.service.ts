@@ -34,7 +34,7 @@ export class UserService {
     this.authService.logout();
   }
 
-  public getUser(): Observable<User> {
+  public getUser(): Observable<User | null | undefined> {
     return this.authService.user$;
   }
 

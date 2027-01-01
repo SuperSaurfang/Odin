@@ -78,7 +78,7 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   public setParent() {
     const parentId = this.navMenuForm.controls['selectedParent'].value;
     const navmenuId = this.navMenuEntry().navmenuId;
-    if (navmenuId !== undefined) {
+    if (navmenuId !== undefined && parentId !== null) {
       this.navMenuService.setParent(navmenuId, parentId);
     }
   }

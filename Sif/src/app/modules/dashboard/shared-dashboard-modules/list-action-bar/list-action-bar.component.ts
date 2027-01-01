@@ -47,7 +47,9 @@ export class ListActionBarComponent implements OnInit {
   }
 
   public executeAction() {
-    this.ExecuteAction.emit(this.selectedAction);
+    if (this.selectedAction) {
+      this.ExecuteAction.emit(this.selectedAction);
+    }
   }
 
   public changeDateFilter() {

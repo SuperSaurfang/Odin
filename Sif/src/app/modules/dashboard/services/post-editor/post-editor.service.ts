@@ -105,7 +105,11 @@ export class PostEditorService extends ArticleEditorService {
     const result = this.article.categories.find(item => item.categoryId === category.categoryId);
 
     if (!result) {
-      this.restService.addCategoryToArticle(this.article.articleId, category).subscribe(response => {
+      const articleId = this.article.articleId;
+      if (articleId === undefined) {
+        return false;
+      }
+      this.restService.addCategoryToArticle(articleId, category).subscribe(response => {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.categories.push(category);
@@ -130,7 +134,11 @@ export class PostEditorService extends ArticleEditorService {
     const index = this.article.categories.findIndex(item => item.categoryId === category.categoryId);
 
     if (index >= 0) {
-      this.restService.removeCategoryFromArticle(this.article.articleId, category).subscribe(response => {
+      const articleId = this.article.articleId;
+      if (articleId === undefined) {
+        return false;
+      }
+      this.restService.removeCategoryFromArticle(articleId, category).subscribe(response => {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.categories.splice(index, 1);

@@ -9,41 +9,43 @@
   </h1>
 }
 
-@if (article()?.hasDateAuthorEnabled) {
-  <div class="article-info">
-    <span class="icon-label">
-      <fa-icon [icon]="['fas', 'user']"></fa-icon>
-      <span>{{article()?.user?.nickname}}</span>
-    </span>
-    <span class="spacer">/</span>
-    <span class="icon-label">
-      <fa-icon [icon]="['fas', 'calendar-day']"></fa-icon>
-      <span>verfasst am {{article().creationDate.toLocaleDateString()}}</span>
-    </span>
-    @if (articleType() ==='blog' && article()?.categories?.length > 0) {
-      <div class="inline">
-        <span class="spacer">/</span>
-        <span class="icon-label">
-          <fa-icon [icon]="['fas', 'folder']"></fa-icon>
-          <span>Kategorien: </span>
-          @for (category of article()?.categories; track category; let last = $last) {
-            <span>
-              <a [routerLink]="['/category', category.name]">{{category.name}}</a>
-              @if (!last) {
-                <span>, </span>
-              }
-            </span>
-          }
-        </span>
-      </div>
-    }
-  </div>
+@if (article(); as currentArticle) {
+  @if (currentArticle.hasDateAuthorEnabled) {
+    <div class="article-info">
+      <span class="icon-label">
+        <fa-icon [icon]="['fas', 'user']"></fa-icon>
+        <span>{{currentArticle.user?.nickname}}</span>
+      </span>
+      <span class="spacer">/</span>
+      <span class="icon-label">
+        <fa-icon [icon]="['fas', 'calendar-day']"></fa-icon>
+        <span>verfasst am {{currentArticle.creationDate?.toLocaleDateString() ?? ''}}</span>
+      </span>
+      @if (articleType() === 'blog' && (currentArticle.categories?.length ?? 0) > 0) {
+        <div class="inline">
+          <span class="spacer">/</span>
+          <span class="icon-label">
+            <fa-icon [icon]="['fas', 'folder']"></fa-icon>
+            <span>Kategorien: </span>
+            @for (category of currentArticle.categories; track category; let last = $last) {
+              <span>
+                <a [routerLink]="['/category', category.name]">{{category.name}}</a>
+                @if (!last) {
+                  <span>, </span>
+                }
+              </span>
+            }
+          </span>
+        </div>
+      }
+    </div>
+  }
 }
 
-<div class="article-content ck-content" [innerHTML]="$safeNavigationMigration(article()?.articleText) | keepHtml"></div>
+<div class="article-content ck-content" [innerHTML]="(article()?.articleText ?? '') | keepHtml"></div>
 
 <div class="article-footer">
-  @if (articleType() === 'blog' && article()?.tags?.length > 0) {
+  @if (articleType() === 'blog' && (article()?.tags?.length ?? 0) > 0) {
     <div class="inline">
       <span class="icon-label">
         <fa-icon [icon]="['fas', 'tag']"></fa-icon>

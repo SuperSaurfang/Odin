@@ -1,12 +1,12 @@
 <label>
-  <input [indeterminate]="isIndeterminate()" [value]="isChecked()" (click)="onClick($event)" (change)="onChange($event)" type="checkbox">
-  @if (!isChecked() && !isIndeterminate()) {
+  <input [indeterminate]="isIndeterminate()" [checked]="checked()" (click)="onClick($event)" (change)="onChange($event)" type="checkbox">
+  @if (!checked() && !isIndeterminate()) {
     <fa-icon [icon]="['far', 'square']" size="lg"></fa-icon>
   }
-  @if (isChecked() && !isIndeterminate()) {
+  @if (checked() && !isIndeterminate()) {
     <fa-icon class="ok-text" [icon]="['far', 'check-square']" size="lg"></fa-icon>
   }
-  @if (!isChecked() && isIndeterminate()) {
+  @if (!checked() && isIndeterminate()) {
     <fa-icon class="info-text" [icon]="['far', 'square-minus']" size="lg"></fa-icon>
   }
   <span>{{label()}}</span>

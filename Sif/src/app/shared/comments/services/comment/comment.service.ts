@@ -28,7 +28,7 @@ export class CommentService {
     });
   }
 
-  public setAnswer(commentId: number) {
+  public setAnswer(commentId: number | null) {
     this.commentId.set(commentId);
   }
 

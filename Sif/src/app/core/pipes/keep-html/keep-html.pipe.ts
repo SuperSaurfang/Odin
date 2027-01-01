@@ -9,8 +9,8 @@ export class KeepHtmlPipe implements PipeTransform {
 
 
   constructor() {}
-  transform(value: string): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(value);
+  transform(value: string | null | undefined): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(value ?? '');
   }
 
 }
