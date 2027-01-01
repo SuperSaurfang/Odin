@@ -15,26 +15,26 @@ export class CommentComponent {
   private commentService = inject(CommentService);
 
 
-  public readonly comment = input<Comment>(undefined);
+  public readonly comment = input<Comment | undefined>(undefined);
 
   public readonly isAnswerTo = computed(() =>
     this.commentService.isAnswerTo()() === this.comment()?.commentId
   );
 
   public onShowCommentForm() {
-    this.commentService.setAnswer(this.comment().commentId);
+    this.commentService.setAnswer(this.comment()?.commentId!);
   }
 
   public get userName() {
     const comment = this.comment();
-    if (!comment.user) {
+    if (!comment?.user) {
       return "Gast"
     }
     return comment.user.nickname;
   }
 
   public get isUser(): boolean {
-    return this.comment().userId !== 'guest'
+    return this.comment()?.userId !== 'guest'
   }
 
 }

@@ -8,14 +8,14 @@
         </fa-stack>
       }
       @if (isUser) {
-        <img [src]="$safeNavigationMigration(comment()?.user.picture)" class="user-profile-picture-small">
+        <img [src]="$safeNavigationMigration(comment()?.user?.picture)" class="user-profile-picture-small">
       }
       <span>{{userName}} schreibt:</span>
     </div>
     <div>
       <fa-icon class="comment-actionline-smallspace" [icon]="['fas', 'calendar-day']"></fa-icon>
       <span>
-        {{comment()?.creationDate.toLocaleDateString()}} um {{comment()?.creationDate.toLocaleTimeString()}}
+        {{comment()?.creationDate?.toLocaleDateString()}} um {{comment()?.creationDate?.toLocaleTimeString()}}
       </span>
     </div>
   </div>
@@ -34,10 +34,10 @@
     }
   </div>
 </div>
-@if (comment()?.replies && comment()?.replies.length > 0 || isAnswerTo()) {
+@if (comment()?.replies && comment()?.replies!.length > 0 || isAnswerTo()) {
   <div class="comment-answer-container">
     @if (isAnswerTo()) {
-      <app-comment-form [articleId]="$safeNavigationMigration(comment()?.articleId)" [commentId]="$safeNavigationMigration(comment()?.commentId)"></app-comment-form>
+      <app-comment-form [articleId]="comment()?.articleId!" [commentId]="comment()?.commentId!"></app-comment-form>
     }
     @for (reply of comment()?.replies; track reply) {
       <app-comment [comment]="reply"></app-comment>

@@ -3,7 +3,7 @@
     <div>
       <ng-container
         [ngTemplateOutlet]="content()"
-        [ngTemplateOutletContext]="{ $implicit: item.data }"
+        [ngTemplateOutletContext]="getTemplateContext(item)"
       ></ng-container>
     </div>
 
@@ -22,7 +22,7 @@
           ></ng-container>
           <ng-container
             [ngTemplateOutlet]="previewContent()"
-            [ngTemplateOutletContext]="{ $implicit: item.data }"
+            [ngTemplateOutletContext]="getTemplateContext(child)"
             *cdkDragPreview
           ></ng-container>
         </div>
@@ -60,7 +60,7 @@
         ></ng-container>
         <ng-container
           [ngTemplateOutlet]="previewContent()"
-          [ngTemplateOutletContext]="{ $implicit: item.data }"
+          [ngTemplateOutletContext]="getTemplateContext(item)"
           *cdkDragPreview
         ></ng-container>
       </div>

@@ -1,7 +1,13 @@
-import * as uuid from 'uuid';
-
 export interface BaseNode<T extends BaseNode<T>> {
-  children?: T[];
+  children: T[];
+}
+
+function createId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
 export class NestedDragDropDatasource<T extends BaseNode<T>> {
@@ -11,7 +17,7 @@ export class NestedDragDropDatasource<T extends BaseNode<T>> {
 
   constructor(data: T) {
     this.data = data;
-    this.id = uuid.v4();
+    this.id = createId();
     if(data.children) {
       data.children.forEach((item) => {
         const source = new NestedDragDropDatasource<T>(item);

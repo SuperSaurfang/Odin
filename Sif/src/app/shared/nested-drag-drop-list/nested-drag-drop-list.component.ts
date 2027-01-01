@@ -15,8 +15,8 @@ export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnCha
   private readonly restoreValue = signal<NestedDragDropDatasource<T>[] | undefined>(undefined);
 
   public readonly dataSource = input<NestedDragDropDatasource<T>[]>([]);
-  public readonly content = input<TemplateRef<T>>();
-  public readonly previewContent = input<TemplateRef<T>>();
+  public readonly content = input<TemplateRef<{ $implicit: T }>>();
+  public readonly previewContent = input<TemplateRef<{ $implicit: T }>>();
   public readonly onSaveNestedList = output<T[]>();
 
   public get connectedIds() {
@@ -68,6 +68,10 @@ export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnCha
       dataSource.splice(0, dataSource.length, ...structuredClone(restoreValue));
       this.updateData(dataSource);
     }
+  }
+
+  public getTemplateContext(item: NestedDragDropDatasource<T>): { $implicit: T } {
+    return { $implicit: item.data };
   }
 
   private updateData(dataSource: NestedDragDropDatasource<T>[]) {
