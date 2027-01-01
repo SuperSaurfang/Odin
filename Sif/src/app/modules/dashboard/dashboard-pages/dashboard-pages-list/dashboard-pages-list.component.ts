@@ -1,10 +1,10 @@
 import { Component, OnInit, OnChanges, SimpleChanges, inject } from '@angular/core';
-import { ListFilterEvent, FilterType } from '../../shared-dashboard-modules/list-action-bar/list-action-bar.component';
-import { ArticleFilterService } from '../../services/article-filter/article-filter.service';
-import { Article, ArticleStatus, ChangeResponse } from 'src/app/core';
-import { RestPageService } from '../../services';
+import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
+import { ArticleFilterService } from '@app/modules/dashboard/services/article-filter/article-filter.service';
+import { Article, ArticleStatus, ChangeResponse } from '@app/core';
+import { RestPageService } from '@app/modules/dashboard/services';
 import { Subscription } from 'rxjs';
-import { DateFilter } from 'src/app/core/baseClass';
+import { DateFilter } from '@app/core/baseClass';
 
 @Component({
     selector: 'app-dashboard-pages-list',

@@ -1,10 +1,10 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Article } from 'src/app/core/models';
+import { Article } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
-import { RestService } from 'src/app/core/services';
-import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { RestService } from '@app/core/services';
+import { ArticleContentRendererComponent } from '@app/modules/public/shared-public-modules/article-content-renderer/article-content-renderer.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { CommentsComponent } from '../../../shared/comments/comments.component';
+import { CommentsComponent } from '@app/shared/comments/comments.component';
 
 @Component({
     selector: 'app-article',

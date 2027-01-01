@@ -1,9 +1,9 @@
 import { Component, OnInit, input, inject } from '@angular/core';
-import { Article } from 'src/app/core';
-import { UserService } from 'src/app/core/services';
+import { Article } from '@app/core';
+import { UserService } from '@app/core/services';
 import { RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { KeepHtmlPipe } from 'src/app/core/pipes';
+import { KeepHtmlPipe } from '@app/core/pipes';
 
 type ArticleType = 'blog' | 'page';
 

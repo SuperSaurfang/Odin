@@ -2,8 +2,8 @@ import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 
 import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSpinner, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
-import { Status } from 'src/app/core';
-import { NotificationService } from '../services/notification/notification.service';
+import { Status } from '@app/core';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 
 @Component({
     selector: 'app-dashboard-notification',

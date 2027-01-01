@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { Tag } from 'src/app/core';
-import { TagService } from '../../services';
+import { Tag } from '@app/core';
+import { TagService } from '@app/modules/dashboard/services';
 
 
 

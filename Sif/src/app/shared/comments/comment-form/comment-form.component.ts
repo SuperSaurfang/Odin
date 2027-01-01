@@ -1,10 +1,10 @@
 import { Component, OnInit, input, inject } from '@angular/core';
 import { FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Comment, User } from 'src/app/core';
-import { UserService } from 'src/app/core/services';
-import { CommentService } from '../services';
+import { Comment, User } from '@app/core';
+import { UserService } from '@app/core/services';
+import { CommentService } from '@app/shared/comments/services';
 import { faInfo } from '@fortawesome/free-solid-svg-icons';
-import { HintboxComponent } from '../../hintbox/hintbox.component';
+import { HintboxComponent } from '@app/shared/hintbox/hintbox.component';
 
 @Component({
     selector: 'app-comment-form',

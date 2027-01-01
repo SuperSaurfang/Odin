@@ -1,5 +1,5 @@
 import { Directive, Input, Type, ViewContainerRef, inject } from '@angular/core';
-import { DashboardItemComponent } from '../baseClass';
+import { DashboardItemComponent } from '@app/core/baseClass';
 
 @Directive({ selector: '[dashboardItem]' })
 export class DashboardItemDirective {

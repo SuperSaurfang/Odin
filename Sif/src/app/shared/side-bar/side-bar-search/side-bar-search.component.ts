@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { SearchService } from 'src/app/core/services/search/search.service';
+import { SearchService } from '@app/core/services/search/search.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({

@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Category } from 'src/app/core';
-import { ArticleEditorService } from 'src/app/core/baseClass';
-import { CategoryService } from '../../../services/category/category.service';
+import { Category } from '@app/core';
+import { ArticleEditorService } from '@app/core/baseClass';
+import { CategoryService } from '@app/modules/dashboard/services/category/category.service';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 

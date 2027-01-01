@@ -1,7 +1,7 @@
 import { HttpResponse } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
+import { environment } from '@environment/environment';
 import { Observable, of } from 'rxjs';
-import { Article, ChangeResponse, StatusResponse, StatusResponseType } from '../models';
+import { Article, ChangeResponse, StatusResponse, StatusResponseType } from '@app/core/models';
 
 export abstract class RestBase {
   protected basePath: string;

@@ -1,4 +1,4 @@
-import { Paging } from "./paging";
+import { Paging } from "@app/core/models/paging";
 
 export class ArticleRequest {
   name: string;

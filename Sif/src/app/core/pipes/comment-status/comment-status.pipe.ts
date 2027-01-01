@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CommentStatus } from '../../models';
+import { CommentStatus } from '@app/core/models';
 
 @Pipe({ name: 'commentstatus' })
 export class CommentStatusPipe implements PipeTransform {

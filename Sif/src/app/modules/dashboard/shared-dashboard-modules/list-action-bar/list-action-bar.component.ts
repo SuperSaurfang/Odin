@@ -1,8 +1,8 @@
 import { Component, OnInit, output } from '@angular/core';
-import { ArticleStatus } from 'src/app/core';
+import { ArticleStatus } from '@app/core';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
 
 export enum FilterType {
   Status,

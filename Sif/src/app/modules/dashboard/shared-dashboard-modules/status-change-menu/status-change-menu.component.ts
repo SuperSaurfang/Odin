@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { ArticleStatus } from 'src/app/core';
-import { MenuComponent } from '../../../../shared/menu/menu.component';
-import { MenuContentDirective } from '../../../../shared/menu/directives/menu-content.directive';
+import { ArticleStatus } from '@app/core';
+import { MenuComponent } from '@app/shared/menu/menu.component';
+import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 

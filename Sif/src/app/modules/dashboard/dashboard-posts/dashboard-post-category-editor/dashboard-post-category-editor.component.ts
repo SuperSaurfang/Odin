@@ -2,8 +2,8 @@ import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { faEdit, faSave, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
-import { Category } from 'src/app/core';
-import { CategoryService } from '../../services/category/category.service';
+import { Category } from '@app/core';
+import { CategoryService } from '@app/modules/dashboard/services/category/category.service';
 
 const DEFAULT_EDITING_INDEX = -1;
 @Component({

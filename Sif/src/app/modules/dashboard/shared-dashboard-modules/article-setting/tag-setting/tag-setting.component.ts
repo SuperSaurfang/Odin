@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ArticleEditorService, Tag } from 'src/app/core';
-import { TagService } from '../../../services';
+import { ArticleEditorService, Tag } from '@app/core';
+import { TagService } from '@app/modules/dashboard/services';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 

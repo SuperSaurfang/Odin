@@ -12,8 +12,8 @@ import { Article,
   StatusResponse,
   Paging,
   ArticleResponse,
-  ArticleRequest} from '../../models';
-import { RestBase } from '../../baseClass';
+  ArticleRequest} from '@app/core/models';
+import { RestBase } from '@app/core/baseClass';
 
 
 @Injectable()

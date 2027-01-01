@@ -1,6 +1,6 @@
 import { Component, OnInit, ElementRef, OnDestroy, inject, viewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { WindowsScrollService } from 'src/app/core/services';
+import { WindowsScrollService } from '@app/core/services';
 import { NavComponent } from './nav/nav.component';
 import { NgClass } from '@angular/common';
 

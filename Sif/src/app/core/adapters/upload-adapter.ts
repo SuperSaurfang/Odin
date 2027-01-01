@@ -1,6 +1,6 @@
 import { HttpEventType } from "@angular/common/http";
 import { Subscription } from "rxjs";
-import { ImageUploadService } from "../services/image-upload/image-upload.service";
+import { ImageUploadService } from "@app/core/services/image-upload/image-upload.service";
 
 export class ImageUploadAdapter {
 

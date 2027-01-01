@@ -1,5 +1,5 @@
-import { Article } from "./article";
-import { Paging } from "./paging";
+import { Article } from "@app/core/models/article";
+import { Paging } from "@app/core/models/paging";
 
 export class ArticleResponse {
   articles: Article[];

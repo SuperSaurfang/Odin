@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { RestService } from 'src/app/core/services';
-import { Comment, StatusResponseType } from 'src/app/core/models';
+import { RestService } from '@app/core/services';
+import { Comment, StatusResponseType } from '@app/core/models';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
 @Injectable()

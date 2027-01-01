@@ -1,11 +1,11 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Article, ArticleStatus, ChangeResponse, Status } from 'src/app/core';
+import { Article, ArticleStatus, ChangeResponse, Status } from '@app/core';
 
-import { ArticleFilterService, RestPostsService } from '../../services';
+import { ArticleFilterService, RestPostsService } from '@app/modules/dashboard/services';
 import { Subscription } from 'rxjs';
-import { ListFilterEvent, FilterType } from '../../shared-dashboard-modules/list-action-bar/list-action-bar.component';
-import { DateFilter } from 'src/app/core/baseClass';
-import { NotificationService } from '../../services/notification/notification.service';
+import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
+import { DateFilter } from '@app/core/baseClass';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 
 @Component({
     selector: 'app-dashboard-post-list',

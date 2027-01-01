@@ -1,11 +1,11 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Article, Category, NavMenu } from '../../../core/models';
-import { NavmenuService, RestNavmenuService } from '../services';
+import { Article, Category, NavMenu } from '@app/core/models';
+import { NavmenuService, RestNavmenuService } from '@app/modules/dashboard/services';
 import { Validators, FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { createNavMenuLink, MenuType } from './navmenu-factory';
-import { NestedDragDropDatasource } from '../../../shared/nested-drag-drop-list/nested-drag-drop-datasource';
+import { NestedDragDropDatasource } from '@app/shared/nested-drag-drop-list/nested-drag-drop-datasource';
 import { NgClass } from '@angular/common';
-import { NestedDragDropListComponent } from '../../../shared/nested-drag-drop-list/nested-drag-drop-list.component';
+import { NestedDragDropListComponent } from '@app/shared/nested-drag-drop-list/nested-drag-drop-list.component';
 import { DashboardNavmenuEntryComponent } from './dashboard-navmenu-entry/dashboard-navmenu-entry.component';
 
 @Component({

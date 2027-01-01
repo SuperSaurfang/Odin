@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
-import { Notification } from 'src/app/core';
-import { NotificationService } from '../../services/notification/notification.service';
+import { Notification } from '@app/core';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 
 @Component({
     selector: 'app-dashboard-notification-log',

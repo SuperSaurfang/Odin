@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { RestBase } from 'src/app/core/baseClass';
+import { RestBase } from '@app/core/baseClass';
 import { HttpClient } from '@angular/common/http';
-import { Article, StatusResponse, StatusResponseType } from 'src/app/core';
+import { Article, StatusResponse, StatusResponseType } from '@app/core';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 

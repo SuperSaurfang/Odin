@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { UserService } from 'src/app/core/services';
+import { UserService } from '@app/core/services';
 import { AuthService } from '@auth0/auth0-angular';
-import { User } from 'src/app/core';
+import { User } from '@app/core';
 import { RouterLink } from '@angular/router';
 
 @Component({

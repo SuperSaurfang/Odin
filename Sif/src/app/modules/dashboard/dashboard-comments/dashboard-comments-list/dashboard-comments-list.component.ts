@@ -1,17 +1,17 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { RestCommentService } from '../../services';
-import { ChangeResponse, Comment, CommentStatus, Status } from '../../../../core/models';
-import { CommentFilterService } from '../../services/comment-filter/comment-filter.service';
-import { DateFilter } from '../../../../core/baseClass';
+import { RestCommentService } from '@app/modules/dashboard/services';
+import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models';
+import { CommentFilterService } from '@app/modules/dashboard/services/comment-filter/comment-filter.service';
+import { DateFilter } from '@app/core/baseClass';
 import { Subscription } from 'rxjs';
-import { NotificationService } from '../../services/notification/notification.service';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { TooltipComponent } from '../../../../shared/tooltip/tooltip.component';
-import { CheckboxComponent } from '../../../../shared/checkbox/checkbox.component';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
+import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
 import { NgClass } from '@angular/common';
-import { MenuComponent } from '../../../../shared/menu/menu.component';
-import { MenuContentDirective } from '../../../../shared/menu/directives/menu-content.directive';
+import { MenuComponent } from '@app/shared/menu/menu.component';
+import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';
 
 @Component({
     selector: 'app-dashboard-comments-list',

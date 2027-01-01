@@ -2,14 +2,14 @@ import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import * as ClassicEditor from 'src/app/core/ckeditor';
+import * as ClassicEditor from '@app/core/ckeditor';
 import { BlurEvent, CKEditorComponent } from '@ckeditor/ckeditor5-angular';
 import { Subscription } from 'rxjs';
 
-import { UserService } from 'src/app/core/services';
-import { ArticleEditorService } from 'src/app/core';
-import { ImageUploadAdapter } from 'src/app/core/adapters/upload-adapter';
-import { ImageUploadService } from 'src/app/core/services/image-upload/image-upload.service';
+import { UserService } from '@app/core/services';
+import { ArticleEditorService } from '@app/core';
+import { ImageUploadAdapter } from '@app/core/adapters/upload-adapter';
+import { ImageUploadService } from '@app/core/services/image-upload/image-upload.service';
 
 
 @Component({

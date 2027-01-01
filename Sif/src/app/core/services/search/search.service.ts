@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, Subject } from 'rxjs';
-import { RestService } from '../rest/rest.service';
-import { SearchRequest, SearchResult } from '../../models';
+import { RestService } from '@app/core/services/rest/rest.service';
+import { SearchRequest, SearchResult } from '@app/core/models';
 
 const DEFAULF_SEARCH_REQUEST: SearchRequest = {
   term: '',

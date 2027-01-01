@@ -1,8 +1,8 @@
 import { HttpClient, HttpEvent } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { RestBase } from '../../baseClass';
-import { FileUploadResponse } from '../../models';
+import { RestBase } from '@app/core/baseClass';
+import { FileUploadResponse } from '@app/core/models';
 
 @Injectable()
 export class ImageUploadService extends RestBase {

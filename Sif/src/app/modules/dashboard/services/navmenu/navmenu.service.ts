@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { ChangeResponse, NavMenu, Notification, Status, StatusResponseType } from 'src/app/core';
-import { NotificationService } from '../notification/notification.service';
-import { RestNavmenuService } from '../rest-navmenu/rest-navmenu.service';
+import { ChangeResponse, NavMenu, Notification, Status, StatusResponseType } from '@app/core';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { RestNavmenuService } from '@app/modules/dashboard/services/rest-navmenu/rest-navmenu.service';
 
 @Injectable()
 export class NavmenuService {

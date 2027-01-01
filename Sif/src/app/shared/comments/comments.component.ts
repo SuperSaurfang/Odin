@@ -1,5 +1,5 @@
 import { Component, OnChanges, OnInit, SimpleChanges, input, inject } from '@angular/core';
-import { Comment } from 'src/app/core';
+import { Comment } from '@app/core';
 import { CommentService } from './services';
 import { CommentComponent } from './comment/comment.component';
 import { CommentFormComponent } from './comment-form/comment-form.component';

@@ -1,10 +1,10 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Article, Paging } from 'src/app/core/models';
-import { RestService } from 'src/app/core/services/rest/rest.service';
-import { PageChangeEvent } from 'src/app/shared/paginator';
-import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
-import { PaginatorComponent } from '../../../shared/paginator/paginator.component';
-import { SideBarComponent } from '../../../shared/side-bar/side-bar.component';
+import { Article, Paging } from '@app/core/models';
+import { RestService } from '@app/core/services/rest/rest.service';
+import { PageChangeEvent } from '@app/shared/paginator';
+import { ArticleContentRendererComponent } from '@app/modules/public/shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { PaginatorComponent } from '@app/shared/paginator/paginator.component';
+import { SideBarComponent } from '@app/shared/side-bar/side-bar.component';
 
 @Component({
     selector: 'app-blog',

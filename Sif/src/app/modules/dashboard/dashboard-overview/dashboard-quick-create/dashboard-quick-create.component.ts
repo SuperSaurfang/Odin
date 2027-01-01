@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ArticleEditorService, DashboardItemComponent } from 'src/app/core';
-import { UserService } from 'src/app/core/services';
-import { PostEditorService } from '../../services';
+import { ArticleEditorService, DashboardItemComponent } from '@app/core';
+import { UserService } from '@app/core/services';
+import { PostEditorService } from '@app/modules/dashboard/services';
 
 @Component({
     selector: 'app-dashboard-quick-create',

@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { Category, ChangeResponse, Notification, Status, StatusResponseType } from 'src/app/core';
-import { NotificationService } from '../notification/notification.service';
-import { RestCategoryService } from '../rest-category/rest-category.service';
+import { Category, ChangeResponse, Notification, Status, StatusResponseType } from '@app/core';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { RestCategoryService } from '@app/modules/dashboard/services/rest-category/rest-category.service';
 
 @Injectable()
 export class CategoryService {

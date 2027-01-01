@@ -1,6 +1,6 @@
 import { Observable, Subject } from 'rxjs';
-import { NotificationService } from 'src/app/modules/dashboard/services/notification/notification.service';
-import { Article, ArticleStatus, Category, Notification, Status, Tag, User } from '../models';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { Article, ArticleStatus, Category, Notification, Status, Tag, User } from '@app/core/models';
 
 /**  The editor has two modes, one for edit and one create articles.
  create means that the editor is creating a new article.

@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { RestService } from 'src/app/core/services';
-import { NavMenu } from 'src/app/core';
+import { RestService } from '@app/core/services';
+import { NavMenu } from '@app/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgClass } from '@angular/common';
 

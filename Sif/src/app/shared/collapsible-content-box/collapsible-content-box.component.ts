@@ -1,7 +1,7 @@
 import { Component, Directive, Input, OnInit } from '@angular/core';
 import { faAngleDown, faAngleUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { TooltipComponent } from '../tooltip/tooltip.component';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
 import { NgClass } from '@angular/common';
 
 const COLLAPSE = "Einklappen";

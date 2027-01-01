@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { ChangeResponse, Notification, Status, StatusResponseType, Tag } from 'src/app/core';
-import { NotificationService } from '../notification/notification.service';
-import { RestTagService } from '../rest-tag/rest-tag.service';
+import { ChangeResponse, Notification, Status, StatusResponseType, Tag } from '@app/core';
+import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { RestTagService } from '@app/modules/dashboard/services/rest-tag/rest-tag.service';
 
 @Injectable()
 export class TagService {

@@ -1,4 +1,3 @@
-export * from './core.module';
-export * from './guard';
-export * from './models';
-export * from './baseClass';
+export * from '@app/core/guard';
+export * from '@app/core/models';
+export * from '@app/core/baseClass';

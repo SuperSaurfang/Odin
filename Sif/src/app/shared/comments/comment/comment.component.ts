@@ -1,8 +1,8 @@
 import { Component, OnInit, input, inject } from '@angular/core';
-import { Comment } from 'src/app/core/models';
-import { CommentService } from '../services';
+import { Comment } from '@app/core/models';
+import { CommentService } from '@app/shared/comments/services';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { CommentFormComponent } from '../comment-form/comment-form.component';
+import { CommentFormComponent } from '@app/shared/comments/comment-form/comment-form.component';
 
 
 @Component({

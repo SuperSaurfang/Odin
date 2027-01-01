@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { FilterBase } from 'src/app/core/baseClass/filter-base.service';
-import { Comment } from 'src/app/core/models/';
+import { FilterBase } from '@app/core/baseClass/filter-base.service';
+import { Comment } from '@app/core/models/';
 
 @Injectable()
 export class CommentFilterService extends FilterBase<Comment> {

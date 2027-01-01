@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Article } from 'src/app/core';
-import { RestService } from 'src/app/core/services';
-import { ArticleContentRendererComponent } from '../shared-public-modules/article-content-renderer/article-content-renderer.component';
+import { Article } from '@app/core';
+import { RestService } from '@app/core/services';
+import { ArticleContentRendererComponent } from '@app/modules/public/shared-public-modules/article-content-renderer/article-content-renderer.component';
 
 @Component({
     selector: 'app-page',

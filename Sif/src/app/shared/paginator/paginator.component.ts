@@ -1,5 +1,5 @@
 import { Component, OnInit, input, output } from '@angular/core';
-import { Paging } from 'src/app/core/models/paging';
+import { Paging } from '@app/core/models/paging';
 
 export enum PageChangeType {
   FirstPage,

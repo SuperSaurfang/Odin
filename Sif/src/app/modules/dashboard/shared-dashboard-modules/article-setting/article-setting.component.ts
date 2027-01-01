@@ -1,12 +1,12 @@
 import { Component, OnInit, OnDestroy, input, inject } from '@angular/core';
 import { faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
-import { Article } from 'src/app/core';
-import { ArticleEditorService } from 'src/app/core/baseClass';
+import { Article } from '@app/core';
+import { ArticleEditorService } from '@app/core/baseClass';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ToggleSwitchComponent } from '../../../../shared/toggle-switch/toggle-switch.component';
+import { ToggleSwitchComponent } from '@app/shared/toggle-switch/toggle-switch.component';
 import { CategorySettingComponent } from './category-setting/category-setting.component';
 import { TagSettingComponent } from './tag-setting/tag-setting.component';
 

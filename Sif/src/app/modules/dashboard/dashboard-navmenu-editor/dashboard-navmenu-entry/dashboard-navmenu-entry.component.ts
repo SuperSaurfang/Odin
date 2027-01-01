@@ -1,8 +1,8 @@
 import { Component, OnChanges, OnInit, SimpleChanges, input, inject } from '@angular/core';
-import { NavMenu } from 'src/app/core';
+import { NavMenu } from '@app/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NavmenuService } from '../../services';
-import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '../../../../shared/collapsible-content-box/collapsible-content-box.component';
+import { NavmenuService } from '@app/modules/dashboard/services';
+import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '@app/shared/collapsible-content-box/collapsible-content-box.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({

@@ -2,6 +2,14 @@
   "compileOnSave": false,
   "compilerOptions": {
     "importHelpers": true,
+    "paths": {
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@environment/*": [
+        "./src/environments/*"
+      ]
+    },
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,

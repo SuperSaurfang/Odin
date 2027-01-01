@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Article } from 'src/app/core';
-import { FilterBase } from 'src/app/core/baseClass/filter-base.service';
+import { Article } from '@app/core';
+import { FilterBase } from '@app/core/baseClass/filter-base.service';
 
 @Injectable()
 export class ArticleFilterService extends FilterBase<Article> {

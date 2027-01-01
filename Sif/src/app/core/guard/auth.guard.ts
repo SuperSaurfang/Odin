@@ -1,5 +1,5 @@
 import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
-import { UserService } from '../services';
+import { UserService } from '@app/core/services';
 import { Injectable, inject } from '@angular/core';
 
 @Injectable()

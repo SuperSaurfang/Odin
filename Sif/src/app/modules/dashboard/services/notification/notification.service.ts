@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable,  Subject, timer } from 'rxjs';
-import { DataProcessState, Notification, Status } from 'src/app/core';
+import { DataProcessState, Notification, Status } from '@app/core';
 
 const LOCALSTORAGE_KEY = 'notifications';
 
