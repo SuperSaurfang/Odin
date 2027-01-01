@@ -1,4 +1,4 @@
-@import '../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
     $width: 160px;
@@ -6,7 +6,7 @@
     .tooltip {
         background-color: #1a1a1acc;
         color: white;
-        border-radius: $radius;
+        border-radius: sif.$radius;
         padding: padding(1);
         position: absolute;
         display: none;

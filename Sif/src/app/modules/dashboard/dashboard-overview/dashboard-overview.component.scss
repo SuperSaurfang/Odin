@@ -1,4 +1,4 @@
-@import '../../../core/scss/variables.scss#';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
   display: flex;
   padding: padding(1);
@@ -27,6 +27,6 @@
   }
 
   .gridster {
-    background: $background
+    background: sif.$background
   }
 }

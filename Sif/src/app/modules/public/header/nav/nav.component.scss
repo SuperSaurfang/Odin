@@ -1,4 +1,4 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host{
   display: block;
 
@@ -19,15 +19,15 @@
 
   .main-entry:hover,
   .child-entry:hover {
-    background-color: $primary-dark;
-    color: $white;
+    background-color: sif.$primary-dark;
+    color: sif.$white;
   }
 
   .child-nav {
     position: absolute;
     display: none;
     list-style: none;
-    background-color: $primary;
+    background-color: sif.$primary;
     padding: 0;
   }
 

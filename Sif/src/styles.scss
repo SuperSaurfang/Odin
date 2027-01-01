@@ -1,14 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
-@import 'ckeditor5/ckeditor5.css';
-@import './app/core/scss/variables.scss';
-@import './app/core/scss/controls.scss';
-
+@use 'ckeditor5/ckeditor5.css';
+@use 'app/core/scss/variables.scss' as sif;
+@use './app/core/scss/controls.scss' as *;
 html, body {
   width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
-  background-color: $background;
+  background-color: sif.$background;
   font-family: Roboto, sans-serif;
 }
 
@@ -21,77 +20,77 @@ a {
 }
 
 .danger {
-  background-color: $signaldanger;
-  color: $white !important;
+  background-color: sif.$signaldanger;
+  color: sif.$white !important;
 }
 
 .danger-text {
-  color: $signaldanger !important;
+  color: sif.$signaldanger !important;
 }
 
 .warn {
-  background-color: $signalwarn;
-  color: $black !important;
+  background-color: sif.$signalwarn;
+  color: sif.$black !important;
 }
 
 .warn-text {
-  color: $signalwarn !important;
+  color: sif.$signalwarn !important;
 }
 
 .info {
-  background-color: $signalinfo;
-  color: $white !important;
+  background-color: sif.$signalinfo;
+  color: sif.$white !important;
 }
 
 .info-text {
-  color: $signalinfo !important;
+  color: sif.$signalinfo !important;
 }
 
 .ok {
-  background-color: $signalok;
-  color: $white !important;
+  background-color: sif.$signalok;
+  color: sif.$white !important;
 }
 
 .ok-text {
-  color: $signalok !important;
+  color: sif.$signalok !important;
 }
 
 .primary {
-  background-color: $primary;
-  color: $white !important;
+  background-color: sif.$primary;
+  color: sif.$white !important;
 }
 
 .primary-light {
-  background-color: $primary-light;
-  color: $black !important;
+  background-color: sif.$primary-light;
+  color: sif.$black !important;
 }
 
 .primary-dark {
-  background-color: $primary-dark;
-  color: $white !important;
+  background-color: sif.$primary-dark;
+  color: sif.$white !important;
 }
 
 .secondary {
-  background-color: $secondary;
-  color: $black !important;
+  background-color: sif.$secondary;
+  color: sif.$black !important;
 }
 
 .secondary-light {
-  background-color: $secondary-light;
-  color: $black !important;
+  background-color: sif.$secondary-light;
+  color: sif.$black !important;
 }
 
 .secondary-dark {
-  background-color: $secondary-dark;
-  color: $black !important;
+  background-color: sif.$secondary-dark;
+  color: sif.$black !important;
 }
 
 .radius {
-  border-radius: $radius;
+  border-radius: sif.$radius;
 }
 
 .ng-invalid:not(form) {
-  border-color: $signaldanger !important;
+  border-color: sif.$signaldanger !important;
   box-shadow: 0px 0px 1px 1px rgba(161, 38, 45, 0.5) !important;
 }
 
@@ -100,11 +99,11 @@ a {
 }
 
 .content-container {
-  background-color: $white;
+  background-color: sif.$white;
   padding: padding(2);
   margin-top: margin(3);
-  border-radius: $radius;
-  border: 1px solid $grey-2;
+  border-radius: sif.$radius;
+  border: 1px solid sif.$grey-2;
   box-shadow: 0px 0px 5px 1px rgba(204, 204, 204, 0.5);
 }
 
@@ -157,11 +156,11 @@ a {
 }
 
 .avatar-background {
-  color: $grey-2;
+  color: sif.$grey-2;
 }
 
 .avatar-foreground {
-  color: $white;
+  color: sif.$white;
 }
 
 .input-helper-text {

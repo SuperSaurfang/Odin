@@ -26,6 +26,11 @@
               "src/favicon.ico",
               "src/assets"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src"
+              ]
+            },
             "styles": [
               "src/styles.scss"
             ],
@@ -34,6 +39,11 @@
             "sourceMap": true,
             "optimization": false,
             "namedChunks": true,
+            "allowedCommonJsDependencies": [
+              "fuzzysort",
+              "extend",
+              "unified"
+            ],
             "browser": "src/main.ts"
           },
           "configurations": {
@@ -52,7 +62,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
+                  "maximumWarning": "2.5mb",
                   "maximumError": "5mb"
                 },
                 {

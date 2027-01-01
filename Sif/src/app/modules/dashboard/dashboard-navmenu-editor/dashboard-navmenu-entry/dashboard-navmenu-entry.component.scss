@@ -1,11 +1,11 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   display: block;
 
   .navmenu-entry {
-    border: 1px solid $dark-1;
-    border-radius: $radius;
+    border: 1px solid sif.$dark-1;
+    border-radius: sif.$radius;
     margin-bottom: margin(1);
     max-width: 500px;
   }
@@ -15,7 +15,7 @@
     align-items: center;
     padding: padding(1);
     justify-content: space-between;
-    background-color: $grey-1;
+    background-color: sif.$grey-1;
   }
 
   .form-container {

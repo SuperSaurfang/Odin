@@ -1,4 +1,4 @@
-@import "../../core/scss/variables.scss";
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   display: block;
@@ -8,7 +8,7 @@
     display: flex;
     align-items: first baseline;
     padding: padding(1) padding(2);
-    border-radius: $radius;
+    border-radius: sif.$radius;
   }
 
   .hintbox-container > :not(:last-child) {

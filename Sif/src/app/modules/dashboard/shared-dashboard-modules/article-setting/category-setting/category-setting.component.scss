@@ -1,4 +1,4 @@
-@import '../../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
     .badge-container {
@@ -11,8 +11,8 @@
     .badge {
         border: 1px solid black;
         padding: padding(0.5) 0;
-        border-radius: $radius;
-        background-color: $grey-1;
+        border-radius: sif.$radius;
+        background-color: sif.$grey-1;
         margin-bottom: margin(1);
     }
 

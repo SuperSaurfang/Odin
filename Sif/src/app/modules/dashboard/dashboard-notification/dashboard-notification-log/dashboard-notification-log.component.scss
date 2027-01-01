@@ -1,4 +1,4 @@
-@import "../../../../core/scss/variables.scss";
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   display: block;
@@ -35,8 +35,8 @@
     height: calc(100% - 31px);
     margin: 0 margin(0.5);
     padding: 0 padding(.5);
-    background: $background;
-    color: $black;
+    background: sif.$background;
+    color: sif.$black;
     box-shadow: inset 0px 0px 5px 1px rgb(90 90 90 / 50%);
   }
 

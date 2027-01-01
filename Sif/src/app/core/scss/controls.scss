@@ -1,6 +1,6 @@
-@import './buttons.scss';
-@import './inputs.scss';
-@import './table.scss';
-@import './group.scss';
-@import './margin.scss';
-@import './padding.scss';
+@use './buttons.scss' as *;
+@use './inputs.scss' as *;
+@use './table.scss' as *;
+@use './group.scss' as *;
+@use './margin.scss' as *;
+@use './padding.scss' as *;

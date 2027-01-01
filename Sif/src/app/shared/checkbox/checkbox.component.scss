@@ -1,4 +1,4 @@
-@import '../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   input[type="checkbox"] {
@@ -7,7 +7,7 @@
   }
 
   fa-icon {
-    color: $dark-1;
+    color: sif.$dark-1;
     margin-right: margin(0.5);
   }
 }

@@ -1,4 +1,4 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   .article-header {

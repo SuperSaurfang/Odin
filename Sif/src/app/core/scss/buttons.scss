@@ -1,9 +1,9 @@
-@import './variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 .btn {
     border: none;
     padding: padding(1) padding(2);
     outline: none;
-    border-radius: $radius;
+    border-radius: sif.$radius;
     cursor: pointer;
 }
 
@@ -30,133 +30,133 @@
 }
 
 .btn-primary {
-    background-color: $primary;
-    color: $white;
+    background-color: sif.$primary;
+    color: sif.$white;
 }
 
 .btn-primary:hover {
-    background-color: $primary-dark;
-    color: $white;
+    background-color: sif.$primary-dark;
+    color: sif.$white;
 }
 
 .btn-primary:active{
-    background-color: $primary-light;
-    color: $black
+    background-color: sif.$primary-light;
+    color: sif.$black
 }
 
 .btn-primary:disabled {
-    background-color: $primary-disabled;
-    color: $white;
+    background-color: sif.$primary-disabled;
+    color: sif.$white;
     cursor: default;
 }
 
 .btn-primary-outline {
-    border: 1px solid $primary;
+    border: 1px solid sif.$primary;
     background-color: transparent;
 }
 
 .btn-primary-outline:hover {
-    background-color: $primary;
+    background-color: sif.$primary;
 }
 
 .btn-primary-outline:active {
-    background-color: $primary-light;
-    color: $black;
-    border-color: $primary-light
+    background-color: sif.$primary-light;
+    color: sif.$black;
+    border-color: sif.$primary-light
 }
 
 .btn-secondary {
-    background-color: $secondary;
+    background-color: sif.$secondary;
 }
 
 .btn-secondary:hover {
-    background-color: $secondary-dark;
-    color: $white;
+    background-color: sif.$secondary-dark;
+    color: sif.$white;
 }
 
 .btn-secondary:active{
-    background-color: $secondary-light;
-    color: $black
+    background-color: sif.$secondary-light;
+    color: sif.$black
 }
 
 .btn-secondary-outline {
-    border: 1px solid $secondary;
+    border: 1px solid sif.$secondary;
     background-color: transparent;
 }
 
 .btn-secondary-outline:hover {
-    background-color: $secondary;
+    background-color: sif.$secondary;
 }
 
 .btn-secondary-outline:active {
-    background-color: $secondary-light;
-    color: $black;
-    border-color: $secondary-light
+    background-color: sif.$secondary-light;
+    color: sif.$black;
+    border-color: sif.$secondary-light
 }
 
 .btn-light {
-    background-color: $white;
+    background-color: sif.$white;
 }
 
 .btn-light:hover {
-    background-color: $grey-1;
+    background-color: sif.$grey-1;
 }
 
 .btn-light:active {
-    background-color: $grey-2;
+    background-color: sif.$grey-2;
 }
 
 .btn-light-outline {
-    border: 1px solid $grey-1;
+    border: 1px solid sif.$grey-1;
     background-color: transparent;
 }
 
 .btn-light-outline:hover {
-    background-color: $white;
-    border-color: $white
+    background-color: sif.$white;
+    border-color: sif.$white
 }
 
 .btn-light-outline:active {
-    background-color: $grey-2;
-    border-color: $grey-2
+    background-color: sif.$grey-2;
+    border-color: sif.$grey-2
 }
 
 .btn-dark {
-    background-color: $dark-1;
-    color: $white
+    background-color: sif.$dark-1;
+    color: sif.$white
 }
 
 .btn-dark:hover {
-    background-color: $dark-2;
-    color: $primary-light;
+    background-color: sif.$dark-2;
+    color: sif.$primary-light;
 }
 
 .btn-dark:active {
-    background-color: $dark-3;
-    color: $primary-light;
+    background-color: sif.$dark-3;
+    color: sif.$primary-light;
 }
 
 .btn-dark:disabled {
-  background-color: $black-disabled;
-  color: $white;
+  background-color: sif.$black-disabled;
+  color: sif.$white;
   cursor: default;
 }
 
 .btn-dark-outline {
-    border: 1px solid $dark-2;
+    border: 1px solid sif.$dark-2;
     background-color: transparent;
 }
 
 .btn-dark-outline:hover {
-    background-color: $dark-1;
-    border-color: $dark-1;
-    color: $white
+    background-color: sif.$dark-1;
+    border-color: sif.$dark-1;
+    color: sif.$white
 }
 
 .btn-dark-outline:active {
-    background-color: $dark-3;
-    border-color: $dark-3;
-    color: $white
+    background-color: sif.$dark-3;
+    border-color: sif.$dark-3;
+    color: sif.$white
 }
 
 .btn-icon {
@@ -166,11 +166,11 @@
 }
 
 .btn-icon:hover {
-    background-color: $grey-1;
+    background-color: sif.$grey-1;
 }
 
 .btn-icon:active {
-    background-color: $grey-2;
+    background-color: sif.$grey-2;
 }
 
 .btn-group {

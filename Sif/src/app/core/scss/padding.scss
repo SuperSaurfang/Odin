@@ -1,4 +1,4 @@
-@import "./variables";
+@use './variables' as *;
 
 .p-1 {
   padding: padding(1);

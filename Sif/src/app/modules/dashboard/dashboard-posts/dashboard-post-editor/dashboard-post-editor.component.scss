@@ -1,4 +1,4 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
   padding: padding(1);
@@ -8,7 +8,7 @@
     align-items: center;
 
     .status-container {
-      border-radius: $radius;
+      border-radius: sif.$radius;
       padding: padding(1) padding(2);
     }
   }
@@ -21,10 +21,10 @@
   }
 
   .article-setting-container  {
-    border-radius: $radius;
-    background-color: $white;
+    border-radius: sif.$radius;
+    background-color: sif.$white;
     width: 450px;
-    border: 1px solid $grey-2;
+    border: 1px solid sif.$grey-2;
     box-shadow: 0px 0px 5px 1px rgba(204, 204, 204, 0.5);
 
     h2 {

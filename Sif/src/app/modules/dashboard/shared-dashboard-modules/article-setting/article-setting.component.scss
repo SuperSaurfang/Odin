@@ -1,8 +1,8 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
 
   .setting-container {
-    border-top: 1px solid $grey-1;
+    border-top: 1px solid sif.$grey-1;
 
     .setting-header{
       padding: padding(1) padding(2);
@@ -11,7 +11,7 @@
     }
 
     .setting-header:hover {
-      background-color: $grey-1;
+      background-color: sif.$grey-1;
       cursor: pointer;
     }
 

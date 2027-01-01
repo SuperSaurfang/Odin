@@ -1,4 +1,4 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
   .content-header {
     display: flex;
@@ -18,8 +18,8 @@
   .tag-list-item {
     display: flex;
     align-items: center;
-    border: 1px solid $grey-2;
-    border-radius: $radius;
+    border: 1px solid sif.$grey-2;
+    border-radius: sif.$radius;
   }
 
   .tag-list-text-container > a {

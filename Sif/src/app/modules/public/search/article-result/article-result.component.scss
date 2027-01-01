@@ -1,4 +1,4 @@
-@import '../../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host  {
   .content-header {
@@ -11,9 +11,9 @@
   }
 
   .article-result-container {
-    border: 1px solid $grey-2;
+    border: 1px solid sif.$grey-2;
     padding: padding(2);
-    border-radius: $radius;
+    border-radius: sif.$radius;
   }
 
   .article-result-container:not(:last-child) {

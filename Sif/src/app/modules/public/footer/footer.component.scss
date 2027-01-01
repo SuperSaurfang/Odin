@@ -1,4 +1,4 @@
-@import '../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   display: block;
@@ -6,8 +6,8 @@
   bottom: 0;
   width: 100%;
   overflow: auto;
-  background-color: $primary;
-  color: $white;
+  background-color: sif.$primary;
+  color: sif.$white;
 
   p {
     text-align: end;

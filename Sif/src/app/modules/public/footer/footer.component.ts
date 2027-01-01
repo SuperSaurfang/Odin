@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { faAngular, faSass, faNodeJs, faFontAwesome, faHtml5 } from '@fortawesome/free-brands-svg-icons';
 import { faCopyright } from '@fortawesome/free-regular-svg-icons';
 import * as packageInfo from '../../../../../package.json';
@@ -11,7 +10,7 @@ const PACKAGE_INFO = packageInfo;
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.scss'],
-    imports: [FontAwesomeModule, RouterLink]
+    imports: [FontAwesomeModule]
 })
 export class FooterComponent implements OnInit {
 

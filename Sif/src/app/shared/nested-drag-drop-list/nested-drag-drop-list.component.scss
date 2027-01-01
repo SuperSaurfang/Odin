@@ -1,4 +1,4 @@
-@import '../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   .drag-drop-header-container {
@@ -11,4 +11,3 @@
     padding: padding(1) 0px;
   }
 }
-

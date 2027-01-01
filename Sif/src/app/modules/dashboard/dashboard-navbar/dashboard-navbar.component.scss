@@ -1,10 +1,10 @@
-@import '../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
   display: flex;
   flex: 0 1 auto;
   justify-content: space-between;
   flex-direction: column;
-  background-color: $dark-1;
+  background-color: sif.$dark-1;
   padding-top: padding(2);
   min-width: 160px;
 
@@ -23,13 +23,13 @@
   .nav-entry {
     display: block;
     padding: padding(1) padding(2);
-    color: $grey-2;
+    color: sif.$grey-2;
     text-decoration: none;
   }
 
   .nav-entry:hover {
-    background-color: $dark-2;
-    color: $primary-light !important;
+    background-color: sif.$dark-2;
+    color: sif.$primary-light !important;
   }
 
 }

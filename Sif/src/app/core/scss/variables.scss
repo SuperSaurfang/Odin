@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 $primary: #339933;
 $primary-light: #33cc33;
 $primary-dark: #336633;
@@ -8,13 +10,13 @@ $secondary-light: #ffff72;
 $secondary-dark: #c8b900;
 $black: #000000;
 $black-disabled: #00000080;
-$dark-1: lighten($color: $black, $amount: 10);
-$dark-2: lighten($color: $black, $amount: 20);
-$dark-3: lighten($color: $black, $amount: 30);
+$dark-1: color.adjust($color: $black, $lightness: 10%);
+$dark-2: color.adjust($color: $black, $lightness: 20%);
+$dark-3: color.adjust($color: $black, $lightness: 30%);
 $white: #ffffff;
-$grey-1: darken($color: $white, $amount: 10);
-$grey-2: darken($color: $white, $amount: 20);
-$grey-3: darken($color: $white, $amount: 30);
+$grey-1: color.adjust($color: $white, $lightness: -10%);
+$grey-2: color.adjust($color: $white, $lightness: -20%);
+$grey-3: color.adjust($color: $white, $lightness: -30%);
 $background: #f9f9f9;
 $signalwarn: #e8bf28;
 $signaldanger: #a1262d;

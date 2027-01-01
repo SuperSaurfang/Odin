@@ -1,4 +1,4 @@
-@import '../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   display: block;
@@ -27,6 +27,6 @@
 
   .comment-content-container {
     padding-bottom: padding(2);
-    border-bottom: 1px solid $black;
+    border-bottom: 1px solid sif.$black;
   }
 }

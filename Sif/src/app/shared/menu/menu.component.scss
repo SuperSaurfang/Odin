@@ -1,4 +1,4 @@
-@import '../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 :host {
   position: relative;
   display: flex;
@@ -8,10 +8,10 @@
   .menu {
     display: none;
     position: absolute;
-    border: 1px solid $dark-1;
+    border: 1px solid sif.$dark-1;
     z-index: 99;
-    background-color: $white;
-    border-radius: $radius;
+    background-color: sif.$white;
+    border-radius: sif.$radius;
     width: max-content;
   }
 

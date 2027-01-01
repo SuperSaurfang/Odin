@@ -1,4 +1,4 @@
-@import '../../../core/scss/variables.scss';
+@use 'app/core/scss/variables.scss' as sif;
 
 :host {
   header {
@@ -6,7 +6,7 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    color: $secondary;
+    color: sif.$secondary;
   }
 
   header h1 {
@@ -19,6 +19,6 @@
     top: 0;
     width: 100%;
     z-index: 10;
-    box-shadow: 0px 1px 5px 1px $dark-3;
+    box-shadow: 0px 1px 5px 1px sif.$dark-3;
   }
 }
