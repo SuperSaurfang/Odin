@@ -1,6 +1,5 @@
-import { Component, OnInit, OnDestroy, input, inject } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
-import { Subscription } from 'rxjs';
 import { Article } from '@app/core';
 import { ArticleEditorService } from '@app/core/baseClass';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -17,16 +16,14 @@ type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' 
     styleUrls: ['./article-setting.component.scss'],
     imports: [FontAwesomeModule, FormsModule, ToggleSwitchComponent, CategorySettingComponent, TagSettingComponent]
 })
-export class ArticleSettingComponent implements OnInit, OnDestroy {
+export class ArticleSettingComponent {
   private articleEditor = inject(ArticleEditorService);
 
 
-  public isSettingOpen = true;
-  public iconStatus = faAngleUp.iconName;
-  public article: Article = {};
-  public displayedDate: string;
-
-  private subscription: Subscription;
+  public readonly isSettingOpen = signal(true);
+  public readonly iconStatus = computed(() => this.isSettingOpen() ? faAngleUp.iconName : faAngleDown.iconName);
+  public readonly article = this.articleEditor.getArticle();
+  public readonly displayedDate = signal('');
 
   
 
@@ -38,52 +35,32 @@ export class ArticleSettingComponent implements OnInit, OnDestroy {
 
   public readonly label = input<string>(undefined);
 
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
-  }
-
-  ngOnInit() {
-    this.subscription = this.articleEditor.getArticle().subscribe(article => {
-      this.article = article;
-      if (this.type() === 'createDate' && this.displayedDate === undefined) {
-        this.displayedDate = this.parseDate(article.creationDate);
-      }
-    });
-  }
-
   public openStatusSettings() {
-    this.isSettingOpen = !this.isSettingOpen;
-    if (this.isSettingOpen) {
-      this.iconStatus = faAngleUp.iconName;
-    } else {
-      this.iconStatus = faAngleDown.iconName;
-    }
+    this.isSettingOpen.update(value => !value);
   }
 
-  public updateStatus() {
-    this.articleEditor.updateStatus(this.article.status);
+  public updateStatus(status: Article['status']) {
+    this.articleEditor.updateStatus(status);
   }
 
   public updateToggle() {
     switch (this.type()) {
       case 'allowComments':
-        this.articleEditor.updateCommentsEnabled(this.article.hasCommentsEnabled);
+        this.articleEditor.updateCommentsEnabled(this.article().hasCommentsEnabled);
         break;
       case 'showDateAuthor':
-        this.articleEditor.updateDateAuthorEnabled(this.article.hasDateAuthorEnabled);
+        this.articleEditor.updateDateAuthorEnabled(this.article().hasDateAuthorEnabled);
         break;
     }
   }
 
   public updateCreationDate() {
     let date: Date;
-    if (!this.displayedDate) {
-      date = new Date(this.article.creationDate);
-      this.displayedDate = this.parseDate(date);
+    if (!this.displayedDate()) {
+      date = new Date(this.article().creationDate);
+      this.displayedDate.set(this.parseDate(date));
     } else {
-      date = new Date(Date.parse(this.displayedDate));
+      date = new Date(Date.parse(this.displayedDate()));
       console.log(date);
     }
     this.articleEditor.updateCreationDate(date);

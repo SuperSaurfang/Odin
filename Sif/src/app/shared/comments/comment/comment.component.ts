@@ -1,4 +1,4 @@
-import { Component, OnInit, input, inject } from '@angular/core';
+import { Component, computed, input, inject } from '@angular/core';
 import { Comment } from '@app/core/models';
 import { CommentService } from '@app/shared/comments/services';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -11,23 +11,15 @@ import { CommentFormComponent } from '@app/shared/comments/comment-form/comment-
     styleUrls: ['./comment.component.scss'],
     imports: [FontAwesomeModule, CommentFormComponent]
 })
-export class CommentComponent implements OnInit {
+export class CommentComponent {
   private commentService = inject(CommentService);
 
 
   public readonly comment = input<Comment>(undefined);
 
-  public isAnswerTo = false;
-
-  
-
-  
-
-  ngOnInit() {
-    this.commentService.isAnswerTo().subscribe(id => {
-      this.isAnswerTo = id === this.comment()?.commentId ? true : false;
-    });
-  }
+  public readonly isAnswerTo = computed(() =>
+    this.commentService.isAnswerTo()() === this.comment()?.commentId
+  );
 
   public onShowCommentForm() {
     this.commentService.setAnswer(this.comment().commentId);

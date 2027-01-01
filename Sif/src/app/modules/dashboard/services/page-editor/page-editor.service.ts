@@ -1,5 +1,4 @@
-import { Injectable, inject } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Injectable, inject, signal } from '@angular/core';
 import { Category, ChangeResponse, Status, StatusResponseType, Tag, User } from '@app/core';
 import { ArticleEditorService } from '@app/core/baseClass';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
@@ -8,8 +7,8 @@ import { RestPageService } from '@app/modules/dashboard/services/rest-page/rest-
 @Injectable()
 export class PageEditorService extends ArticleEditorService {
   private restService = inject(RestPageService);
-
-  
+  private readonly categories = signal<Category[]>([]);
+  private readonly tagList = signal<Tag[]>([]);
 
 
   constructor() {
@@ -98,9 +97,8 @@ export class PageEditorService extends ArticleEditorService {
   public removeCategory(category: Category): boolean {
     return false;
   }
-  public getCategories(): Observable<Category[]> {
-    const empty: Category[] = [];
-    return of(empty);
+  public getCategories() {
+    return this.categories.asReadonly();
   }
 
   public addTag(tag: Tag): boolean {
@@ -109,8 +107,7 @@ export class PageEditorService extends ArticleEditorService {
   public removeTag(tag: Tag): boolean {
     return false;
   }
-  public getTagList(): Observable<Tag[]> {
-    const empty: Tag[] = [];
-    return of(empty);
+  public getTagList() {
+    return this.tagList.asReadonly();
   }
 }

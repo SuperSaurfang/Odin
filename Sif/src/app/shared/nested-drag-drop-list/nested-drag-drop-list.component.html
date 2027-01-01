@@ -2,7 +2,7 @@
   <div class="node-root">
     <div>
       <ng-container
-        [ngTemplateOutlet]="content"
+        [ngTemplateOutlet]="content()"
         [ngTemplateOutletContext]="{ $implicit: item.data }"
       ></ng-container>
     </div>
@@ -21,7 +21,7 @@
             *ngTemplateOutlet="listItem; context: { item: child }"
           ></ng-container>
           <ng-container
-            [ngTemplateOutlet]="previewContent"
+            [ngTemplateOutlet]="previewContent()"
             [ngTemplateOutletContext]="{ $implicit: item.data }"
             *cdkDragPreview
           ></ng-container>
@@ -50,16 +50,16 @@
     cdkDropList
     [id]="'root'"
     [cdkDropListConnectedTo]="connectedIds"
-    [cdkDropListData]="dataSource"
+    [cdkDropListData]="dataSource()"
     (cdkDropListDropped)="onDragDrop($event)"
     >
-    @for (item of dataSource; track item) {
+    @for (item of dataSource(); track item) {
       <div cdkDrag>
         <ng-container
           *ngTemplateOutlet="listItem; context: { item: item }"
         ></ng-container>
         <ng-container
-          [ngTemplateOutlet]="previewContent"
+          [ngTemplateOutlet]="previewContent()"
           [ngTemplateOutletContext]="{ $implicit: item.data }"
           *cdkDragPreview
         ></ng-container>

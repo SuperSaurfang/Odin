@@ -85,7 +85,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (comment of comments; track comment; let i = $index) {
+    @for (comment of comments(); track comment; let i = $index) {
       <tr>
         <td>
           <app-checkbox [isChecked]="selectedComments[i]" (change)="setSelectedComment(i)"></app-checkbox>

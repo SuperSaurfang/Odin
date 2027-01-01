@@ -1,6 +1,5 @@
-import { Injectable } from '@angular/core';
-import { fromEvent, interval, Observable } from 'rxjs';
-import { throttle, map } from 'rxjs/operators';
+import { Injectable, signal } from '@angular/core';
+import { fromEvent } from 'rxjs';
 
 export interface Position {
   scrollY: number,
@@ -11,22 +10,19 @@ export interface Position {
 @Injectable()
 export class WindowsScrollService {
 
-  private scrollEventSubject: Observable<Event>;
+  private readonly position = signal<Position>({ scrollY: 0, scrollX: 0 });
 
   constructor() {
-    this.scrollEventSubject = fromEvent(window, 'scroll')
+    fromEvent(window, 'scroll').subscribe(() => {
+      this.position.set(this.getPosition());
+    });
   }
 
-  public scrolled(tick = 10): Observable<Position> {
-    return this.scrollEventSubject.pipe(
-      throttle(event => interval(tick)),
-      map(event => this.getPosition(event))
-    );
+  public scrolled() {
+    return this.position.asReadonly();
   }
 
-  getPosition(event: Event): Position {
-    if(event.type !== 'scroll') return;
-
+  getPosition(): Position {
     return {
       scrollY: window.scrollY,
       scrollX: window.scrollX

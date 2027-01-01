@@ -1,4 +1,4 @@
-import { Component, Directive, Input, OnInit } from '@angular/core';
+import { Component, Directive, effect, input, signal } from '@angular/core';
 import { faAngleDown, faAngleUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
@@ -13,39 +13,34 @@ const SHOW = "Ausklappen"
     styleUrls: ['./collapsible-content-box.component.scss'],
     imports: [FontAwesomeModule, TooltipComponent]
 })
-export class CollapsibleContentBoxComponent implements OnInit {
+export class CollapsibleContentBoxComponent {
+  public readonly initialState = input(false);
+  public readonly isOpen = signal(false);
+  public readonly currentAngleIcon = signal(faAngleDown.iconName);
+  public readonly currentTooltip = signal(SHOW);
 
-  @Input()
-  set initialState(value: boolean) 
-  {
-    if(value) {
-      this.isOpen = value;
-      this.updateValuesBoxOpen();
-    }
-  }
-
-  public isOpen = false;
-  public currentAngleIcon = faAngleDown.iconName;
-  public currentTooltip = SHOW;
-  
-
-  
-  ngOnInit() {
+  constructor() {
+    effect(() => {
+      if (this.initialState()) {
+        this.isOpen.set(true);
+        this.updateValuesBoxOpen();
+      }
+    });
   }
 
   public onShowContent() {
-    this.isOpen = !this.isOpen;
-    if (this.isOpen) {
+    this.isOpen.update(value => !value);
+    if (this.isOpen()) {
       this.updateValuesBoxOpen();
     } else {
-      this.currentAngleIcon = faAngleDown.iconName;
-      this.currentTooltip = SHOW;
+      this.currentAngleIcon.set(faAngleDown.iconName);
+      this.currentTooltip.set(SHOW);
     }
   }
 
   private updateValuesBoxOpen() {
-    this.currentAngleIcon = faAngleUp.iconName;
-    this.currentTooltip = COLLAPSE;
+    this.currentAngleIcon.set(faAngleUp.iconName);
+    this.currentTooltip.set(COLLAPSE);
   }
 
 }

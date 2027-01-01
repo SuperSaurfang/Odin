@@ -1,5 +1,4 @@
-import { Injectable, inject } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Injectable, inject, signal } from '@angular/core';
 import { Category, ChangeResponse, Notification, Status, StatusResponseType } from '@app/core';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { RestCategoryService } from '@app/modules/dashboard/services/rest-category/rest-category.service';
@@ -10,24 +9,29 @@ export class CategoryService {
   private notificationService = inject(NotificationService);
 
 
-  private categories: Category[] = [];
-  private categoryList = new Subject<Category[]>();
+  private readonly categories = signal<Category[]>([]);
+  private readonly created = signal<boolean | null>(null);
 
   
   
 
 
-  public getCategoryList(): Observable<Category[]> {
+  public getCategoryList() {
     this.restService.getCategoryList().subscribe(response => {
-      this.categories = response;
-      this.categoryList.next(response);
+      this.categories.set(response);
       this.notificationService.pushNotification({
         date: new Date(Date.now()),
         message: 'Kategorien wurden geladen.',
         status: Status.Ok
       });
     });
-    return this.categoryList;
+    return this.categories.asReadonly();
+  }
+
+  public restoreCategory(index: number, category: Category): void {
+    this.categories.update(categories => categories.map((item, itemIndex) =>
+      itemIndex === index ? structuredClone(category) : item
+    ));
   }
 
   public updateCategory(category: Category) {
@@ -40,8 +44,7 @@ export class CategoryService {
 
       switch (response.change) {
         case ChangeResponse.Change:
-          this.categories = this.update(this.categories, response.model);
-          this.next(this.categories);
+          this.categories.update(categories => this.update(categories, response.model));
           notification.message = 'Die Kategorie wurde aktualisiert.';
           notification.status = Status.Ok;
           break;
@@ -68,8 +71,7 @@ export class CategoryService {
 
       switch (response.change) {
         case ChangeResponse.Change:
-          this.categories = response.model;
-          this.next(this.categories);
+          this.categories.set(response.model);
           notification.message = 'Die Kategorie wurde gelöscht.';
           notification.status = Status.Ok;
           break;
@@ -86,9 +88,7 @@ export class CategoryService {
     });
   }
 
-  public createCategory(category: Category): Observable<boolean> {
-    const resultSubject = new Subject<boolean>();
-
+  public createCategory(category: Category): void {
     this.restService.createCategory(category).subscribe(response => {
       const notification = this.notification;
       if (response.responseType !== StatusResponseType.Create) {
@@ -98,26 +98,24 @@ export class CategoryService {
 
       switch (response.change) {
         case ChangeResponse.Change:
-          this.categories.push(response.model);
-          this.next(this.categories);
+          this.categories.update(categories => [...categories, response.model]);
           notification.message = 'Neue Kategorie wurde erfolgreich erstellt.';
           notification.status = Status.Ok;
-          resultSubject.next(true);
+          this.created.set(true);
           break;
         case ChangeResponse.Error:
           notification.message = 'Fehler beim erstellen einer neuen Kategorie.';
           notification.status = Status.Error;
-          resultSubject.next(false);
+          this.created.set(false);
           break;
         case ChangeResponse.NoChange:
           notification.message = 'Neue Kategorie konnte nicht erstellt werden.';
           notification.status = Status.Info;
-          resultSubject.next(false);
+          this.created.set(false);
           break;
       }
       this.notificationService.pushNotification(notification);
     });
-    return resultSubject;
   }
 
   private update(categories: Category[], category: Category): Category[] {
@@ -132,9 +130,6 @@ export class CategoryService {
     return categories;
   }
 
-  private next(categories: Category[]) {
-    this.categoryList.next(categories);
-  }
 
   private get notification(): Notification {
     return {

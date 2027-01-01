@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
+import { Component, OnInit, effect, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -8,7 +8,6 @@ import { BlurEvent, CKEditorComponent } from '@ckeditor/ckeditor5-angular';
 
 import { UserService } from '@app/core/services';
 import { ArticleEditorService } from '@app/core/baseClass';
-import { Subscription } from 'rxjs';
 import { ImageUploadAdapter } from '@app/core/adapters/upload-adapter';
 import { ImageUploadService } from '@app/core/services/image-upload/image-upload.service';
 import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard-modules/article-setting/article-setting.component';
@@ -19,41 +18,25 @@ import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard
     styleUrls: ['./dashboard-post-editor.component.scss'],
     imports: [FormsModule, ArticleSettingComponent]
 })
-export class DashboardPostEditorComponent implements OnInit, OnDestroy {
+export class DashboardPostEditorComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private articleService = inject(ArticleEditorService);
   private imageUploadService = inject(ImageUploadService);
 
-  public title = '';
+  public readonly title = signal('');
   public editor = ClassicEditor;
-
-  public isSaved = false;
 
   public readonly blogEditor = viewChild<CKEditorComponent>('blogEditor');
 
-  private subscriptions: Subscription[] = [];
-
-  
-
   constructor() {
-  }
-
-  ngOnDestroy(): void {
-    this.subscriptions.forEach(subscription => {
-      subscription.unsubscribe();
+    effect(() => {
+      const article = this.articleService.getArticle()();
+      this.title.set(article.title ?? '');
     });
   }
 
-
   ngOnInit() {
-    this.subscriptions.push(this.articleService.getArticle().subscribe(article => {
-      this.title = article.title;
-
-      if (article.articleText) {
-        this.blogEditor().editorInstance.setData(article.articleText);
-      }
-    }));
 
     this.route.params.subscribe(params => {
       if (params['title']) {
@@ -69,7 +52,7 @@ export class DashboardPostEditorComponent implements OnInit, OnDestroy {
   }
 
   public onUpdateArticleTitle() {
-    this.articleService.updateTitle(this.title);
+    this.articleService.updateTitle(this.title());
   }
 
   public onUpdateArticleText({editor}: BlurEvent) {

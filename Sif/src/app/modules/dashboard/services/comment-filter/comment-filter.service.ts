@@ -10,7 +10,7 @@ export class CommentFilterService extends FilterBase<Comment> {
   }
 
   public applyFilter() {
-    let filtered = this.originObject;
+    let filtered = this.originObject();
     // filter period
     if (!this.currentFilter.dateFilter.startDate && this.currentFilter.dateFilter.endDate) {
       filtered = filtered.filter(comment => comment.creationDate <= this.currentFilter.dateFilter.endDate);
@@ -33,7 +33,7 @@ export class CommentFilterService extends FilterBase<Comment> {
         || comment.commentText.includes(this.currentFilter.searchTerm)
         );
     }
-    this.filteredObject.next(filtered);
+    this.filteredObject.set(filtered);
   }
 
 }

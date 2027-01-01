@@ -1,10 +1,11 @@
 import { HttpEventType } from "@angular/common/http";
+import { signal } from "@angular/core";
 import { Subscription } from "rxjs";
 import { ImageUploadService } from "@app/core/services/image-upload/image-upload.service";
 
 export class ImageUploadAdapter {
 
-  private subscription: Subscription;
+  private readonly subscription = signal<Subscription | null>(null);
   constructor(private loader: any, private uploadService: ImageUploadService) {}
 
   upload() {
@@ -15,16 +16,16 @@ export class ImageUploadAdapter {
   }
 
   abort() {
-    if(this.subscription) {
-      this.subscription.unsubscribe();
-      this.subscription = null;
+    if(this.subscription()) {
+      this.subscription()?.unsubscribe();
+      this.subscription.set(null);
     }
   }
 
   private sendRequest(file: File, resolve: Function, reject: Function) {
     const formData = new FormData();
     formData.append('file', file);
-    this.subscription = this.uploadService.imageUpload(formData).subscribe(event => {
+    this.subscription.set(this.uploadService.imageUpload(formData).subscribe(event => {
       if(event.type === HttpEventType.UploadProgress) {
         this.loader.uploadTotal = event.total;
         this.loader.uploaded = event.loaded;
@@ -39,7 +40,7 @@ export class ImageUploadAdapter {
       if (err) {
         reject(err.message);
       }
-    })
+    }));
   }
 }
 

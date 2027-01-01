@@ -1,4 +1,4 @@
-import { Observable, Subject } from 'rxjs';
+import { signal } from '@angular/core';
 
 export class DateFilter {
   public startDate?: Date;
@@ -29,8 +29,8 @@ const BASE_FILTER: Filter = {
  */
 export abstract class FilterBase<TFilterObject> {
 
-  protected originObject: TFilterObject[] = [];
-  protected filteredObject: Subject<TFilterObject[]> = new Subject<TFilterObject[]>();
+  protected readonly originObject = signal<TFilterObject[]>([]);
+  protected readonly filteredObject = signal<TFilterObject[]>([]);
 
   protected currentFilter: Filter = new Filter(BASE_FILTER);
 
@@ -40,7 +40,7 @@ export abstract class FilterBase<TFilterObject> {
 
   public setFilterObject(listOfObject: TFilterObject[]) {
     this.currentFilter = new Filter(BASE_FILTER);
-    this.originObject = listOfObject;
+    this.originObject.set(listOfObject);
     this.applyFilter();
   }
 
@@ -61,10 +61,10 @@ export abstract class FilterBase<TFilterObject> {
 
   public resetFilter() {
     this.currentFilter = new Filter(BASE_FILTER);
-    this.filteredObject.next(this.originObject);
+    this.filteredObject.set(this.originObject());
   }
 
-  public filtered(): Observable<TFilterObject[]> {
-    return this.filteredObject;
+  public filtered() {
+    return this.filteredObject.asReadonly();
   }
 }

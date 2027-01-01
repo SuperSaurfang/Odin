@@ -37,11 +37,9 @@ export class DashboardQuickCreateComponent extends DashboardItemComponent implem
 
   public submit() {
     const value = this.quickCreateForm.value;
-    this.postEditor.quickDraftCreate(value).subscribe(isCreated => {
-      if(isCreated) {
-        this.initArticle();
-      }
-    });
+    if (this.postEditor.quickDraftCreate(value)()) {
+      this.initArticle();
+    }
   }
 
   private initArticle() {

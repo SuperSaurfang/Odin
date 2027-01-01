@@ -5,7 +5,6 @@ import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashb
 import { ArticleFilterService } from '@app/modules/dashboard/services/article-filter/article-filter.service';
 import { Article, ArticleStatus, ChangeResponse } from '@app/core';
 import { RestPageService } from '@app/modules/dashboard/services';
-import { Subscription } from 'rxjs';
 import { DateFilter } from '@app/core/baseClass';
 import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
@@ -29,12 +28,10 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
 
   public isIndeterminete = false;
   public isAllSelected = false;
-  public articles: Article[] = [];
+  public readonly articles = this.articleFilter.filtered();
   public selectedArticles: boolean[] = [];
 
   public statusMenuOpen = -1;
-
-  private articleFilterSubscription: Subscription;
 
   ngOnInit() {
     this.loadData();
@@ -46,9 +43,6 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
 
   private loadData() {
     this.restService.getPages().subscribe(articles => {
-      this.articleFilterSubscription = this.articleFilter.filtered().subscribe(filteredArticles => {
-        this.articles = filteredArticles;
-      });
       this.articleFilter.setFilterObject(articles);
       this.selectedArticles = [];
       articles.forEach(() => {
@@ -71,8 +65,8 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
   }
 
   public updateStatus(status: ArticleStatus, index: number) {
-    this.articles[index].status = status;
-    this.restService.updatePage(this.articles[index]).subscribe(response => {
+    this.articles()[index].status = status;
+    this.restService.updatePage(this.articles()[index]).subscribe(response => {
       switch (response.change) {
         case ChangeResponse.Change:
           this.articleFilter.applyFilter();
@@ -123,7 +117,6 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
     this.restService.deletePages().subscribe(response => {
       switch (response.change) {
         case ChangeResponse.Change:
-          this.articleFilterSubscription.unsubscribe();
           this.loadData();
           break;
         case ChangeResponse.Error:
@@ -149,7 +142,7 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
   public setSelectedArticle(index: number) {
     this.selectedArticles[index] = !this.selectedArticles[index];
     const result = this.selectedArticles.filter(a => a === true);
-    if (result.length === this.articles.length) {
+    if (result.length === this.articles().length) {
       this.isAllSelected = true;
       this.isIndeterminete = false;
     } else if (result.length === 0) {

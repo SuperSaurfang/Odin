@@ -1,13 +1,13 @@
-<input type="text" list="tag-list" [(ngModel)]="selectedTag" (change)="onChange($event)">
+<input type="text" list="tag-list" [ngModel]="selectedTag()" (ngModelChange)="selectedTag.set($event)" (change)="onChange($event)">
 
 <datalist id="tag-list">
-  @for (item of tagList; track item) {
+  @for (item of tagList(); track item) {
     <option [ngValue]="item">{{item.name}}</option>
   }
 </datalist>
 
 <div class="badge-container">
-  @for (item of connectedTagList; track item) {
+  @for (item of connectedTagList(); track item) {
     <span class="badge">
       <span class="badge-content">{{item.name}}</span>
       <button class="badge-remove" (click)="remove(item)">

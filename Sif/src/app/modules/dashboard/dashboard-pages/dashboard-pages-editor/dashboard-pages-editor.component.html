@@ -2,7 +2,7 @@
   <h1 class="mr-2">Seite editieren</h1>
 </div>
 
-<input type="text" class="title-input mb-1" [(ngModel)]="title" placeholder="Titel der Seite" (change)="onUpdateArticleTitle()">
+<input type="text" class="title-input mb-1" [ngModel]="title()" (ngModelChange)="title.set($event)" placeholder="Titel der Seite" (change)="onUpdateArticleTitle()">
 <div class="flex">
   <div class="flex-grow">
     <ckeditor

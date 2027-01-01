@@ -34,9 +34,9 @@
     }
   </div>
 </div>
-@if (comment()?.replies && comment()?.replies.length > 0 || isAnswerTo) {
+@if (comment()?.replies && comment()?.replies.length > 0 || isAnswerTo()) {
   <div class="comment-answer-container">
-    @if (isAnswerTo) {
+    @if (isAnswerTo()) {
       <app-comment-form [articleId]="$safeNavigationMigration(comment()?.articleId)" [commentId]="$safeNavigationMigration(comment()?.commentId)"></app-comment-form>
     }
     @for (reply of comment()?.replies; track reply) {

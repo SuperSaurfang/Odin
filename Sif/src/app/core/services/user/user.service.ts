@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { AuthService, User } from '@auth0/auth0-angular';
 import { ACCESS_TOKEN_KEY } from '@app/core/const';
 import { JwtHelperService } from '@auth0/angular-jwt';

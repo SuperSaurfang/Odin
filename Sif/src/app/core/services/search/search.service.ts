@@ -1,6 +1,5 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, Subject } from 'rxjs';
 import { RestService } from '@app/core/services/rest/rest.service';
 import { SearchRequest, SearchResult } from '@app/core/models';
 
@@ -19,8 +18,8 @@ export class SearchService {
   private router = inject(Router);
   private restService = inject(RestService);
 
-  private searchRequest = DEFAULF_SEARCH_REQUEST;
-  private searchResultSubject: Subject<SearchResult> = new Subject<SearchResult>();
+  private readonly searchRequest = signal<SearchRequest>(DEFAULF_SEARCH_REQUEST);
+  private readonly searchResult = signal<SearchResult>({});
 
   
 
@@ -31,31 +30,30 @@ export class SearchService {
    * @param searchTerm the searchterm
    */
   public initSearch(searchTerm: string) {
-    this.searchRequest = DEFAULF_SEARCH_REQUEST;
-    this.searchRequest.term = searchTerm;
-    this.restService.postSearch(this.searchRequest).subscribe(result => {
-      this.searchResultSubject.next(result);
+    this.searchRequest.set({ ...DEFAULF_SEARCH_REQUEST, term: searchTerm });
+    this.restService.postSearch(this.searchRequest()).subscribe(result => {
+      this.searchResult.set(result);
     });
     this.router.navigate(['/search']);
   }
 
   public search(request: SearchRequest) {
-    this.searchRequest = request;
-    this.restService.postSearch(this.searchRequest).subscribe(result => {
-      this.searchResultSubject.next(result);
+    this.searchRequest.set(request);
+    this.restService.postSearch(this.searchRequest()).subscribe(result => {
+      this.searchResult.set(result);
     });
   }
 
   public getSearchRequest(): SearchRequest {
     // if the user reloads the search view page the search request object is set to default value
     // in this case user will be redirected to default view
-    if (this.searchRequest.term === '') {
+    if (this.searchRequest().term === '') {
       this.router.navigate(['/blog']);
     }
-    return this.searchRequest;
+    return this.searchRequest();
   }
 
-  public getSearchResult(): Observable<SearchResult> {
-    return this.searchResultSubject;
+  public getSearchResult() {
+    return this.searchResult.asReadonly();
   }
 }

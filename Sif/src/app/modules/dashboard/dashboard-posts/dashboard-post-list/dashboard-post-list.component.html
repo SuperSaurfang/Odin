@@ -28,7 +28,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (article of articles; track article; let i = $index) {
+    @for (article of articles(); track article; let i = $index) {
       <tr>
         <td>
           <app-checkbox

@@ -1,5 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
 import { ArticleEditorService, Tag } from '@app/core';
 import { TagService } from '@app/modules/dashboard/services';
 import { FormsModule } from '@angular/forms';
@@ -11,38 +10,16 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     styleUrls: ['./tag-setting.component.scss'],
     imports: [FormsModule, FontAwesomeModule]
 })
-export class TagSettingComponent implements OnInit, OnDestroy {
+export class TagSettingComponent {
   private tagService = inject(TagService);
   private articleEditor = inject(ArticleEditorService);
 
-  public selectedTag: string;
-  public tagList: Tag[] = [];
-  public connectedTagList: Tag[] = [];
-
-  private subscriptions: Subscription[] = [];
-
-  
-
-  
-
-  ngOnDestroy(): void {
-    this.subscriptions.forEach(subscription => {
-      subscription.unsubscribe();
-    });
-  }
-
-  ngOnInit(): void {
-    this.subscriptions.push(this.tagService.getTagList().subscribe(tagList => {
-      this.tagList = tagList;
-    }));
-
-    this.subscriptions.push(this.articleEditor.getTagList().subscribe(tagList => {
-      this.connectedTagList = tagList;
-    }));
-  }
+  public readonly selectedTag = signal('');
+  public readonly tagList = this.tagService.getTagList();
+  public readonly connectedTagList = this.articleEditor.getTagList();
 
   public onChange(event: any): void {
-    const tag = this.tagList.find(item => item.name === this.selectedTag);
+    const tag = this.tagList().find(item => item.name === this.selectedTag());
     if (tag === undefined) {
       this.createNewCategory();
     } else {
@@ -60,18 +37,17 @@ export class TagSettingComponent implements OnInit, OnDestroy {
       name: '',
       description: ''
     };
-    tag.name = this.selectedTag;
-    this.tagService.createTag(tag).subscribe(result => {
-      if (result) {
-        tag = this.tagList.find(item => item.name === this.selectedTag);
-        this.addTag(tag);
-      }
-    });
+    tag.name = this.selectedTag();
+    this.tagService.createTag(tag);
+    tag = this.tagList().find(item => item.name === this.selectedTag());
+    if (tag) {
+      this.addTag(tag);
+    }
   }
 
   private addTag(tag: Tag) {
     if (this.articleEditor.addTag(tag)) {
-      this.selectedTag = undefined;
+      this.selectedTag.set('');
     }
   }
 }

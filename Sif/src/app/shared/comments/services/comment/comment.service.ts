@@ -1,40 +1,39 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { RestService } from '@app/core/services';
 import { Comment, StatusResponseType } from '@app/core/models';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
 @Injectable()
 export class CommentService {
   private restService = inject(RestService);
 
 
-  private commentIdSubject: BehaviorSubject<number> = new BehaviorSubject<number>(null);
-  private commentsSubject: BehaviorSubject<Comment[]> = new BehaviorSubject<Comment[]>([]);
+  private readonly commentId = signal<number | null>(null);
+  private readonly comments = signal<Comment[]>([]);
 
   
 
   constructor() {}
 
 
-  public loadComments(articleId: number): Observable<Comment[]> {
+  public loadComments(articleId: number) {
     this.restService.getComment(articleId).subscribe(comments => {
-      this.commentsSubject.next(comments);
+      this.comments.set(comments);
     });
-    return this.commentsSubject;
+    return this.comments.asReadonly();
   }
 
   public saveComment(comment: Comment) {
     this.restService.postComment(comment).subscribe(() => {
-      this.commentIdSubject.next(null);
+      this.commentId.set(null);
     });
   }
 
   public setAnswer(commentId: number) {
-    this.commentIdSubject.next(commentId);
+    this.commentId.set(commentId);
   }
 
   public isAnswerTo() {
-    return this.commentIdSubject;
+    return this.commentId.asReadonly();
   }
 
 }

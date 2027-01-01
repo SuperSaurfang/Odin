@@ -1,5 +1,5 @@
 import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList, CdkDrag, CdkDragPreview } from '@angular/cdk/drag-drop';
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, input, output, TemplateRef, OnChanges, SimpleChanges, signal } from '@angular/core';
 import { BaseNode, NestedDragDropDatasource } from './nested-drag-drop-datasource';
 import { NgTemplateOutlet } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -12,22 +12,15 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 })
 export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnChanges {
 
-  private restoreValue: string = '';
+  private readonly restoreValue = signal<NestedDragDropDatasource<T>[] | undefined>(undefined);
 
-  @Input()
-  public dataSource: NestedDragDropDatasource<T>[] = [];
-
-  @Input()
-  public content: TemplateRef<T>;
-
-  @Input()
-  public previewContent: TemplateRef<T>;
-
-  @Output()
-  public onSaveNestedList: EventEmitter<T[]> = new EventEmitter<T[]>()
+  public readonly dataSource = input<NestedDragDropDatasource<T>[]>([]);
+  public readonly content = input<TemplateRef<T>>();
+  public readonly previewContent = input<TemplateRef<T>>();
+  public readonly onSaveNestedList = output<T[]>();
 
   public get connectedIds() {
-    return this.resolveConnectedIds(this.dataSource, 'root');
+    return this.resolveConnectedIds(this.dataSource(), 'root');
   }
 
   constructor() {
@@ -35,7 +28,9 @@ export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnCha
   }
   
   ngOnChanges(changes: SimpleChanges): void {
-    this.restoreValue = JSON.stringify(changes.dataSource.currentValue);
+    if (changes['dataSource']) {
+      this.restoreValue.set(structuredClone(this.dataSource()));
+    }
   }
 
   public onDragDrop(event: CdkDragDrop<NestedDragDropDatasource<T>[]>) {
@@ -54,12 +49,12 @@ export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnCha
       );
     }
 
-    this.updateData(this.dataSource);
+    this.updateData(this.dataSource());
   }
 
   public saveNestedList() {
     const data: T[] = [];
-    this.dataSource.forEach((element) => {
+    this.dataSource().forEach((element) => {
       data.push(element.data);
     });
 
@@ -67,7 +62,12 @@ export class NestedDragDropListComponent<T extends BaseNode<T>> implements OnCha
   }
 
   public resetNestedList() {
-    this.dataSource = JSON.parse(this.restoreValue);
+    const restoreValue = this.restoreValue();
+    if (restoreValue) {
+      const dataSource = this.dataSource();
+      dataSource.splice(0, dataSource.length, ...structuredClone(restoreValue));
+      this.updateData(dataSource);
+    }
   }
 
   private updateData(dataSource: NestedDragDropDatasource<T>[]) {

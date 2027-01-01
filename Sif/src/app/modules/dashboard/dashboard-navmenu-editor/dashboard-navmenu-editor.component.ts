@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, effect, inject } from '@angular/core';
 import { Article, Category, NavMenu } from '@app/core/models';
 import { NavmenuService, RestNavmenuService } from '@app/modules/dashboard/services';
 import { Validators, FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -21,11 +21,15 @@ export class DashboardNavmenuEditorComponent implements OnInit {
 
 
   constructor() {
+    effect(() => {
+      const navMenuList = this.navMenuList();
+      this.dataSource = navMenuList.map(entry => new NestedDragDropDatasource(entry));
+    });
   }
 
   public articles: Article[] = [];
   public categories: Category[] = [];
-  public navMenuList: NavMenu[] = [];
+  public readonly navMenuList = this.navMenuService.getNavMenuList();
   public dataSource: NestedDragDropDatasource<NavMenu>[] = [];
 
   public addPageForm = new FormGroup({
@@ -48,13 +52,6 @@ export class DashboardNavmenuEditorComponent implements OnInit {
     });
     this.restNavmenuService.getCategoryList().subscribe(categories => {
       this.categories = categories;
-    });
-    this.navMenuService.getNavMenuList().subscribe(navMenuList => {
-      this.navMenuList = navMenuList;
-      this.dataSource = [];
-      this.navMenuList.forEach(element => {
-        this.dataSource.push(new NestedDragDropDatasource(element));
-      });
     });
   }
 

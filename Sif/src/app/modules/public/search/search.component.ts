@@ -1,6 +1,5 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 import { SearchRequest, SearchResult } from '@app/core';
 import { SearchService } from '@app/core/services/search/search.service';
 import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '@app/shared/collapsible-content-box/collapsible-content-box.component';
@@ -16,11 +15,11 @@ import { TagResultComponent } from './tag-result/tag-result.component';
     styleUrls: ['./search.component.scss'],
     imports: [CollapsibleContentBoxComponent, ContentBoxHeader, FontAwesomeModule, ContentBoxBody, FormsModule, ReactiveFormsModule, CheckboxComponent, ArticleResultComponent, CategoryResultComponent, TagResultComponent]
 })
-export class SearchComponent implements OnInit, OnDestroy {
+export class SearchComponent implements OnInit {
   private searchService = inject(SearchService);
   private formBuilder = inject(FormBuilder);
 
-  public searchRequest: SearchRequest = {
+  public readonly searchRequest = signal<SearchRequest>({
     term: '',
     start: new Date(),
     end: new Date(),
@@ -28,7 +27,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     isTitleSearch: false,
     isTagSearch: false,
     isCategorySearch: false
-  };
+  });
 
   public searchForm = this.formBuilder.group({
     term: [''],
@@ -40,24 +39,11 @@ export class SearchComponent implements OnInit, OnDestroy {
     isCategorySearch: [false],
   });
 
-  public searchResult: SearchResult = {};
-
-  private subscription: Subscription;
-
-  
-
-  
+  public readonly searchResult = this.searchService.getSearchResult();
 
   ngOnInit() {
-    this.searchRequest = this.searchService.getSearchRequest();
-    this.searchForm.setValue(this.searchRequest);
-    this.subscription = this.searchService.getSearchResult().subscribe(result => {
-      this.searchResult = result;
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    this.searchRequest.set(this.searchService.getSearchRequest());
+    this.searchForm.setValue(this.searchRequest());
   }
 
   public onStartSearch() {

@@ -1,5 +1,4 @@
-import { Component, OnInit, ElementRef, OnDestroy, inject, viewChild } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, ElementRef, computed, inject, viewChild } from '@angular/core';
 import { WindowsScrollService } from '@app/core/services';
 import { NavComponent } from './nav/nav.component';
 
@@ -9,28 +8,16 @@ import { NavComponent } from './nav/nav.component';
     styleUrls: ['./header.component.scss'],
     imports: [NavComponent]
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent {
   private windowsScrollService = inject(WindowsScrollService);
 
 
-  public isFixed = false;
+  public readonly isFixed = computed(() =>
+    this.windowsScrollService.scrolled()().scrollY >=
+    (this.navElement()?.nativeElement?.offsetTop ?? 0)
+  );
 
   public readonly navElement = viewChild<ElementRef>('navMenu');
   
-  private subscription: Subscription
-
-  
-
-  
-  
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
-
-  ngOnInit() {
-    this.subscription = this.windowsScrollService.scrolled().subscribe(event => {
-      this.isFixed = event.scrollY >= this.navElement().nativeElement.offsetTop;
-    });
-  }
 
 }

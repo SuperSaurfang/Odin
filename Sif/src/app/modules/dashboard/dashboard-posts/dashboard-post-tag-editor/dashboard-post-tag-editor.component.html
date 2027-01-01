@@ -43,23 +43,23 @@
         </tr>
       </thead>
       <tbody>
-        @for (tag of tagList; track tag; let i = $index) {
+        @for (tag of tagList(); track tag; let i = $index) {
           <tr>
             <td>
-              @if (currentEditing !== i) {
+              @if (currentEditing() !== i) {
                 <div>{{tag.name}}</div>
               }
-              @if (currentEditing === i) {
+              @if (currentEditing() === i) {
                 <div>
                   <input type="text" [(ngModel)]="tag.name">
                 </div>
               }
             </td>
             <td>
-              @if (currentEditing !== i) {
+              @if (currentEditing() !== i) {
                 <div>{{tag.description}}</div>
               }
-              @if (currentEditing === i) {
+              @if (currentEditing() === i) {
                 <div>
                   <input type="text" [(ngModel)]="tag.description">
                 </div>
@@ -70,22 +70,22 @@
             </td>
             <td>
               <div class="flex">
-                @if (currentEditing !== i) {
+                @if (currentEditing() !== i) {
                   <button class="btn btn-icon" (click)="setCurrentEditing(i)">
                     <fa-icon [icon]="['fas', 'edit']"></fa-icon>
                   </button>
                 }
-                @if (currentEditing !== i) {
+                @if (currentEditing() !== i) {
                   <button class="btn btn-icon danger-text" (click)="deleteTag(i)">
                     <fa-icon [icon]="['fas', 'trash']"></fa-icon>
                   </button>
                 }
-                @if (currentEditing === i) {
+                @if (currentEditing() === i) {
                   <button class="btn btn-icon" (click)="updateTag(i)">
                     <fa-icon [icon]="['fas', 'save']"></fa-icon>
                   </button>
                 }
-                @if (currentEditing === i) {
+                @if (currentEditing() === i) {
                   <button class="btn btn-icon danger-text" (click)="clearCurrentEditing()">
                     <fa-icon [icon]="['fas', 'times']"></fa-icon>
                   </button>

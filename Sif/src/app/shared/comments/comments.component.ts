@@ -1,4 +1,4 @@
-import { Component, OnChanges, OnInit, SimpleChanges, input, inject } from '@angular/core';
+import { Component, OnChanges, SimpleChanges, computed, inject, input, signal } from '@angular/core';
 import { Comment } from '@app/core';
 import { CommentService } from './services';
 import { CommentComponent } from './comment/comment.component';
@@ -16,9 +16,8 @@ export class CommentsComponent implements OnChanges {
 
   public readonly articleId = input<number>(undefined);
 
-  public isNotAnswer = true;
-
-  public comments: Comment[] = [];
+  public readonly isNotAnswer = computed(() => this.commentService.isAnswerTo()() === null);
+  public readonly comments = signal<Comment[]>([]);
 
   
 
@@ -28,10 +27,7 @@ export class CommentsComponent implements OnChanges {
     const articleId = this.articleId();
     if (articleId) {
       this.commentService.loadComments(articleId).subscribe(comments => {
-        this.comments = comments;
-      });
-      this.commentService.isAnswerTo().subscribe(id => {
-        this.isNotAnswer = id === null ? true : false;
+        this.comments.set(comments);
       });
     }
   }

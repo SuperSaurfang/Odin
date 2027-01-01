@@ -16,7 +16,7 @@
           Übergeordnetes Menuelemt
         </label>
         <select id="parent-select-{{navMenuEntry().navmenuId}}" formControlName="selectedParent" (change)="setParent()">
-          @for (navMenu of parentSelectionList; track navMenu) {
+          @for (navMenu of parentSelectionList(); track navMenu) {
             <option [ngValue]="navMenu.navmenuId" [selected]="navMenu.navmenuId === navMenuEntry().parentId">{{navMenu.displayText}}</option>
           }
         </select>

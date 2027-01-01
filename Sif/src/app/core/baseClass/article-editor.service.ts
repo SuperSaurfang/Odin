@@ -1,4 +1,5 @@
-import { Observable, Subject } from 'rxjs';
+import { signal } from '@angular/core';
+import { Observable } from 'rxjs';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { Article, ArticleStatus, Category, Notification, Status, Tag, User } from '@app/core/models';
 
@@ -14,9 +15,9 @@ export abstract class ArticleEditorService {
     protected article: Article;
     protected mode: Mode = 'create';
 
-    protected articleSubject: Subject<Article> = new Subject<Article>();
+    protected readonly articleSubject = signal<Article>({});
 
-    private articleCreatedSubject: Subject<boolean> = new Subject();
+    private readonly articleCreated = signal(false);
 
     constructor(private notificationService: NotificationService) { }
 
@@ -24,13 +25,13 @@ export abstract class ArticleEditorService {
 
     public abstract removeTag(tag: Tag): boolean;
 
-    public abstract getTagList(): Observable<Tag[]>;
+    public abstract getTagList(): import('@angular/core').Signal<Tag[]>;
 
     public abstract addCategory(category: Category): boolean;
 
     public abstract removeCategory(category: Category): boolean;
 
-    public abstract getCategories(): Observable<Category[]>;
+    public abstract getCategories(): import('@angular/core').Signal<Category[]>;
 
     public abstract setArticleByTitle(title: string): void;
 
@@ -78,22 +79,22 @@ export abstract class ArticleEditorService {
         this.saveOrUpdate();
     }
 
-    public quickDraftCreate(data: Partial<{title: string, text: string}>): Observable<boolean> {
+    public quickDraftCreate(data: Partial<{title: string, text: string}>): import('@angular/core').Signal<boolean> {
       this.article.title = data.title;
       this.article.articleText = data.text;
       this.article.status = 'draft';
       this.saveOrUpdate();
-      return this.articleCreatedSubject;
+      return this.articleCreated.asReadonly();
     }
 
-    public getArticle(): Observable<Article> {
-        return this.articleSubject;
+    public getArticle(): import('@angular/core').Signal<Article> {
+        return this.articleSubject.asReadonly();
     }
 
     protected updateArticleObject(article: Article): void {
       this.article = article;
-      this.articleSubject.next(this.article);
-      this.articleCreatedSubject.next(true);
+      this.articleSubject.set(this.article);
+      this.articleCreated.set(true);
     }
 
     protected createMessage(status: Status, message: string): void {
@@ -116,7 +117,7 @@ export abstract class ArticleEditorService {
         return;
       }
 
-      this.articleSubject.next(this.article);
+      this.articleSubject.set(this.article);
       if (this.mode === 'create') {
           this.save();
       } else {

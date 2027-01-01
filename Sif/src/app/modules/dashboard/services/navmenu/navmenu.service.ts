@@ -1,6 +1,4 @@
-import { Injectable, inject } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { ChangeResponse, NavMenu, Notification, Status, StatusResponseType } from '@app/core';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { RestNavmenuService } from '@app/modules/dashboard/services/rest-navmenu/rest-navmenu.service';
@@ -13,7 +11,7 @@ export class NavmenuService {
 
   private navMenuList: NavMenu[] = [];
   private originalList: NavMenu[] = [];
-  private navMenuListSubject: BehaviorSubject<NavMenu[]> = new BehaviorSubject(this.navMenuList);
+  private readonly navMenuListSignal = signal<NavMenu[]>([]);
 
   
 
@@ -155,10 +153,8 @@ export class NavmenuService {
   /**
    * Get an observable list of the first level nav menu entries
    */
-  public getNavMenuList(): Observable<NavMenu[]> {
-    return this.navMenuListSubject.pipe(
-      map(list => list.filter(item => item.parentId === 0 || item.parentId === undefined))
-    );
+  public getNavMenuList() {
+    return computed(() => this.navMenuListSignal().filter(item => item.parentId === 0 || item.parentId === undefined));
   }
 
   /**
@@ -166,23 +162,16 @@ export class NavmenuService {
    * from the parent id
    * @param parentId the id of the nav menu entry to find the children
    */
-  public getNavMenuChildren(parentId: number): Observable<NavMenu[]> {
-    return this.navMenuListSubject.pipe(
-      map(list => 
-        { 
-          return list.filter(item => item.parentId === parentId) 
-        })
-    );
+  public getNavMenuChildren(parentId: number) {
+    return computed(() => this.navMenuListSignal().filter(item => item.parentId === parentId));
   }
 
   /**
    * Get an observable list for parent selection control
    * @param navMenuId the id of the nav menu entry
    */
-  public getNavMenuParent(navMenuId: number): Observable<NavMenu[]> {
-    return this.navMenuListSubject.pipe(
-      map(list => this.removeInvalidNavMenuEntries(navMenuId, list))
-    );
+  public getNavMenuParent(navMenuId: number) {
+    return computed(() => this.removeInvalidNavMenuEntries(navMenuId, this.navMenuListSignal()));
   }
 
   /**
@@ -195,7 +184,7 @@ export class NavmenuService {
     this.navMenuList[index].parentId = parentId;
 
     if(applyNext) {
-      this.navMenuListSubject.next(this.navMenuList);
+      this.navMenuListSignal.set(this.navMenuList);
     }
   }
 
@@ -208,7 +197,7 @@ export class NavmenuService {
     this.navMenuList[index].parentId = undefined;
 
     if(applyNext) {
-      this.navMenuListSubject.next(this.navMenuList);
+      this.navMenuListSignal.set(this.navMenuList);
     }
   }
 
@@ -219,11 +208,11 @@ export class NavmenuService {
   public abortEdit(navMenuId = -1) {
     if (navMenuId === -1) {
       this.navMenuList = this.originalList.map(item => ({ ...item }));
-      this.navMenuListSubject.next(this.navMenuList);
+      this.navMenuListSignal.set(this.navMenuList);
     } else {
       const index = this.originalList.findIndex(item => item.navmenuId === navMenuId);
       this.navMenuList[index] = {...this.originalList[index]};
-      this.navMenuListSubject.next(this.navMenuList);
+      this.navMenuListSignal.set(this.navMenuList);
     }
   }
 
@@ -280,7 +269,7 @@ export class NavmenuService {
   private setNavMenu(navMenu: NavMenu[]) {
     this.navMenuList = navMenu;
     this.originalList = navMenu.map(item => ({ ...item }));
-    this.navMenuListSubject.next(navMenu);
+    this.navMenuListSignal.set(navMenu);
   }
 
   private get notification(): Notification {

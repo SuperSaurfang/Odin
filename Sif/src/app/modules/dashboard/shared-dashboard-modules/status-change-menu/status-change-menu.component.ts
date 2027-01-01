@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ArticleStatus } from '@app/core';
 import { MenuComponent } from '@app/shared/menu/menu.component';
 import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';
@@ -11,25 +11,13 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     styleUrls: ['./status-change-menu.component.scss'],
     imports: [MenuComponent, MenuContentDirective, FontAwesomeModule]
 })
-export class StatusChangeMenuComponent implements OnInit {
-
-  
-
-  @Input()
-  public isOpen = true;
-  @Output()
-  public isOpenChange = new EventEmitter<boolean>();
-
-  @Output()
-  public updateStatus = new EventEmitter<ArticleStatus>();
-
-  ngOnInit() {
-
-  }
+export class StatusChangeMenuComponent {
+  public readonly isOpen = input(true);
+  public readonly isOpenChange = output<boolean>();
+  public readonly updateStatus = output<ArticleStatus>();
 
   public onClose(event: boolean) {
-    this.isOpen = event;
-    this.isOpenChange.emit(this.isOpen);
+    this.isOpenChange.emit(event);
   }
 
 }

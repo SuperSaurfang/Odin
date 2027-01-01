@@ -31,7 +31,7 @@
           </div>
           <select formControlName="parent">
             <option selected [value]="null">--</option>
-            @for (category of categoryList; track category) {
+            @for (category of categoryList(); track category) {
               <option [ngValue]="category">{{category.name}}</option>
             }
           </select>
@@ -55,33 +55,33 @@
         </tr>
       </thead>
       <tbody>
-        @for (category of categoryList; track category; let i = $index) {
+        @for (category of categoryList(); track category; let i = $index) {
           <tr>
             <td>
-              @if (currentEditing !== i) {
+              @if (currentEditing() !== i) {
                 <div>{{category.name}}</div>
               }
-              @if (currentEditing === i) {
+              @if (currentEditing() === i) {
                 <div>
                   <input type="text" [(ngModel)]="category.name">
                 </div>
               }
             </td>
             <td>
-              @if (currentEditing !== i) {
+              @if (currentEditing() !== i) {
                 <div>{{category.description}}</div>
               }
-              @if (currentEditing === i) {
+              @if (currentEditing() === i) {
                 <div>
                   <input type="text" [(ngModel)]="category.description">
                 </div>
               }
             </td>
             <td>
-              @if (currentEditing !== i) {
+              @if (currentEditing() !== i) {
                 <div>{{category.parent?.name}}</div>
               }
-              @if (currentEditing === i) {
+              @if (currentEditing() === i) {
                 <div>
                   <select [(ngModel)]="category.parent">
                     <option value=""></option>
@@ -97,22 +97,22 @@
             </td>
             <td>
               <div class="flex">
-                @if (currentEditing !== i) {
+                @if (currentEditing() !== i) {
                   <button class="btn btn-icon" (click)="setCurrentEditing(i)">
                     <fa-icon [icon]="editIcon"></fa-icon>
                   </button>
                 }
-                @if (currentEditing !== i) {
+                @if (currentEditing() !== i) {
                   <button class="btn btn-icon danger-text" (click)="deleteCategory(i)">
                     <fa-icon [icon]="trashIcon"></fa-icon>
                   </button>
                 }
-                @if (currentEditing === i) {
+                @if (currentEditing() === i) {
                   <button class="btn btn-icon" (click)="updateCategory(i)">
                     <fa-icon [icon]="saveIcon"></fa-icon>
                   </button>
                 }
-                @if (currentEditing === i) {
+                @if (currentEditing() === i) {
                   <button class="btn btn-icon danger-text" (click)="clearCurrentEditing()">
                     <fa-icon [icon]="abortIcon"></fa-icon>
                   </button>

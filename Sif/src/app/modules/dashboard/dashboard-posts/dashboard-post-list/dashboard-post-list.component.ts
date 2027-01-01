@@ -4,7 +4,6 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Article, ArticleStatus, ChangeResponse, Status } from '@app/core';
 
 import { ArticleFilterService, RestPostsService } from '@app/modules/dashboard/services';
-import { Subscription } from 'rxjs';
 import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
 import { DateFilter } from '@app/core/baseClass';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
@@ -28,14 +27,12 @@ export class DashboardPostListComponent implements OnInit {
 
   
 
-  public articles: Article[] = [];
+  public readonly articles = this.articleFilter.filtered();
   public isAllSelected = false;
   public isIndeterminate = false;
   public selectedArticles: boolean[] = [];
 
   public statusMenuOpen = -1;
-
-  public articleFilterSubscription: Subscription;
 
   ngOnInit() {
     this.loadData();
@@ -48,9 +45,6 @@ export class DashboardPostListComponent implements OnInit {
         this.notificationService.startProcess('Artikel konnten nicht geladen werden');
       }
 
-      this.articleFilterSubscription = this.articleFilter.filtered().subscribe(filteredArticles => {
-        this.articles = filteredArticles;
-      });
       this.articleFilter.setFilterObject(articles);
       this.selectedArticles = [];
       articles.forEach(() => {
@@ -67,7 +61,7 @@ export class DashboardPostListComponent implements OnInit {
   public setSelected(index: number) {
     this.selectedArticles[index] = !this.selectedArticles[index];
     const result = this.selectedArticles.filter(a => a === true);
-    if (result.length === this.articles.length) {
+    if (result.length === this.articles().length) {
       this.isAllSelected = true;
       this.isIndeterminate = false;
     } else if (result.length === 0) {
@@ -142,7 +136,7 @@ export class DashboardPostListComponent implements OnInit {
     }
 
     this.notificationService.startProcess('Aktion wird ausgeführt');
-    for (let index = 0; index < this.articles.length; index++) {
+    for (let index = 0; index < this.articles().length; index++) {
       if (this.selectedArticles[index]) {
         this.updateStatus(event, index);
       }
@@ -156,13 +150,13 @@ export class DashboardPostListComponent implements OnInit {
 
   public updateStatus(status: ArticleStatus, index: number) {
     this.statusMenuOpen = -1;
-    this.articles[index].status = status;
+    this.articles()[index].status = status;
     const notification = {
       date: new Date(Date.now()),
       message: `Artikelstatus erfolgreich aktualisiert`,
       status: Status.Ok
     };
-    this.restService.updateBlog(this.articles[index]).subscribe(response => {
+    this.restService.updateBlog(this.articles()[index]).subscribe(response => {
       switch (response.change) {
         case ChangeResponse.Change:
           this.articleFilter.applyFilter();
@@ -191,7 +185,6 @@ export class DashboardPostListComponent implements OnInit {
     this.restService.deleteArticles().subscribe(response => {
       switch (response.change) {
         case ChangeResponse.Change:
-          this.articleFilterSubscription.unsubscribe();
           this.loadData();
           break;
         case ChangeResponse.Error:

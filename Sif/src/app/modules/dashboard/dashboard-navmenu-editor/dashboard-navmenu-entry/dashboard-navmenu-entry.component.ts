@@ -17,9 +17,9 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
 
   readonly navMenuEntry = input<NavMenu>(undefined);
 
-  public parentSelectionList: NavMenu[] = [];
+  public readonly children = this.navMenuService.getNavMenuChildren(this.navMenuEntry().navmenuId);
 
-  public children: NavMenu[] = [];
+  public readonly parentSelectionList = this.navMenuService.getNavMenuParent(this.navMenuEntry().navmenuId);
 
 
   public navMenuForm = new FormGroup({
@@ -48,14 +48,7 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   }
 
 
-  ngOnInit() {
-    this.navMenuService.getNavMenuChildren(this.navMenuEntry().navmenuId).subscribe(children => {
-      this.children = children;
-    });
-    this.navMenuService.getNavMenuParent(this.navMenuEntry().navmenuId).subscribe(list => {
-      this.parentSelectionList = list;
-    });
-  }
+  ngOnInit() {}
 
   public saveChanges() {
     this.navMenuService.updateNavMenuEntry(this.navMenuEntry());

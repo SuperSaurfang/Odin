@@ -1,5 +1,4 @@
-import { Injectable, inject } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Injectable, inject, signal } from '@angular/core';
 import { ArticleTag, Category, ChangeResponse, Status, StatusResponseType, Tag, User } from '@app/core';
 import { ArticleEditorService } from '@app/core/baseClass';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
@@ -10,8 +9,8 @@ export class PostEditorService extends ArticleEditorService {
   private restService = inject(RestPostsService);
 
 
-  private categoriesSubject: Subject<Category[]> = new Subject<Category[]>();
-  private tagListSubject: Subject<Tag[]> = new Subject<Tag[]>();
+  private readonly categories = signal<Category[]>([]);
+  private readonly tagList = signal<Tag[]>([]);
 
   
 
@@ -24,8 +23,8 @@ export class PostEditorService extends ArticleEditorService {
   public setArticleByTitle(title: string): void {
     this.restService.getArticleByTitle(title).subscribe(article => {
       this.updateArticleObject(article);
-      this.categoriesSubject.next(this.article.categories);
-      this.tagListSubject.next(this.article.tags);
+      this.categories.set(this.article.categories ?? []);
+      this.tagList.set(this.article.tags ?? []);
       this.setMode('edit');
     });
   }
@@ -110,7 +109,7 @@ export class PostEditorService extends ArticleEditorService {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.categories.push(category);
-            this.categoriesSubject.next(this.article.categories);
+            this.categories.set(this.article.categories);
             this.createMessage(Status.Ok, 'Kategorie mit Artikel verknüpft.');
             break;
           case ChangeResponse.Error:
@@ -135,7 +134,7 @@ export class PostEditorService extends ArticleEditorService {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.categories.splice(index, 1);
-            this.categoriesSubject.next(this.article.categories);
+            this.categories.set(this.article.categories);
             this.createMessage(Status.Ok, 'Kategorie von Artikel entfernt');
             break;
           case ChangeResponse.Error:
@@ -151,8 +150,8 @@ export class PostEditorService extends ArticleEditorService {
     return false;
   }
 
-  public getCategories(): Observable<Category[]> {
-    return this.categoriesSubject;
+  public getCategories() {
+    return this.categories.asReadonly();
   }
 
   public addTag(tag: Tag): boolean {
@@ -170,7 +169,7 @@ export class PostEditorService extends ArticleEditorService {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.tags.push(tag);
-            this.tagListSubject.next(this.article.tags);
+            this.tagList.set(this.article.tags);
             this.createMessage(Status.Ok, 'Tag mit Artikel verknüpft.');
             break;
           case ChangeResponse.NoChange:
@@ -199,7 +198,7 @@ export class PostEditorService extends ArticleEditorService {
         switch (response.change) {
           case ChangeResponse.Change:
             this.article.tags.splice(index, 1);
-            this.tagListSubject.next(this.article.tags);
+            this.tagList.set(this.article.tags);
             this.createMessage(Status.Ok, 'Tag von Artikel entfernt');
             break;
           case ChangeResponse.Error:
@@ -215,7 +214,7 @@ export class PostEditorService extends ArticleEditorService {
     return false;
   }
 
-  public getTagList(): Observable<Tag[]> {
-    return this.tagListSubject;
+  public getTagList() {
+    return this.tagList.asReadonly();
   }
 }

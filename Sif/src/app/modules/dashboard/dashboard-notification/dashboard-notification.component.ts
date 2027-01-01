@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AnimationProp, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSpinner, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
-import { Subscription } from 'rxjs';
 import { Status } from '@app/core';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
@@ -15,67 +14,34 @@ import { DashboardNotificationLogComponent } from './dashboard-notification-log/
     styleUrls: ['./dashboard-notification.component.scss'],
     imports: [FontAwesomeModule, TooltipComponent, DashboardNotificationLogComponent, DatePipe]
 })
-export class DashboardNotificationComponent implements OnInit, OnDestroy {
+export class DashboardNotificationComponent {
   private notificationService = inject(NotificationService);
+  private readonly notification = this.notificationService.getNotification();
+  private readonly processState = this.notificationService.getProcessState();
 
-
-  public spinnerIcon = faCheck.iconName;
-  public isSpinning: AnimationProp | undefined = 'spin';
-  public processingMessage = 'Keine Daten zu verarbeiten';
-
-  public statusIcon = faCircleCheck.iconName;
-  public notificationMessage = 'Keine Statusmeldung vorhanden';
-  public date = new Date();
-  public statusClass = 'info';
-
-  public isNotificationLogOpen = false;
-
-  private subscriptions: Subscription[] = [];
-
-  
-  
-
-  ngOnDestroy(): void {
-    this.subscriptions.forEach(subscription => {
-      subscription.unsubscribe();
-    });
-  }
-
-  ngOnInit() {
-    this.subscriptions.push(this.notificationService.getNotification().subscribe(notification => {
-      this.mapStatus(notification.status);
-      this.notificationMessage = notification.message;
-      this.date = notification.date;
-    }));
-    this.subscriptions.push(this.notificationService.getProcessState().subscribe(dataProcessState => {
-      this.isSpinning = dataProcessState.isProcessing ? 'spin' : undefined;
-      this.spinnerIcon = dataProcessState.isProcessing ? faSpinner.iconName : faCheck.iconName;
-      this.processingMessage = dataProcessState.message;
-    }));
-  }
+  public readonly spinnerIcon = computed(() => this.processState().isProcessing ? faSpinner.iconName : faCheck.iconName);
+  public readonly isSpinning = computed<AnimationProp | undefined>(() => this.processState().isProcessing ? 'spin' : undefined);
+  public readonly processingMessage = computed(() => this.processState().message);
+  public readonly notificationMessage = computed(() => this.notification().message);
+  public readonly date = computed(() => this.notification().date);
+  public readonly statusIcon = computed(() => this.mapStatus(this.notification().status).icon);
+  public readonly statusClass = computed(() => this.mapStatus(this.notification().status).className);
+  public readonly isNotificationLogOpen = signal(false);
 
   public onNotificationLogOpen(): void {
-    this.isNotificationLogOpen = !this.isNotificationLogOpen;
+    this.isNotificationLogOpen.update(value => !value);
   }
 
   private mapStatus(status: Status) {
     switch (status) {
       case Status.Error:
-        this.statusIcon = faExclamationTriangle.iconName;
-        this.statusClass = 'danger';
-        break;
+        return { icon: faExclamationTriangle.iconName, className: 'danger' };
       case Status.Info:
-        this.statusIcon = faCircleInfo.iconName;
-        this.statusClass = 'info';
-        break;
+        return { icon: faCircleInfo.iconName, className: 'info' };
       case Status.Ok:
-        this.statusIcon = faCircleCheck.iconName;
-        this.statusClass = 'ok';
-        break;
+        return { icon: faCircleCheck.iconName, className: 'ok' };
       case Status.Warning:
-        this.statusIcon = faExclamationCircle.iconName;
-        this.statusClass = 'warn';
-        break;
+        return { icon: faExclamationCircle.iconName, className: 'warn' };
     }
   }
 

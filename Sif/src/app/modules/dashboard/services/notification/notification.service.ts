@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { Observable,  Subject, timer } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
+import { timer } from 'rxjs';
 import { DataProcessState, Notification, Status } from '@app/core';
 
 const LOCALSTORAGE_KEY = 'notifications';
@@ -11,42 +11,46 @@ const DEFAULT_NOTIFICATION = {
 };
 @Injectable()
 export class NotificationService {
-
-  private notificationSubject = new Subject<Notification>();
-  private processStateSubject = new Subject<DataProcessState>();
+  private readonly notification = signal<Notification>(DEFAULT_NOTIFICATION);
+  private readonly processState = signal<DataProcessState>({
+    isProcessing: false,
+    message: 'Keine Daten zu verarbeiten'
+  });
+  private readonly notificationHistory = signal<Notification[]>(this.getNotifications());
 
   constructor() {
 
   }
 
-  public getNotification(): Observable<Notification> {
-    return this.notificationSubject;
+  public getNotification() {
+    return this.notification.asReadonly();
   }
 
-  public getProcessState(): Subject<DataProcessState> {
-    return this.processStateSubject;
+  public getProcessState() {
+    return this.processState.asReadonly();
   }
 
-  public getNotificationHistory(): Notification[] {
-    return this.getNotifications();
+  public getNotificationHistory() {
+    return this.notificationHistory.asReadonly();
   }
 
   public pushNotification(notification: Notification): void {
-    this.notificationSubject.next(notification);
+    this.notification.set(notification);
+    this.notificationHistory.update(history => [...history, notification]);
 
     this.updateNotifications(notification);
     this.resetNotfication();
   }
 
   public startProcess(message: string) {
-    this.processStateSubject.next({
+    this.processState.set({
       isProcessing: true,
       message: message
     });
   }
 
   public stopProcess(message: string) {
-    this.processStateSubject.next({
+    this.processState.set({
       isProcessing: false,
       message: message
     });
@@ -54,6 +58,7 @@ export class NotificationService {
 
   public clearNotifications() {
     localStorage.removeItem(LOCALSTORAGE_KEY);
+    this.notificationHistory.set([]);
   }
 
   public filterDefaultNotfication(notification: Notification) {
@@ -83,7 +88,7 @@ export class NotificationService {
     const resetTimer = timer(2500);
     resetTimer.subscribe(_ => {
       DEFAULT_NOTIFICATION.date = new Date(Date.now());
-      this.notificationSubject.next(DEFAULT_NOTIFICATION);
+      this.notification.set(DEFAULT_NOTIFICATION);
     });
   }
 }

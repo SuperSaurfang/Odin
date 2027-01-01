@@ -10,7 +10,7 @@ export class ArticleFilterService extends FilterBase<Article> {
   }
 
   public applyFilter() {
-    let filtered = this.originObject;
+    let filtered = this.originObject();
     // filter period
     if (!this.currentFilter.dateFilter.startDate && this.currentFilter.dateFilter.endDate) {
       filtered = filtered.filter(article => article.modificationDate <= this.currentFilter.dateFilter.endDate);
@@ -32,7 +32,7 @@ export class ArticleFilterService extends FilterBase<Article> {
         article.user.nickname.includes(this.currentFilter.searchTerm) || article.title.includes(this.currentFilter.searchTerm)
         );
     }
-    this.filteredObject.next(filtered);
+    this.filteredObject.set(filtered);
   }
 
 }

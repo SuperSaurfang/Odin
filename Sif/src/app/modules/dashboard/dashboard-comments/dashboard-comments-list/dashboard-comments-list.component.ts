@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RestCommentService } from '@app/modules/dashboard/services';
 import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models';
 import { CommentFilterService } from '@app/modules/dashboard/services/comment-filter/comment-filter.service';
 import { DateFilter } from '@app/core/baseClass';
-import { Subscription } from 'rxjs';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -18,13 +17,13 @@ import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.d
     styleUrls: ['./dashboard-comments-list.component.scss'],
     imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, MenuComponent, MenuContentDirective]
 })
-export class DashboardCommentsListComponent implements OnInit, OnDestroy {
+export class DashboardCommentsListComponent implements OnInit {
   private commentService = inject(RestCommentService);
   private filterService = inject(CommentFilterService);
   private notificationService = inject(NotificationService);
 
 
-  public comments: Comment[] = [];
+  public readonly comments = this.filterService.filtered();
 
   public isIndeterminate = false;
   public isAllSelected = false;
@@ -38,16 +37,6 @@ export class DashboardCommentsListComponent implements OnInit, OnDestroy {
   public selectedStatus = 'all';
   public searchTerm = '';
 
-  private filterSubscription: Subscription;
-
-  
-
-  
-
-  ngOnDestroy(): void {
-    this.filterSubscription.unsubscribe();
-  }
-
   ngOnInit() {
     this.commentService.getCommentList().subscribe(response => {
       this.pushNotification('Die Kommentare wurden geladen.', Status.Info);
@@ -56,15 +45,9 @@ export class DashboardCommentsListComponent implements OnInit, OnDestroy {
   }
 
   private setData(comments: Comment[]) {
-      this.filterSubscription = this.filterService.filtered().subscribe(filteredComments => {
-        this.comments = filteredComments;
-
-        this.selectedComments = [];
-        this.comments.forEach(comment => {
-          this.selectedComments.push(false);
-        });
-      });
       this.filterService.setFilterObject(comments);
+      this.selectedComments = [];
+      this.comments().forEach(() => this.selectedComments.push(false));
   }
 
   public setSelectedComment(index: number) {
@@ -116,7 +99,7 @@ export class DashboardCommentsListComponent implements OnInit, OnDestroy {
   }
 
   public updateStatus(index: number, status: CommentStatus): void {
-    const comment = this.comments[index];
+    const comment = this.comments()[index];
     comment.status = status;
     this.commentService.putComment(comment).subscribe(response => {
       switch (response.change) {

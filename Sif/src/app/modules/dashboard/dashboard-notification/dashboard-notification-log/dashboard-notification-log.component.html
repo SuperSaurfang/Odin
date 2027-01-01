@@ -9,7 +9,7 @@
   </div>
 </div>
 <div class="notification-log-container">
-  @for (entry of history; track entry) {
+  @for (entry of history(); track entry) {
     <div class="notification-log-entry">
       @if (entry.status === 0) {
         <fa-icon [icon]="['fas', 'exclamation-triangle']" class="danger-text"></fa-icon>

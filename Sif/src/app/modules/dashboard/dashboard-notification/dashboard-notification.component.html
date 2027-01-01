@@ -1,14 +1,14 @@
-<div [class]="statusClass">
+<div [class]="statusClass()">
   <div class="status-container">
     <div class="left-site-status-container ">
-      <fa-icon [icon]="['fas', spinnerIcon]" [animation]="isSpinning"></fa-icon>
-      <span class="ml-1">{{processingMessage}}</span>
+      <fa-icon [icon]="['fas', spinnerIcon()]" [animation]="isSpinning()"></fa-icon>
+      <span class="ml-1">{{processingMessage()}}</span>
     </div>
     <div class="right-site-status-container">
       <div class="notification-container">
-        <fa-icon [icon]="['fas', statusIcon]"></fa-icon>
-        <span class="mx-1">{{date | date: 'HH:mm:ss'}}:</span>
-        <span>{{notificationMessage}}</span>
+        <fa-icon [icon]="['fas', statusIcon()]"></fa-icon>
+        <span class="mx-1">{{date() | date: 'HH:mm:ss'}}:</span>
+        <span>{{notificationMessage()}}</span>
       </div>
       <div #historyTooltip class="history-button-container pos-relative">
         <button class="btn history-button" (click)="onNotificationLogOpen()">
@@ -20,7 +20,7 @@
       </div>
     </div>
   </div>
-  @if (isNotificationLogOpen) {
+  @if (isNotificationLogOpen()) {
     <app-dashboard-notification-log></app-dashboard-notification-log>
   }
 </div>

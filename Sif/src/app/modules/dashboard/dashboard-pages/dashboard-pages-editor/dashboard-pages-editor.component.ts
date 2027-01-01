@@ -1,11 +1,10 @@
-import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
+import { Component, OnInit, effect, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import * as ClassicEditor from '@app/core/ckeditor';
 import { BlurEvent, CKEditorComponent } from '@ckeditor/ckeditor5-angular';
-import { Subscription } from 'rxjs';
 
 import { UserService } from '@app/core/services';
 import { ArticleEditorService } from '@app/core';
@@ -20,39 +19,25 @@ import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard
     styleUrls: ['./dashboard-pages-editor.component.scss'],
     imports: [FormsModule, ArticleSettingComponent]
 })
-export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
+export class DashboardPagesEditorComponent implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
   private userService = inject(UserService);
   private articleEditor = inject(ArticleEditorService);
   private imageUploadService = inject(ImageUploadService);
 
-  public title = '';
+  public readonly title = signal('');
   public editor = ClassicEditor;
-
-  public isSaved = false;
 
   public readonly pageEditor = viewChild<CKEditorComponent>('pageEditor');
 
-  private subscriptions: Subscription[] = [];
-
-  
-
-  
-
-  ngOnDestroy(): void {
-    this.subscriptions.forEach(subscription => {
-      subscription.unsubscribe();
+  constructor() {
+    effect(() => {
+      const article = this.articleEditor.getArticle()();
+      this.title.set(article.title ?? '');
     });
   }
 
   ngOnInit() {
-    this.subscriptions.push(this.articleEditor.getArticle().subscribe(article => {
-      this.title = article.title;
-
-      if (article.articleText) {
-        this.pageEditor().editorInstance.setData(article.articleText);
-      }
-    }));
 
     this.activatedRoute.params.subscribe(params => {
       if (params['title']) {
@@ -68,7 +53,7 @@ export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
   }
 
   public onUpdateArticleTitle() {
-    this.articleEditor.updateTitle((this.title));
+    this.articleEditor.updateTitle(this.title());
   }
 
   public onUpdateArticleText({ editor }: BlurEvent) {
