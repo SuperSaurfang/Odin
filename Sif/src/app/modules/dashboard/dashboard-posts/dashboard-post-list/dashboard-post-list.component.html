@@ -41,7 +41,7 @@
             {{ article.title }}
           </a>
         </td>
-        <td>{{ article.user.nickname }}</td>
+        <td>{{ article.user!.nickname }}</td>
         <td>
           <div
             #articleStatusTooltip
@@ -62,7 +62,7 @@
               <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
             }
             <app-tooltip [triggerElement]="articleStatusTooltip" position="top">
-              {{ getStatusTooltip(article.status) }}
+              {{ getStatusTooltip(article.status!) }}
             </app-tooltip>
           </div>
           <app-status-change-menu
@@ -73,11 +73,11 @@
         </td>
         <td>
           <div>
-            Erstell Datum: {{ article.creationDate.toLocaleDateString() }}
+            Erstell Datum: {{ article.creationDate!.toLocaleDateString() }}
           </div>
           <div>
             Zuletzt geändert:
-            {{ article.modificationDate.toLocaleDateString() }}
+            {{ article.modificationDate!.toLocaleDateString() }}
           </div>
         </td>
       </tr>

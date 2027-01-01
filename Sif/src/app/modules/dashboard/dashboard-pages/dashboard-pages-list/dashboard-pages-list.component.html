@@ -30,7 +30,7 @@
             {{article.title}}
           </a>
         </td>
-        <td>{{article.user.nickname}}</td>
+        <td>{{article.user!.nickname}}</td>
         <td>
           <div #articleStatusTooltip class="pos-relative cursor-pointer" (click)="openStatusChangeMenu(i)">
             @if (article.status !== 'trash') {
@@ -44,14 +44,14 @@
               <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
             }
             <app-tooltip [triggerElement]="articleStatusTooltip" position="top">
-              {{getStatusTooltip(article.status)}}
+              {{getStatusTooltip(article.status!)}}
             </app-tooltip>
           </div>
           <app-status-change-menu [isOpen]="statusMenuOpen === i" (isOpenChange)="onMenuClose($event)" (updateStatus)="updateStatus($event, i)"></app-status-change-menu>
         </td>
         <td>
-          <div>Erstell Datum: {{article.creationDate.toLocaleDateString()}}</div>
-          <div>Zuletzt geändert: {{article.modificationDate.toLocaleDateString()}}</div>
+          <div>Erstell Datum: {{article.creationDate!.toLocaleDateString()}}</div>
+          <div>Zuletzt geändert: {{article.modificationDate!.toLocaleDateString()}}</div>
         </td>
       </tr>
     }

@@ -20,10 +20,10 @@
     }
 
     @if (type() === 'allowComments') {
-      <app-toggle-switch [isToggleOn]="article().hasCommentsEnabled" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
+      <app-toggle-switch [isToggleOn]="article().hasCommentsEnabled!" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
     }
     @if (type() === 'showDateAuthor') {
-      <app-toggle-switch [isToggleOn]="article().hasDateAuthorEnabled" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
+      <app-toggle-switch [isToggleOn]="article().hasDateAuthorEnabled!" (isToggleOnChange)="updateToggle()" [label]="label()"></app-toggle-switch>
     }
 
     @if (type() === 'createDate') {

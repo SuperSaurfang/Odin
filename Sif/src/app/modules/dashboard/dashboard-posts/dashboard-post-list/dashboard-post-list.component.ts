@@ -4,7 +4,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Article, ArticleStatus, ChangeResponse, Status } from '@app/core';
 
 import { ArticleFilterService, RestPostsService } from '@app/modules/dashboard/services';
-import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
+import { ListFilterEvent, FilterType, ListActionBarComponent } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
 import { DateFilter } from '@app/core/baseClass';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
@@ -15,7 +15,7 @@ import { StatusChangeMenuComponent } from '@app/modules/dashboard/shared-dashboa
     selector: 'app-dashboard-post-list',
     templateUrl: './dashboard-post-list.component.html',
     styleUrls: ['./dashboard-post-list.component.scss'],
-    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent]
+    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent, ListActionBarComponent]
 })
 export class DashboardPostListComponent implements OnInit {
   private restService = inject(RestPostsService);

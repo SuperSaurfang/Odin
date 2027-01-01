@@ -1,7 +1,7 @@
 import { Component, OnInit, OnChanges, SimpleChanges, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
+import { ListFilterEvent, FilterType, ListActionBarComponent } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
 import { ArticleFilterService } from '@app/modules/dashboard/services/article-filter/article-filter.service';
 import { Article, ArticleStatus, ChangeResponse } from '@app/core';
 import { RestPageService } from '@app/modules/dashboard/services';
@@ -14,7 +14,7 @@ import { StatusChangeMenuComponent } from '@app/modules/dashboard/shared-dashboa
     selector: 'app-dashboard-pages-list',
     templateUrl: './dashboard-pages-list.component.html',
     styleUrls: ['./dashboard-pages-list.component.scss'],
-    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent]
+    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent, ListActionBarComponent]
 })
 export class DashboardPagesListComponent implements OnInit, OnChanges {
   private articleFilter = inject(ArticleFilterService);
