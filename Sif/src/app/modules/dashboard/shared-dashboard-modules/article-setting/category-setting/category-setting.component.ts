@@ -43,9 +43,9 @@ export class CategorySettingComponent {
     };
     category.name = this.selectedCategory();
     this.categoryService.createCategory(category);
-    category = this.categories().find(item => item.name === this.selectedCategory());
-    if (category) {
-      this.addCategory(category);
+    const createdCategory = this.categories().find(item => item.name === this.selectedCategory());
+    if (createdCategory) {
+      this.addCategory(createdCategory);
     }
   }
 

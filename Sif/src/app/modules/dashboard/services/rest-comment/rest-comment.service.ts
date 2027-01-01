@@ -47,7 +47,9 @@ export class RestCommentService extends RestBase {
 
   private restoreDate(comments: Comment[]): Comment[] {
     comments.forEach(comment => {
-      comment.creationDate = new Date(comment.creationDate);
+      if (comment.creationDate) {
+        comment.creationDate = new Date(comment.creationDate);
+      }
     });
     return comments;
   }

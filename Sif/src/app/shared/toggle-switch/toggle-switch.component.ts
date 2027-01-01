@@ -1,7 +1,8 @@
-import { Component, OnInit, OnChanges, SimpleChanges, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { faToggleOff, faToggleOn } from '@fortawesome/free-solid-svg-icons';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 @Component({
     selector: 'app-toggle-switch',
@@ -9,35 +10,23 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     styleUrls: ['./toggle-switch.component.scss'],
     imports: [FormsModule, FontAwesomeModule]
 })
-export class ToggleSwitchComponent implements OnInit, OnChanges {
-
-  
-  
-  public currentIcon = faToggleOff.iconName;
-
+export class ToggleSwitchComponent {
   public readonly isToggleOn = input(false);
 
   public readonly label = input<string>('none');
 
   public readonly isToggleOnChange = output<boolean>();
 
-  ngOnInit() {
-  }
+  public readonly currentIcon = computed<IconDefinition>(() =>
+    this.isToggleOn() ? faToggleOn : faToggleOff
+  );
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if(this.isToggleOn()) {
-      this.currentIcon = faToggleOn.iconName;
-    }
-  }
-
-  public toggle(event: MouseEvent) {
-    const value = event.target['checked']
-    if(value) {
-      this.currentIcon = faToggleOn.iconName;
-    } else {
-      this.currentIcon = faToggleOff.iconName;
+  public toggle(event: Event): void {
+    if (!(event.currentTarget instanceof HTMLInputElement)) {
+      return;
     }
 
-    this.isToggleOnChange.emit(event.target['checked']);
+    const value = event.currentTarget.checked;
+    this.isToggleOnChange.emit(value);
   }
 }

@@ -4,7 +4,7 @@ import { Observable, of } from 'rxjs';
 import { Article, ChangeResponse, StatusResponse, StatusResponseType } from '@app/core/models';
 
 export abstract class RestBase {
-  protected basePath: string;
+  protected basePath!: string;
 
   protected errorResponse<TModel>(type: StatusResponseType, model: TModel): StatusResponse<TModel> {
     return {
@@ -37,15 +37,23 @@ export abstract class RestBase {
 
   protected parseDates(articles: Article[]): Article[] {
     articles.forEach(article => {
-      article.creationDate = new Date(article.creationDate);
-      article.modificationDate = new Date(article.modificationDate);
+      if (article.creationDate) {
+        article.creationDate = new Date(article.creationDate);
+      }
+      if (article.modificationDate) {
+        article.modificationDate = new Date(article.modificationDate);
+      }
     });
     return articles;
   }
 
   protected parseDate(article: Article): Article {
-    article.creationDate = new Date(article.creationDate);
-    article.modificationDate = new Date(article.modificationDate);
+    if (article.creationDate) {
+      article.creationDate = new Date(article.creationDate);
+    }
+    if (article.modificationDate) {
+      article.modificationDate = new Date(article.modificationDate);
+    }
     return article;
   }
 }

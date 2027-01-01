@@ -22,7 +22,7 @@ export class SideBarMetaComponent implements OnInit {
 
   public isAuthor = false;
   public isAuthenticated = false;
-  public user: User = undefined;
+  public user: User | undefined = undefined;
 
   ngOnInit() {
     this.userService.getUser().subscribe(user => {

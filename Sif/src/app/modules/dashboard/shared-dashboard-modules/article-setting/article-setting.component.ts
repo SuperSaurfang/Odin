@@ -29,27 +29,29 @@ export class ArticleSettingComponent {
 
   
 
-  public readonly type = input<SettingType>(undefined);
+  public readonly type = input<SettingType>('status');
 
-  public readonly name = input<string>(undefined);
+  public readonly name = input<string>('');
 
-  public readonly label = input<string>(undefined);
+  public readonly label = input<string>('');
 
   public openStatusSettings() {
     this.isSettingOpen.update(value => !value);
   }
 
   public updateStatus(status: Article['status']) {
-    this.articleEditor.updateStatus(status);
+    if (status) {
+      this.articleEditor.updateStatus(status);
+    }
   }
 
   public updateToggle() {
     switch (this.type()) {
       case 'allowComments':
-        this.articleEditor.updateCommentsEnabled(this.article().hasCommentsEnabled);
+        this.articleEditor.updateCommentsEnabled(!!this.article().hasCommentsEnabled);
         break;
       case 'showDateAuthor':
-        this.articleEditor.updateDateAuthorEnabled(this.article().hasDateAuthorEnabled);
+        this.articleEditor.updateDateAuthorEnabled(!!this.article().hasDateAuthorEnabled);
         break;
     }
   }
@@ -57,7 +59,11 @@ export class ArticleSettingComponent {
   public updateCreationDate() {
     let date: Date;
     if (!this.displayedDate()) {
-      date = new Date(this.article().creationDate);
+      const creationDate = this.article().creationDate;
+      if (!creationDate) {
+        return;
+      }
+      date = new Date(creationDate);
       this.displayedDate.set(this.parseDate(date));
     } else {
       date = new Date(Date.parse(this.displayedDate()));

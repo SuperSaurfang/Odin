@@ -33,14 +33,17 @@ export class RestService extends RestBase {
         response.articles = this.parseDates(response.articles)
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to load blog', {}))
+      catchError(this.handleError<ArticleResponse>('Failed to load blog', {
+        articles: [],
+        paging: { currentPage: 1, totalPages: 1, itemsPerPage: 10 }
+      }))
     );
   }
 
   public getBlogByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/blog/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load blog', {}))
+      catchError(this.handleError<Article>('Failed to load blog', { categories: [], tags: [] }))
     );
   }
 
@@ -50,7 +53,10 @@ export class RestService extends RestBase {
         response.articles = this.parseDates(response.articles)
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to blog by category', {}))
+      catchError(this.handleError<ArticleResponse>('Failed to blog by category', {
+        articles: [],
+        paging: { currentPage: 1, totalPages: 1, itemsPerPage: 10 }
+      }))
     );
   }
 
@@ -60,14 +66,17 @@ export class RestService extends RestBase {
         response.articles =this.parseDates(response.articles);
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to load blog by tag', {}))
+      catchError(this.handleError<ArticleResponse>('Failed to load blog by tag', {
+        articles: [],
+        paging: { currentPage: 1, totalPages: 1, itemsPerPage: 10 }
+      }))
     );
   }
 
   public getPage(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/page/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load page', {}))
+      catchError(this.handleError<Article>('Failed to load page', { categories: [], tags: [] }))
     );
   }
 
@@ -101,7 +110,11 @@ export class RestService extends RestBase {
         }
         return result;
       }),
-      catchError(this.handleError<SearchResult>('Search failed', {}))
+      catchError(this.handleError<SearchResult>('Search failed', {
+        articles: [],
+        categoryList: [],
+        tagList: []
+      }))
     );
   }
 
@@ -113,7 +126,9 @@ export class RestService extends RestBase {
   }
 
   private parseCommentDate(comment: Comment) {
-    comment.creationDate = new Date(comment.creationDate);
+    if (comment.creationDate) {
+      comment.creationDate = new Date(comment.creationDate);
+    }
     if (comment.replies) {
       comment.replies.forEach(reply => {
         this.parseCommentDate(reply)

@@ -17,12 +17,12 @@ export class CommentFormComponent implements OnInit {
   private userService = inject(UserService);
 
 
-  public readonly articleId = input<number>(undefined);
+  public readonly articleId = input<number | undefined>(undefined);
 
-  public readonly commentId = input<number>(null);
+  public readonly commentId = input<number | null>(null);
 
   public isAuthenticated = false;
-  public user: User = null;
+  public user: User | null = null;
   public infoIcon = faInfo;
 
   public comment = new FormControl('', Validators.required)

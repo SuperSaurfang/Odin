@@ -2,7 +2,7 @@
   <div class="node-root">
     <div>
       <ng-container
-        [ngTemplateOutlet]="content()"
+        [ngTemplateOutlet]="content() ?? null"
         [ngTemplateOutletContext]="getTemplateContext(item)"
       ></ng-container>
     </div>
@@ -21,7 +21,7 @@
             *ngTemplateOutlet="listItem; context: { item: child }"
           ></ng-container>
           <ng-container
-            [ngTemplateOutlet]="previewContent()"
+            [ngTemplateOutlet]="previewContent() ?? null"
             [ngTemplateOutletContext]="getTemplateContext(child)"
             *cdkDragPreview
           ></ng-container>
@@ -59,7 +59,7 @@
           *ngTemplateOutlet="listItem; context: { item: item }"
         ></ng-container>
         <ng-container
-          [ngTemplateOutlet]="previewContent()"
+          [ngTemplateOutlet]="previewContent() ?? null"
           [ngTemplateOutletContext]="getTemplateContext(item)"
           *cdkDragPreview
         ></ng-container>

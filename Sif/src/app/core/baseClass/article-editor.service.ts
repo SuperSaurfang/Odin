@@ -12,7 +12,7 @@ export type Mode = 'edit' | 'create';
 
 export abstract class ArticleEditorService {
 
-    protected article: Article;
+    protected article!: Article;
     protected mode: Mode = 'create';
 
     protected readonly articleSubject = signal<Article>({});

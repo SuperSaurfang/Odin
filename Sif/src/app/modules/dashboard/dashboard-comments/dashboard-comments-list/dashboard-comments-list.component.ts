@@ -30,10 +30,10 @@ export class DashboardCommentsListComponent implements OnInit {
   public selectedComments: boolean[] = [];
 
   public statusmenuopen = -1;
-  public selectedAction: CommentStatus = undefined;
+  public selectedAction: CommentStatus | undefined = undefined;
 
-  public startDate: Date;
-  public endDate: Date;
+  public startDate?: Date;
+  public endDate?: Date;
   public selectedStatus = 'all';
   public searchTerm = '';
 

@@ -16,7 +16,7 @@ export class ArticleComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private restService = inject(RestService);
 
-  public article: Article;
+  public article: Article = { categories: [], tags: [] };
 
   
 

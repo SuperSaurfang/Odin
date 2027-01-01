@@ -11,9 +11,9 @@ class Filter {
     this.status = filter.status;
     this.searchTerm = filter.searchTerm;
   }
-  public dateFilter: DateFilter;
-  public status: string;
-  public searchTerm: string;
+  public dateFilter!: DateFilter;
+  public status!: string;
+  public searchTerm!: string;
 }
 
 const BASE_FILTER: Filter = {

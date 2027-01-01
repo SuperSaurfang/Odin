@@ -15,11 +15,11 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   private navMenuService = inject(NavmenuService);
 
 
-  readonly navMenuEntry = input<NavMenu>(undefined);
+  readonly navMenuEntry = input<NavMenu>({ children: [] });
 
-  public readonly children = this.navMenuService.getNavMenuChildren(this.navMenuEntry().navmenuId);
+  public readonly children = this.navMenuService.getNavMenuChildren(this.navMenuEntry().navmenuId ?? -1);
 
-  public readonly parentSelectionList = this.navMenuService.getNavMenuParent(this.navMenuEntry().navmenuId);
+  public readonly parentSelectionList = this.navMenuService.getNavMenuParent(this.navMenuEntry().navmenuId ?? -1);
 
 
   public navMenuForm = new FormGroup({
@@ -40,10 +40,10 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   }
 
   private setFormValue() {
-    const displayText = '' || this.navMenuEntry().displayText;
+    const displayText = this.navMenuEntry().displayText ?? '';
     this.navMenuForm.controls['displayText'].setValue(displayText);
 
-    const parentId = this.navMenuEntry().parentId;
+    const parentId = this.navMenuEntry().parentId ?? 0;
     this.navMenuForm.controls['selectedParent'].setValue(parentId);
   }
 
@@ -55,20 +55,32 @@ export class DashboardNavmenuEntryComponent implements OnInit, OnChanges {
   }
 
   public deleteEntry() {
-    this.navMenuService.deleteNavMenuEnty(this.navMenuEntry().navmenuId);
+    const navmenuId = this.navMenuEntry().navmenuId;
+    if (navmenuId !== undefined) {
+      this.navMenuService.deleteNavMenuEnty(navmenuId);
+    }
   }
 
   public abortEdit() {
-    this.navMenuService.abortEdit(this.navMenuEntry().navmenuId);
+    const navmenuId = this.navMenuEntry().navmenuId;
+    if (navmenuId !== undefined) {
+      this.navMenuService.abortEdit(navmenuId);
+    }
   }
 
   public removeParent() {
-    this.navMenuService.removeParent(this.navMenuEntry().navmenuId);
+    const navmenuId = this.navMenuEntry().navmenuId;
+    if (navmenuId !== undefined) {
+      this.navMenuService.removeParent(navmenuId);
+    }
   }
 
   public setParent() {
     const parentId = this.navMenuForm.controls['selectedParent'].value;
-    this.navMenuService.setParent(this.navMenuEntry().navmenuId, parentId);
+    const navmenuId = this.navMenuEntry().navmenuId;
+    if (navmenuId !== undefined) {
+      this.navMenuService.setParent(navmenuId, parentId);
+    }
   }
 
   public onDisplayTextChange(event: any) {

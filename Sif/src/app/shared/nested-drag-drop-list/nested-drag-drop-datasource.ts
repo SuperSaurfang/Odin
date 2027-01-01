@@ -11,8 +11,8 @@ function createId(): string {
 }
 
 export class NestedDragDropDatasource<T extends BaseNode<T>> {
-  data: T;
-  id: string;
+  data!: T;
+  id!: string;
   children: NestedDragDropDatasource<T>[] = [];
 
   constructor(data: T) {

@@ -1,6 +1,6 @@
 <label>
-  <input [(ngModel)]="isToggleOn()" (click)="toggle($event)" type="checkbox">
-  <fa-icon [class.ok-text]="isToggleOn()" [icon]="['fas', currentIcon]" size="2x"></fa-icon>
+  <input [checked]="isToggleOn()" (change)="toggle($event)" type="checkbox">
+  <fa-icon [class.ok-text]="isToggleOn()" [icon]="currentIcon()" size="2x"></fa-icon>
   <span class="first-span">{{label()}}: </span>
   @if (isToggleOn()) {
     <span>An</span>

@@ -14,7 +14,7 @@ export class CommentsComponent implements OnChanges {
   private commentService = inject(CommentService);
 
 
-  public readonly articleId = input<number>(undefined);
+  public readonly articleId = input<number | undefined>(undefined);
 
   public readonly isNotAnswer = computed(() => this.commentService.isAnswerTo()() === null);
   public readonly comments = signal<Comment[]>([]);

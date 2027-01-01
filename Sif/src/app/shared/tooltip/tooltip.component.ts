@@ -11,18 +11,22 @@ export class TooltipComponent implements OnInit {
 
   public readonly position = input<Position>('bottom');
 
-  public readonly triggerElement = input<HTMLElement>(undefined);
+  public readonly triggerElement = input<HTMLElement | undefined>(undefined);
 
   public isShown = false;
 
   
 
   ngOnInit() {
-    this.triggerElement().addEventListener('mouseover', () => {
+    const triggerElement = this.triggerElement();
+    if (!triggerElement) {
+      return;
+    }
+    triggerElement.addEventListener('mouseover', () => {
       this.isShown = true;
     })
 
-    this.triggerElement().addEventListener('mouseleave', () => {
+    triggerElement.addEventListener('mouseleave', () => {
       this.isShown = false;
     })
   }

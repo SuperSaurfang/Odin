@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { DashboardItemComponent } from '@app/core/baseClass';
 import { RestCommentService } from '@app/modules/dashboard/services';
 import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models';
 import { map, take } from 'rxjs';
@@ -16,7 +17,7 @@ import { CommentStatusPipe } from '@app/core/pipes/comment-status/comment-status
     styleUrls: ['./dashboard-newest-comments.component.scss'],
     imports: [FontAwesomeModule, TooltipComponent, MenuComponent, MenuContentDirective, DatePipe, CommentStatusPipe]
 })
-export class DashboardNewestCommentsComponent implements OnInit {
+export class DashboardNewestCommentsComponent extends DashboardItemComponent implements OnInit {
   private commentService = inject(RestCommentService);
   private notificationService = inject(NotificationService);
 
@@ -30,7 +31,11 @@ export class DashboardNewestCommentsComponent implements OnInit {
   ngOnInit() {
     this.commentService.getCommentList().pipe(
       map(comments => {
-        comments.forEach(comment => comment.creationDate = new Date(comment.creationDate))
+        comments.forEach(comment => {
+          if (comment.creationDate) {
+            comment.creationDate = new Date(comment.creationDate);
+          }
+        })
         comments.sort(this.sortByDate)
         return comments;
       }),

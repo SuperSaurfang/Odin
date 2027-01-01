@@ -16,7 +16,7 @@ type ArticleType = 'blog' | 'page';
 export class ArticleContentRendererComponent implements OnInit {
   private userService = inject(UserService);
 
-  public readonly article = input<Article>(undefined);
+  public readonly article = input<Article | undefined>(undefined);
 
   public readonly articleType = input<ArticleType>('blog');
 

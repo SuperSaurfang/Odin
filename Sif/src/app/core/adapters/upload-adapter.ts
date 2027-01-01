@@ -2,6 +2,7 @@ import { HttpEventType } from "@angular/common/http";
 import { signal } from "@angular/core";
 import { Subscription } from "rxjs";
 import { ImageUploadService } from "@app/core/services/image-upload/image-upload.service";
+import { FileUploadResponse } from "@app/core/models";
 
 export class ImageUploadAdapter {
 
@@ -31,9 +32,12 @@ export class ImageUploadAdapter {
         this.loader.uploaded = event.loaded;
       }
       if(event.type === HttpEventType.Response) {
-        resolve({
-         default: event.body.path
-        });
+        const body = event.body as FileUploadResponse | null;
+        if (body?.path) {
+          resolve({ default: body.path });
+        } else {
+          reject(new Error('Die Datei konnte nicht hochgeladen werden.'));
+        }
       }
     },
     (err: Error) => {

@@ -11,13 +11,12 @@ export class MenuComponent {
 
   public readonly menuTitle = input('Mein Menu');
 
-  public readonly isOpen = input<boolean>(undefined);
+  public readonly isOpen = input<boolean | undefined>(undefined);
   
   public readonly close = output<boolean>();
 
   public onClose() {
-    this.isOpen = false;
-    this.close.emit(this.isOpen());
+    this.close.emit(false);
   }
 
 }

@@ -19,7 +19,11 @@ export class SearchService {
   private restService = inject(RestService);
 
   private readonly searchRequest = signal<SearchRequest>(DEFAULF_SEARCH_REQUEST);
-  private readonly searchResult = signal<SearchResult>({});
+  private readonly searchResult = signal<SearchResult>({
+    articles: [],
+    categoryList: [],
+    tagList: []
+  });
 
   
 

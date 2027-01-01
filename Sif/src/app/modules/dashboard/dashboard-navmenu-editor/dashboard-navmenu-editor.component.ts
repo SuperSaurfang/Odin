@@ -56,7 +56,7 @@ export class DashboardNavmenuEditorComponent implements OnInit {
   }
 
   public saveMenu(type: MenuType) {
-    let navMenu: NavMenu = {};
+    let navMenu: NavMenu = { children: [] };
     navMenu.navmenuOrder = this.navMenuService.getNextOrderValue();
     navMenu.displayText = this.getFormValue(type);
     navMenu = createNavMenuLink(type, navMenu);

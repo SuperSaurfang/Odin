@@ -1,46 +1,35 @@
-import { Component, OnInit } from '@angular/core';
-import { GridsterItem, GridsterConfig, GridsterComponentInterface, GridsterComponent, GridsterItemComponent } from 'angular-gridster2';
-import { GridsterItemComponentInterface } from 'angular-gridster2/public_api';
-import { ArticleEditorService, GridsterItemWithComponent } from '@app/core';
+import { Component, signal } from '@angular/core';
+import { GridsterItem, GridsterConfig, Gridster, GridsterItemConfig } from 'angular-gridster2';
+import { GridsterItemWithComponent } from '@app/core';
 import { DashboardQuickCreateComponent } from './dashboard-quick-create/dashboard-quick-create.component';
 import { DashboardNewestCommentsComponent } from './dashboard-newest-comments/dashboard-newest-comments.component';
 import { DashboardNoticesComponent } from './dashboard-notices/dashboard-notices.component';
-import { PostEditorService } from '@app/modules/dashboard/services';
 import { DashboardItemDirective } from '@app/core/directive/dashboard-item.directive';
 
 @Component({
     selector: 'app-dashboard-overview',
     templateUrl: './dashboard-overview.component.html',
     styleUrls: ['./dashboard-overview.component.scss'],
-    imports: [GridsterComponent, GridsterItemComponent, DashboardItemDirective]
+    imports: [DashboardItemDirective, Gridster, GridsterItem]
 })
-export class DashboardOverviewComponent implements OnInit {
-  
+export class DashboardOverviewComponent {
+  public readonly config: GridsterConfig = {
+    displayGrid: 'none',
+    initCallback: (gridster) => this.init(gridster),
+    maxCols: 5,
+    minCols: 2,
+    margin: 8,
+    itemChangeCallback: (item, itemComponent) => this.itemChanged(item, itemComponent),
+    draggable: {
+      enabled: true
+    },
+    resizable: {
+      enabled: true
+    },
+    swapWhileDragging: true
+  };
 
-  
-
-  public config: GridsterConfig
-
-  public items: GridsterItemWithComponent[];
-
-  ngOnInit() {
-    this.config = {
-      displayGrid: 'none',
-      initCallback: (gridster) => this.init(gridster),
-      maxCols: 5,
-      minCols: 2,
-      margin: 8,
-      itemChangeCallback: (item, itemComponent) => this.itemChanged(item, itemComponent),
-      draggable: {
-        enabled: true
-      },
-      resizable: {
-        enabled: true
-      },
-      swapWhileDragging: true
-    }
-
-    this.items = [
+  public readonly items = signal<GridsterItemWithComponent[]>([
       {
         cols: 1, 
         rows: 3, 
@@ -62,14 +51,13 @@ export class DashboardOverviewComponent implements OnInit {
         x: 2,
         component: DashboardNoticesComponent
       },
-    ];
-  }
+  ]);
 
-  private init(gridster: GridsterComponentInterface) {
+  private init(gridster: Gridster): void {
     console.log(gridster);
   }
 
-  private itemChanged(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
+  private itemChanged(item: GridsterItemConfig, itemComponent: GridsterItem): void {
     console.log('item:');
     console.log(item);
     console.log('itemComponent:');

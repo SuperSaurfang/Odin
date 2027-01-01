@@ -112,7 +112,7 @@ export class DashboardPostListComponent implements OnInit {
     this.articleFilter.searchFilter(searchTerm);
   }
 
-  public changeDateFilter(startDate: Date, endDate: Date) {
+  public changeDateFilter(startDate: Date | undefined, endDate: Date | undefined) {
     const dateFilter: DateFilter = {};
     if (endDate) {
       dateFilter.endDate = new Date(endDate);

@@ -39,9 +39,9 @@ export class TagSettingComponent {
     };
     tag.name = this.selectedTag();
     this.tagService.createTag(tag);
-    tag = this.tagList().find(item => item.name === this.selectedTag());
-    if (tag) {
-      this.addTag(tag);
+    const createdTag = this.tagList().find(item => item.name === this.selectedTag());
+    if (createdTag) {
+      this.addTag(createdTag);
     }
   }
 

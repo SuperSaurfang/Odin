@@ -22,7 +22,10 @@ export class CommentComponent {
   );
 
   public onShowCommentForm() {
-    this.commentService.setAnswer(this.comment()?.commentId!);
+    const commentId = this.comment()?.commentId;
+    if (commentId !== undefined) {
+      this.commentService.setAnswer(commentId);
+    }
   }
 
   public get userName() {

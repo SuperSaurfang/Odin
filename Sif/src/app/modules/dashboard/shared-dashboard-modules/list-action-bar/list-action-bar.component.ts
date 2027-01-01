@@ -13,14 +13,14 @@ export enum FilterType {
 
 export class ListFilterModel {
   public selectedStatus = 'all';
-  public searchTerm: string;
-  public startDate: Date;
-  public endDate: Date;
+  public searchTerm = '';
+  public startDate?: Date;
+  public endDate?: Date;
 }
 
 export class ListFilterEvent {
-  public filterType: FilterType;
-  public listFilterModel: ListFilterModel;
+  public filterType!: FilterType;
+  public listFilterModel!: ListFilterModel;
 }
 
 
@@ -34,7 +34,7 @@ export class ListActionBarComponent implements OnInit {
 
   
 
-  public selectedAction: ArticleStatus;
+  public selectedAction?: ArticleStatus;
   public listAction: ListFilterModel = new ListFilterModel();
 
   public readonly ListFilterUpdate = output<ListFilterEvent>();

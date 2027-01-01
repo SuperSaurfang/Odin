@@ -15,7 +15,7 @@ export type Article = {
   hasCommentsEnabled?: boolean;
   hasDateAuthorEnabled?: boolean;
   status?: ArticleStatus;
-  categories?: Category[];
-  tags?: Tag[];
+  categories: Category[];
+  tags: Tag[];
   link?: string;
 }

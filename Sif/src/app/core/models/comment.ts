@@ -12,7 +12,7 @@ export type Comment = {
     creationDate?: Date;
     answerOf?: Comment;
     answerOfId?: number;
-    replies?: Comment[];
+    replies: Comment[];
     userId?: string;
     user?: User;
     status?: CommentStatus;

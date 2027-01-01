@@ -31,7 +31,7 @@ export class RestPostsService extends RestBase {
   public getArticleByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load blog', {}))
+      catchError(this.handleError<Article>('Failed to load blog', { categories: [], tags: [] }))
     );
   }
 

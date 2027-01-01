@@ -6,5 +6,5 @@ export type NavMenu = {
   displayText?: string;
   isDropdown?: boolean;
   isLabel?: boolean;
-  children?: NavMenu[]
+  children: NavMenu[]
 }

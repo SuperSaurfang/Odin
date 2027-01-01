@@ -51,7 +51,7 @@ export class DashboardPagesListComponent implements OnInit, OnChanges {
     });
   }
 
-  private updateDateFilter(startDate: Date, endDate: Date) {
+  private updateDateFilter(startDate: Date | undefined, endDate: Date | undefined) {
     const dateFilter: DateFilter = {};
     if (endDate) {
       dateFilter.endDate = new Date(endDate);

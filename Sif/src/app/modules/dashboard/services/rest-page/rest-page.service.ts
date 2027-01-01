@@ -19,7 +19,7 @@ export class RestPageService extends RestBase {
   public getPageByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load page', {}))
+      catchError(this.handleError<Article>('Failed to load page', { categories: [], tags: [] }))
     );
   }
 
