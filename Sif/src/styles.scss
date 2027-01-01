@@ -1,6 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'ckeditor5/ckeditor5.css';
 @import './app/core/scss/variables.scss';
 @import './app/core/scss/controls.scss';
+
 html, body {
   width: 100%;
   height: 100%;

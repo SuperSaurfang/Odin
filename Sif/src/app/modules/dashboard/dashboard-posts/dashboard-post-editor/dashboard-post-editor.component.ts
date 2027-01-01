@@ -39,7 +39,6 @@ export class DashboardPostEditorComponent implements OnInit {
   }
 
   ngOnInit() {
-
     this.route.params.subscribe(params => {
       if (params['title']) {
         this.articleService.setArticleByTitle(params['title']);
