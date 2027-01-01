@@ -30,7 +30,7 @@ internal class DefaultNavmenuRepository : IThorNavmenuRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error on creating new Navmenu", ex);
+            logger.LogError(ex, "Error on creating navmenu");
         }
     }
 
@@ -45,7 +45,7 @@ internal class DefaultNavmenuRepository : IThorNavmenuRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error on delting navmenu", ex);
+            logger.LogError(ex, "Error on deleting navmenu");
         }
     }
 
@@ -63,7 +63,7 @@ internal class DefaultNavmenuRepository : IThorNavmenuRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error reordering navmenu", ex);
+            logger.LogError(ex, "Error reordering navmenu");
         }
     }
 
@@ -76,7 +76,7 @@ internal class DefaultNavmenuRepository : IThorNavmenuRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error reordering navmenu", ex);
+            logger.LogError(ex, "Error updating navmenu");
         }
     }
 }

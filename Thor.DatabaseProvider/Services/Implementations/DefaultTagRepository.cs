@@ -29,7 +29,7 @@ internal class DefaultTagRepository : IThorTagRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error on creating new tag", ex);
+            logger.LogError(ex, "Error on creating new tag");
         }
     }
 
@@ -43,7 +43,7 @@ internal class DefaultTagRepository : IThorTagRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error on deleting tag", ex);
+            logger.LogError(ex, "Error on deleting tag");
         }
     }
 
@@ -61,7 +61,7 @@ internal class DefaultTagRepository : IThorTagRepository
         }
         catch (Exception ex)
         {
-            logger.LogError("Error on updating tag", ex);
+            logger.LogError(ex, "Error on updating tag");
         }
     }
 }
