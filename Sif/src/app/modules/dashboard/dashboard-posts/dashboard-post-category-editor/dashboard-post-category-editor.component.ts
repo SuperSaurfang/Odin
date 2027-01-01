@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { faEdit, faSave, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -9,7 +10,8 @@ const DEFAULT_EDITING_INDEX = -1;
 @Component({
     selector: 'app-dashboard-post-category-editor',
     templateUrl: './dashboard-post-category-editor.component.html',
-    styleUrls: ['./dashboard-post-category-editor.component.scss']
+    styleUrls: ['./dashboard-post-category-editor.component.scss'],
+    imports: [FontAwesomeModule]
 })
 export class DashboardPostCategoryEditorComponent implements OnInit, OnDestroy {
   private categoryService = inject(CategoryService);

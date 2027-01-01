@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSpinner, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -8,7 +9,8 @@ import { NotificationService } from '@app/modules/dashboard/services/notificatio
 @Component({
     selector: 'app-dashboard-notification',
     templateUrl: './dashboard-notification.component.html',
-    styleUrls: ['./dashboard-notification.component.scss']
+    styleUrls: ['./dashboard-notification.component.scss'],
+    imports: [FontAwesomeModule]
 })
 export class DashboardNotificationComponent implements OnInit, OnDestroy {
   private notificationService = inject(NotificationService);
