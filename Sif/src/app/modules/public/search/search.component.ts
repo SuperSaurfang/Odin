@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SearchRequest, SearchResult } from '@app/core';
+import { SearchRequest } from '@app/core';
 import { SearchService } from '@app/core/services/search/search.service';
 import { CollapsibleContentBoxComponent, ContentBoxHeader, ContentBoxBody } from '@app/shared/collapsible-content-box/collapsible-content-box.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -21,15 +21,15 @@ export class SearchComponent implements OnInit {
 
   public readonly searchRequest = signal<SearchRequest>({
     term: '',
-    start: new Date(),
-    end: new Date(),
+    start: null,
+    end: null,
     isTextSearch: false,
     isTitleSearch: false,
     isTagSearch: false,
     isCategorySearch: false
   });
 
-  public searchForm = this.formBuilder.group({
+  public searchForm = this.formBuilder.nonNullable.group({
     term: [''],
     start: new FormControl<Date | null>(null),
     end: new FormControl<Date | null>(null),
@@ -47,7 +47,16 @@ export class SearchComponent implements OnInit {
   }
 
   public onStartSearch() {
-    const searchRequest = this.searchForm.value as SearchRequest;
+    const formValue = this.searchForm.getRawValue();
+    const searchRequest: SearchRequest = {
+      term: formValue.term ?? '',
+      start: formValue.start,
+      end: formValue.end,
+      isTextSearch: formValue.isTextSearch,
+      isTitleSearch: formValue.isTitleSearch,
+      isTagSearch: formValue.isTagSearch,
+      isCategorySearch: formValue.isCategorySearch
+    };
     this.searchService.search(searchRequest);
   }
 

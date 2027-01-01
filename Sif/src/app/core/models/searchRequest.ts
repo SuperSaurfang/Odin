@@ -1,7 +1,7 @@
 export type SearchRequest = {
   term: string;
-  start: Date;
-  end: Date;
+  start: Date | null;
+  end: Date | null;
   isTextSearch: boolean;
   isTitleSearch: boolean;
   isTagSearch: boolean;

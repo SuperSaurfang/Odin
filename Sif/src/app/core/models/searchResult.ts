@@ -3,7 +3,7 @@ import { Category } from './category';
 import { Tag } from './tag';
 
 export type SearchResult = {
-  articles?: Article[];
-  categoryList?: Category[];
-  tagList?: Tag[];
+  articles: Article[];
+  categoryList: Category[];
+  tagList: Tag[];
 }
