@@ -2,9 +2,9 @@ import { Component, OnInit, effect, inject, signal, viewChild } from '@angular/c
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-// import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import * as ClassicEditor from '@app/core/ckeditor';
-import { BlurEvent, CKEditorComponent } from '@ckeditor/ckeditor5-angular';
+import { ckeditorConfig } from '@app/core/ckeditor';
+import { BlurEvent, CKEditorModule, CKEditorComponent } from '@ckeditor/ckeditor5-angular';
+import { Editor, ClassicEditor } from 'ckeditor5';
 
 import { UserService } from '@app/core/services';
 import { ArticleEditorService } from '@app/core';
@@ -17,7 +17,7 @@ import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard
     selector: 'app-dashboard-pages-editor',
     templateUrl: './dashboard-pages-editor.component.html',
     styleUrls: ['./dashboard-pages-editor.component.scss'],
-    imports: [FormsModule, ArticleSettingComponent]
+    imports: [FormsModule, ArticleSettingComponent, CKEditorModule]
 })
 export class DashboardPagesEditorComponent implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
@@ -26,7 +26,8 @@ export class DashboardPagesEditorComponent implements OnInit {
   private imageUploadService = inject(ImageUploadService);
 
   public readonly title = signal('');
-  public editor = ClassicEditor;
+  public readonly editor = ClassicEditor;
+  public readonly config = ckeditorConfig;
 
   public readonly pageEditor = viewChild<CKEditorComponent>('pageEditor');
 
@@ -34,6 +35,7 @@ export class DashboardPagesEditorComponent implements OnInit {
     effect(() => {
       const article = this.articleEditor.getArticle()();
       this.title.set(article.title ?? '');
+      this.pageEditor()?.editorInstance?.setData(article.articleText ?? '');
     });
   }
 
@@ -60,7 +62,7 @@ export class DashboardPagesEditorComponent implements OnInit {
     this.articleEditor.updateText(editor.getData());
   }
 
-  public onReady(editor: ClassicEditor) {
+  public onReady(editor: Editor) {
     editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
       return new ImageUploadAdapter(loader, this.imageUploadService);
     };

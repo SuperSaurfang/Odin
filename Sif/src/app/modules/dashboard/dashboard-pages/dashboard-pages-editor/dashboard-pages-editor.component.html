@@ -8,6 +8,7 @@
     <ckeditor
       #pageEditor
       [editor]="editor"
+      [config]="config"
       (blur)="onUpdateArticleText($event)"
       (ready)="onReady($event)"
     ></ckeditor>
