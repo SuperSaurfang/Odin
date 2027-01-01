@@ -4,7 +4,7 @@ import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models
 import { map, take } from 'rxjs';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
 import { MenuComponent } from '@app/shared/menu/menu.component';
 import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';

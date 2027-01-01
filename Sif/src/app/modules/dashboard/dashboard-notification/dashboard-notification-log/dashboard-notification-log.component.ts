@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -10,7 +11,7 @@ import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
     selector: 'app-dashboard-notification-log',
     templateUrl: './dashboard-notification-log.component.html',
     styleUrls: ['./dashboard-notification-log.component.scss'],
-    imports: [FontAwesomeModule, TooltipComponent]
+    imports: [FontAwesomeModule, TooltipComponent, DatePipe]
 })
 export class DashboardNotificationLogComponent implements OnInit, OnDestroy {
   private notificationService = inject(NotificationService);
