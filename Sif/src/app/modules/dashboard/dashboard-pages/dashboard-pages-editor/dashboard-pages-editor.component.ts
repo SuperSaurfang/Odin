@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 // import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import * as ClassicEditor from '@app/core/ckeditor';
@@ -15,7 +16,8 @@ import { ImageUploadService } from '@app/core/services/image-upload/image-upload
 @Component({
     selector: 'app-dashboard-pages-editor',
     templateUrl: './dashboard-pages-editor.component.html',
-    styleUrls: ['./dashboard-pages-editor.component.scss']
+    styleUrls: ['./dashboard-pages-editor.component.scss'],
+    imports: [FormsModule]
 })
 export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
   private activatedRoute = inject(ActivatedRoute);

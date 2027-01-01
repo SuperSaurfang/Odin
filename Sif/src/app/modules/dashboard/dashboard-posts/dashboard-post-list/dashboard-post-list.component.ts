@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Article, ArticleStatus, ChangeResponse, Status } from '@app/core';
 
@@ -12,7 +13,7 @@ import { NotificationService } from '@app/modules/dashboard/services/notificatio
     selector: 'app-dashboard-post-list',
     templateUrl: './dashboard-post-list.component.html',
     styleUrls: ['./dashboard-post-list.component.scss'],
-    imports: [FontAwesomeModule]
+    imports: [FontAwesomeModule, RouterLink]
 })
 export class DashboardPostListComponent implements OnInit {
   private restService = inject(RestPostsService);
