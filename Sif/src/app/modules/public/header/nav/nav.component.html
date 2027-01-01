@@ -3,7 +3,7 @@
     <a routerLink="/blog" routerLinkActive="primary-dark">Startseite</a>
   </li>
   @for (menu of navMenu; track menu) {
-    <li class="main-entry" [ngClass]="menu.isDropdown ? '': 'dropdown'">
+    <li class="main-entry" [class]="menu.isDropdown ? '': 'dropdown'">
       @if (!menu.isLabel) {
         <a [routerLink]="[menu.link]" routerLinkActive="primary-dark">{{menu.displayText}}</a>
       }

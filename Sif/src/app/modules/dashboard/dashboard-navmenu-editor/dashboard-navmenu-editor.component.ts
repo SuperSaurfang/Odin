@@ -4,7 +4,6 @@ import { NavmenuService, RestNavmenuService } from '@app/modules/dashboard/servi
 import { Validators, FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { createNavMenuLink, MenuType } from './navmenu-factory';
 import { NestedDragDropDatasource } from '@app/shared/nested-drag-drop-list/nested-drag-drop-datasource';
-import { NgClass } from '@angular/common';
 import { NestedDragDropListComponent } from '@app/shared/nested-drag-drop-list/nested-drag-drop-list.component';
 import { DashboardNavmenuEntryComponent } from './dashboard-navmenu-entry/dashboard-navmenu-entry.component';
 
@@ -12,7 +11,7 @@ import { DashboardNavmenuEntryComponent } from './dashboard-navmenu-entry/dashbo
     selector: 'app-dashboard-navmenu-editor',
     templateUrl: './dashboard-navmenu-editor.component.html',
     styleUrls: ['./dashboard-navmenu-editor.component.scss'],
-    imports: [FormsModule, ReactiveFormsModule, NgClass, NestedDragDropListComponent, DashboardNavmenuEntryComponent]
+    imports: [FormsModule, ReactiveFormsModule, NestedDragDropListComponent, DashboardNavmenuEntryComponent]
 })
 export class DashboardNavmenuEditorComponent implements OnInit {
   private restNavmenuService = inject(RestNavmenuService);

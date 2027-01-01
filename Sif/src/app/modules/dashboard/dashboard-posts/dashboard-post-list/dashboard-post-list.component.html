@@ -5,13 +5,21 @@
 
 <p>Blog einträge verwalten und erstellen.</p>
 
-<app-list-action-bar (ExecuteAction)="executeAction($event)" (ListFilterUpdate)="listFilterUpdate($event)" (ClearTrash)="deleteArticles()"></app-list-action-bar>
+<app-list-action-bar
+  (ExecuteAction)="executeAction($event)"
+  (ListFilterUpdate)="listFilterUpdate($event)"
+  (ClearTrash)="deleteArticles()"
+></app-list-action-bar>
 
 <table>
   <thead>
     <tr>
       <th>
-        <app-checkbox [isIndeterminate]="isIndeterminate" [isChecked]="isAllSelected" (change)="setAllSelected($event)"></app-checkbox>
+        <app-checkbox
+          [isIndeterminate]="isIndeterminate"
+          [isChecked]="isAllSelected"
+          (change)="setAllSelected($event)"
+        ></app-checkbox>
       </th>
       <th>Title</th>
       <th>Autor</th>
@@ -23,37 +31,54 @@
     @for (article of articles; track article; let i = $index) {
       <tr>
         <td>
-          <app-checkbox [isChecked]="selectedArticles[i]" (change)="setSelected(i)"></app-checkbox>
+          <app-checkbox
+            [isChecked]="selectedArticles[i]"
+            (change)="setSelected(i)"
+          ></app-checkbox>
         </td>
         <td>
           <a [routerLink]="['edit', article.title]">
-            {{article.title}}
+            {{ article.title }}
           </a>
         </td>
-        <td>{{article.user.nickname}}</td>
+        <td>{{ article.user.nickname }}</td>
         <td>
-          <div #articleStatusTooltip (click)="openStatusChange(i)" class="pos-relative cursor-pointer">
-            @if (article.status !== 'trash') {
+          <div
+            #articleStatusTooltip
+            (click)="openStatusChange(i)"
+            class="pos-relative cursor-pointer"
+          >
+            @if (article.status !== "trash") {
               <fa-icon
                 [icon]="['fas', 'circle']"
-          [ngClass]="{
-            'danger-text': article.status === 'draft',
-            'warn-text': article.status === 'private',
-            'ok-text': article.status === 'public'
-          }"></fa-icon>
+                [class]="{
+                  'danger-text': article.status === 'draft',
+                  'warn-text': article.status === 'private',
+                  'ok-text': article.status === 'public',
+                }"
+              ></fa-icon>
             }
-            @if (article.status === 'trash') {
-              <fa-icon class="danger-text"  [icon]="['fas', 'trash']"></fa-icon>
+            @if (article.status === "trash") {
+              <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
             }
             <app-tooltip [triggerElement]="articleStatusTooltip" position="top">
-              {{getStatusTooltip(article.status)}}
+              {{ getStatusTooltip(article.status) }}
             </app-tooltip>
           </div>
-          <app-status-change-menu [isOpen]="statusMenuOpen === i" (isOpenChange)="onMenuClose($event)" (updateStatus)="updateStatus($event, i)"></app-status-change-menu>
+          <app-status-change-menu
+            [isOpen]="statusMenuOpen === i"
+            (isOpenChange)="onMenuClose($event)"
+            (updateStatus)="updateStatus($event, i)"
+          ></app-status-change-menu>
         </td>
         <td>
-          <div>Erstell Datum: {{article.creationDate.toLocaleDateString()}}</div>
-          <div>Zuletzt geändert: {{article.modificationDate.toLocaleDateString()}}</div>
+          <div>
+            Erstell Datum: {{ article.creationDate.toLocaleDateString() }}
+          </div>
+          <div>
+            Zuletzt geändert:
+            {{ article.modificationDate.toLocaleDateString() }}
+          </div>
         </td>
       </tr>
     }
@@ -61,7 +86,11 @@
   <tfoot>
     <tr>
       <th>
-        <app-checkbox [isIndeterminate]="isIndeterminate" [isChecked]="isAllSelected" (change)="setAllSelected($event)"></app-checkbox>
+        <app-checkbox
+          [isIndeterminate]="isIndeterminate"
+          [isChecked]="isAllSelected"
+          (change)="setAllSelected($event)"
+        ></app-checkbox>
       </th>
       <th>Title</th>
       <th>Autor</th>

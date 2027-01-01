@@ -4,7 +4,6 @@ import { Subscription } from 'rxjs';
 import { Article } from '@app/core';
 import { ArticleEditorService } from '@app/core/baseClass';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToggleSwitchComponent } from '@app/shared/toggle-switch/toggle-switch.component';
 import { CategorySettingComponent } from './category-setting/category-setting.component';
@@ -16,7 +15,7 @@ type SettingType = 'status' | 'allowComments' | 'showDateAuthor' | 'createDate' 
     selector: 'app-article-setting',
     templateUrl: './article-setting.component.html',
     styleUrls: ['./article-setting.component.scss'],
-    imports: [FontAwesomeModule, NgClass, FormsModule, ToggleSwitchComponent, CategorySettingComponent, TagSettingComponent]
+    imports: [FontAwesomeModule, FormsModule, ToggleSwitchComponent, CategorySettingComponent, TagSettingComponent]
 })
 export class ArticleSettingComponent implements OnInit, OnDestroy {
   private articleEditor = inject(ArticleEditorService);

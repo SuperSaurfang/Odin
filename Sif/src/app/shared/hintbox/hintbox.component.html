@@ -1,5 +1,5 @@
 <div class="hintbox-container"
-  [ngClass]="{'info': hintType() === 'info', 'ok': hintType() === 'ok', 'warn': hintType() === 'warn', 'danger': hintType() === 'danger'}">
+  [class]="{'info': hintType() === 'info', 'ok': hintType() === 'ok', 'warn': hintType() === 'warn', 'danger': hintType() === 'danger'}">
   @if (hintType() === 'ok') {
     <fa-icon [icon]="['fas', 'check']"></fa-icon>
   }

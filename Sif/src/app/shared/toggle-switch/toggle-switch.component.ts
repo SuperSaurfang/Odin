@@ -2,13 +2,12 @@ import { Component, OnInit, OnChanges, SimpleChanges, input, output } from '@ang
 import { faToggleOff, faToggleOn } from '@fortawesome/free-solid-svg-icons';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-toggle-switch',
     templateUrl: './toggle-switch.component.html',
     styleUrls: ['./toggle-switch.component.scss'],
-    imports: [FormsModule, FontAwesomeModule, NgClass]
+    imports: [FormsModule, FontAwesomeModule]
 })
 export class ToggleSwitchComponent implements OnInit, OnChanges {
 

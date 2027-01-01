@@ -2,13 +2,12 @@ import { Component, OnInit, ElementRef, OnDestroy, inject, viewChild } from '@an
 import { Subscription } from 'rxjs';
 import { WindowsScrollService } from '@app/core/services';
 import { NavComponent } from './nav/nav.component';
-import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    imports: [NavComponent, NgClass]
+    imports: [NavComponent]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   private windowsScrollService = inject(WindowsScrollService);

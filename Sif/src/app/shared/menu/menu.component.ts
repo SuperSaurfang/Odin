@@ -1,12 +1,11 @@
 import { Component, OnInit, input, output } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
     selector: 'app-menu',
     templateUrl: './menu.component.html',
     styleUrls: ['./menu.component.scss'],
-    imports: [NgClass, FontAwesomeModule]
+    imports: [FontAwesomeModule]
 })
 export class MenuComponent {
 

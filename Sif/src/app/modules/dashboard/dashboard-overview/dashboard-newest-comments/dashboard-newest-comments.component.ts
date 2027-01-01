@@ -4,7 +4,7 @@ import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models
 import { map, take } from 'rxjs';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { NgClass, DatePipe } from '@angular/common';
+import { DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe }{ DatePipe } from '@angular/common';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
 import { MenuComponent } from '@app/shared/menu/menu.component';
 import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';
@@ -14,7 +14,7 @@ import { CommentStatusPipe } from '@app/core/pipes/comment-status/comment-status
     selector: 'app-dashboard-newest-comments',
     templateUrl: './dashboard-newest-comments.component.html',
     styleUrls: ['./dashboard-newest-comments.component.scss'],
-    imports: [FontAwesomeModule, NgClass, TooltipComponent, MenuComponent, MenuContentDirective, DatePipe, CommentStatusPipe]
+    imports: [FontAwesomeModule, TooltipComponent, MenuComponent, MenuContentDirective, DatePipe, CommentStatusPipe]
 })
 export class DashboardNewestCommentsComponent implements OnInit {
   private commentService = inject(RestCommentService);

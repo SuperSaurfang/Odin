@@ -2,13 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RestService } from '@app/core/services';
 import { NavMenu } from '@app/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-nav',
     templateUrl: './nav.component.html',
     styleUrls: ['./nav.component.scss'],
-    imports: [RouterLink, RouterLinkActive, NgClass]
+    imports: [RouterLink, RouterLinkActive]
 })
 export class NavComponent implements OnInit {
   private restService = inject(RestService);

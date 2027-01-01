@@ -38,7 +38,7 @@
             <div #tooltipTrigger class="pos-relative">
               <button class="btn btn-icon " (click)="openMenu(i)">
                 @if (comment.status !== 'trash') {
-<fa-icon [icon]="['fas', 'circle']" [ngClass]="{
+<fa-icon [icon]="['fas', 'circle']" [class]="{
               'danger-text': comment.status === 'spam',
               'warn-text': comment.status === 'new',
               'ok-text': comment.status === 'released'

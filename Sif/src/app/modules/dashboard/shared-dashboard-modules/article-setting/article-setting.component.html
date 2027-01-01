@@ -5,7 +5,7 @@
       <fa-icon [icon]="['fas', iconStatus]"></fa-icon>
     </span>
   </div>
-  <div class="setting-body" [ngClass]="{'open': isSettingOpen === true}">
+  <div class="setting-body" [class.open]="isSettingOpen === true">
     @if (type() === 'status') {
       <div>
         <select [(ngModel)]="article.status" (ngModelChange)="updateStatus()" class="mr-1">
@@ -13,7 +13,7 @@
           <option value="private">Privat</option>
           <option value="draft" selected>Entwurf</option>
         </select>
-      <fa-icon [ngClass]="{'danger-text': article.status === 'draft',
+      <fa-icon [class]="{'danger-text': article.status === 'draft',
                 'warn-text': article.status  === 'private',
                 'ok-text': article.status  === 'public'}" [icon]="['fas', 'circle']"></fa-icon>
       </div>

@@ -22,7 +22,7 @@
               }
             </select>
           </label>
-          <button type="submit" class="btn btn-dark" [ngClass]="{'btn-disabled': !addPageForm.valid}" [disabled]="!addPageForm.valid">Speichern</button>
+          <button type="submit" class="btn btn-dark" [class.btn-disabled]="!addPageForm.valid" [disabled]="!addPageForm.valid">Speichern</button>
         </form>
       </div>
       <div>
@@ -41,7 +41,7 @@
               }
             </select>
           </label>
-          <button type="submit" class="btn btn-dark" [ngClass]="{'btn-disabled': !addCategoryForm.valid}" [disabled]="!addCategoryForm.valid">Speichern</button>
+          <button type="submit" class="btn btn-dark" [class.btn-disabled]="!addCategoryForm.valid" [disabled]="!addCategoryForm.valid">Speichern</button>
         </form>
       </div>
       <div>
@@ -55,7 +55,7 @@
             </div>
             <input type="text" formControlName="label">
           </label>
-          <button type="submit" class="btn btn-dark" [ngClass]="{'btn-disabled': !addLabelForm.valid}" [disabled]="!addLabelForm.valid">Speichern</button>
+          <button type="submit" class="btn btn-dark" [class.btn-disabled]="!addLabelForm.valid" [disabled]="!addLabelForm.valid">Speichern</button>
         </form>
       </div>
     </div>

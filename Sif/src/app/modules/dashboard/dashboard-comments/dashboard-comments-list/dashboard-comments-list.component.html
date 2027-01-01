@@ -117,7 +117,7 @@
               @if (comment.status !== 'trash') {
                 <fa-icon
                   [icon]="['fas', 'circle']"
-            [ngClass]="{
+            [class]="{
               'danger-text': comment.status === 'spam',
               'warn-text': comment.status === 'new',
               'ok-text': comment.status === 'released'

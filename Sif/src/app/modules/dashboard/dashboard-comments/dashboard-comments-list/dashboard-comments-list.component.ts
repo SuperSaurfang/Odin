@@ -9,7 +9,6 @@ import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
 import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
-import { NgClass } from '@angular/common';
 import { MenuComponent } from '@app/shared/menu/menu.component';
 import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.directive';
 
@@ -17,7 +16,7 @@ import { MenuContentDirective } from '@app/shared/menu/directives/menu-content.d
     selector: 'app-dashboard-comments-list',
     templateUrl: './dashboard-comments-list.component.html',
     styleUrls: ['./dashboard-comments-list.component.scss'],
-    imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, NgClass, MenuComponent, MenuContentDirective]
+    imports: [FormsModule, FontAwesomeModule, TooltipComponent, CheckboxComponent, MenuComponent, MenuContentDirective]
 })
 export class DashboardCommentsListComponent implements OnInit, OnDestroy {
   private commentService = inject(RestCommentService);

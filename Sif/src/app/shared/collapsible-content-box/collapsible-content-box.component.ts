@@ -2,7 +2,6 @@ import { Component, Directive, Input, OnInit } from '@angular/core';
 import { faAngleDown, faAngleUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
-import { NgClass } from '@angular/common';
 
 const COLLAPSE = "Einklappen";
 const SHOW = "Ausklappen"
@@ -12,7 +11,7 @@ const SHOW = "Ausklappen"
     selector: 'app-collapsible-content-box',
     templateUrl: './collapsible-content-box.component.html',
     styleUrls: ['./collapsible-content-box.component.scss'],
-    imports: [FontAwesomeModule, TooltipComponent, NgClass]
+    imports: [FontAwesomeModule, TooltipComponent]
 })
 export class CollapsibleContentBoxComponent implements OnInit {
 

@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 export type HintType = 'ok' | 'warn' | 'danger' | 'info';
@@ -8,7 +7,7 @@ export type HintType = 'ok' | 'warn' | 'danger' | 'info';
     selector: 'app-hintbox',
     templateUrl: './hintbox.component.html',
     styleUrls: ['./hintbox.component.scss'],
-    imports: [NgClass, FontAwesomeModule]
+    imports: [FontAwesomeModule]
 })
 export class HintboxComponent {
 
