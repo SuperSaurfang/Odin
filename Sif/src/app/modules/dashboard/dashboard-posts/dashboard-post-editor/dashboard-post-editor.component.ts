@@ -2,7 +2,7 @@ import { Component, OnInit, effect, inject, signal, viewChild } from '@angular/c
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { ckeditorConfig } from '@app/core/ckeditor';
+import { ckeditorConfig } from '@app/core/ckeditor-config';
 import { BlurEvent, CKEditorComponent, CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import { ClassicEditor, Editor } from 'ckeditor5';
 
