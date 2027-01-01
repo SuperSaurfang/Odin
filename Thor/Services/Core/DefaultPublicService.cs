@@ -141,7 +141,7 @@ internal class DefaultPublicService : IThorPublicService
     {
         var comments = await _commentRepository.GetComments()
           .Include(c => c.Replies.Where(c => c.Status == Models.Database.CommentStatus.Released))
-          .Where(c => c.Status == Models.Database.CommentStatus.Released && c.ArticleId.Equals(articleId) && c.AnswerOf == null)
+          .Where(c => c.Status == Models.Database.CommentStatus.Released && c.ArticleId == articleId && c.AnswerOfId == null)
           .OrderByDescending(x => x.CreationDate)
           .ToListAsync();
 
