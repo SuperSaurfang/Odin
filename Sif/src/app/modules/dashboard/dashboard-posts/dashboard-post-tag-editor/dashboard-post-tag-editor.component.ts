@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { FormBuilder, FormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Tag } from '@app/core';
 import { TagService } from '@app/modules/dashboard/services';
@@ -12,7 +12,7 @@ const DEFAULT_EDITING_INDEX = -1;
     selector: 'app-dashboard-post-tag-editor',
     templateUrl: './dashboard-post-tag-editor.component.html',
     styleUrls: ['./dashboard-post-tag-editor.component.scss'],
-    imports: [FontAwesomeModule, FormsModule]
+    imports: [FontAwesomeModule, FormsModule, ReactiveFormsModule]
 })
 export class DashboardPostTagEditorComponent implements OnInit, OnDestroy {
   private tagService = inject(TagService);
