@@ -162,7 +162,10 @@ export class PostEditorService extends ArticleEditorService {
     const result = this.article.tags.find(item => item.tagId === tag.tagId);
 
     if (!result) {
-      const articleTag = new ArticleTag(this.article, tag);
+      const articleTag: ArticleTag = {
+        articleId: this.article.articleId,
+        tagId: tag.tagId
+      };
       this.restService.addTagToArticle(articleTag).subscribe(response => {
         switch (response.change) {
           case ChangeResponse.Change:
@@ -188,7 +191,10 @@ export class PostEditorService extends ArticleEditorService {
     const index = this.article.tags.findIndex(item => item.tagId === tag.tagId);
 
     if (index >= 0) {
-      const articleTag = new ArticleTag(this.article, tag);
+      const articleTag: ArticleTag = {
+        articleId: this.article.articleId,
+        tagId: tag.tagId
+      };
       this.restService.removeTagFromArticle(articleTag).subscribe(response => {
         switch (response.change) {
           case ChangeResponse.Change:

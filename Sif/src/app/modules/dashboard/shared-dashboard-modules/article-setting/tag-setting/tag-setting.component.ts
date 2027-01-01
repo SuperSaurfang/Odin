@@ -55,7 +55,11 @@ export class TagSettingComponent implements OnInit, OnDestroy {
   }
 
   private createNewCategory(): void {
-    let tag = new Tag();
+    let tag: Tag = {
+      tagId: 0,
+      name: '',
+      description: ''
+    };
     tag.name = this.selectedTag;
     this.tagService.createTag(tag).subscribe(result => {
       if (result) {

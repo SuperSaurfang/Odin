@@ -1,3 +1,3 @@
-export class FileUploadResponse {
+export type FileUploadResponse = {
   path: string;
 }

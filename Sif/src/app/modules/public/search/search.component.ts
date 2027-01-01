@@ -20,7 +20,15 @@ export class SearchComponent implements OnInit, OnDestroy {
   private searchService = inject(SearchService);
   private formBuilder = inject(FormBuilder);
 
-  public searchRequest: SearchRequest = new SearchRequest();
+  public searchRequest: SearchRequest = {
+    term: '',
+    start: new Date(),
+    end: new Date(),
+    isTextSearch: false,
+    isTitleSearch: false,
+    isTagSearch: false,
+    isCategorySearch: false
+  };
 
   public searchForm = this.formBuilder.group({
     term: [''],
@@ -32,7 +40,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     isCategorySearch: [false],
   });
 
-  public searchResult: SearchResult = new SearchResult();
+  public searchResult: SearchResult = {};
 
   private subscription: Subscription;
 

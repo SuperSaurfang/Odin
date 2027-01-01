@@ -37,13 +37,13 @@ constructor() {
 
  public createNavMenu(navMenu: NavMenu): Observable<StatusResponse<NavMenu>> {
    return this.httpClient.post<StatusResponse<NavMenu>>(`${this.basePath}`, navMenu).pipe(
-     catchError(this.handleError<StatusResponse<NavMenu>>('Unable to create navmenu', this.errorResponse(StatusResponseType.Create, new NavMenu())))
+     catchError(this.handleError<StatusResponse<NavMenu>>('Unable to create navmenu', this.errorResponse(StatusResponseType.Create, {})))
    );
  }
 
  public updateNavMenu(navMenu: NavMenu) {
    return this.httpClient.put<StatusResponse<NavMenu>>(`${this.basePath}`, navMenu).pipe(
-     catchError(this.handleError<StatusResponse<NavMenu>>('Unable to update navmenu', this.errorResponse(StatusResponseType.Update, new NavMenu())))
+     catchError(this.handleError<StatusResponse<NavMenu>>('Unable to update navmenu', this.errorResponse(StatusResponseType.Update, {})))
    );
  }
 

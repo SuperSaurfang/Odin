@@ -2,7 +2,7 @@ import { Article } from './article';
 import { Category } from './category';
 import { Tag } from './tag';
 
-export class SearchResult {
+export type SearchResult = {
   articles?: Article[];
   categoryList?: Category[];
   tagList?: Tag[];

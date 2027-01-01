@@ -1,4 +1,4 @@
-export class Notification {
+export type Notification = {
   status: Status;
   message: string;
   date: Date;

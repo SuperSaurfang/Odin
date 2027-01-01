@@ -1,4 +1,4 @@
-export class SearchRequest {
+export type SearchRequest = {
   term: string;
   start: Date;
   end: Date;

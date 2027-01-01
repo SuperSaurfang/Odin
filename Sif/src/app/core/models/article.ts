@@ -4,7 +4,7 @@ import { Tag } from './tag';
 
 export type ArticleStatus =  'trash' | 'draft' | 'private' | 'public';
 
-export class Article {
+export type Article = {
   articleId?: number;
   title?: string;
   user?: User;

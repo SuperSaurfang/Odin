@@ -218,7 +218,7 @@ export class NavmenuService {
    */
   public abortEdit(navMenuId = -1) {
     if (navMenuId === -1) {
-      this.navMenuList = this.originalList.map(item => Object.assign(new NavMenu(), item));
+      this.navMenuList = this.originalList.map(item => ({ ...item }));
       this.navMenuListSubject.next(this.navMenuList);
     } else {
       const index = this.originalList.findIndex(item => item.navmenuId === navMenuId);
@@ -279,7 +279,7 @@ export class NavmenuService {
 
   private setNavMenu(navMenu: NavMenu[]) {
     this.navMenuList = navMenu;
-    this.originalList = navMenu.map(item => Object.assign(new NavMenu(), item));
+    this.originalList = navMenu.map(item => ({ ...item }));
     this.navMenuListSubject.next(navMenu);
   }
 

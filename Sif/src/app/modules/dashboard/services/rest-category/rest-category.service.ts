@@ -24,13 +24,13 @@ export class RestCategoryService extends RestBase {
 
   public createCategory(category: Category): Observable<StatusResponse<Category>> {
     return this.httpClient.post<StatusResponse<Category>>(`${this.basePath}`, category).pipe(
-      catchError(this.handleError<StatusResponse<Category>>('Unable to create new category', this.errorResponse(StatusResponseType.Create, new Category())))
+      catchError(this.handleError<StatusResponse<Category>>('Unable to create new category', this.errorResponse(StatusResponseType.Create, { categoryId: 0, name: '', description: '', articleCount: 0 })))
     );
   }
 
   public updateCategory(category: Category): Observable<StatusResponse<Category>> {
     return this.httpClient.put<StatusResponse<Category>>(`${this.basePath}`, category).pipe(
-      catchError(this.handleError<StatusResponse<Category>>('Unable to update category', this.errorResponse(StatusResponseType.Update, new Category())))
+      catchError(this.handleError<StatusResponse<Category>>('Unable to update category', this.errorResponse(StatusResponseType.Update, { categoryId: 0, name: '', description: '', articleCount: 0 })))
     );
   }
 

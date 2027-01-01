@@ -21,7 +21,11 @@ export interface PageChangeEvent {
 })
 export class PaginatorComponent implements OnInit {
 
-  public readonly paging = input<Paging>(new Paging());
+  public readonly paging = input<Paging>({
+    currentPage: 1,
+    totalPages: 1,
+    itemsPerPage: 10
+  });
 
   public readonly pageChange = output<PageChangeEvent>();
 

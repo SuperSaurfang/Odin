@@ -24,12 +24,12 @@ export class RestTagService extends RestBase {
 
   public createTag(tag: Tag): Observable<StatusResponse<Tag>> {
     return this.httpClient.post<StatusResponse<Tag>>(`${this.basePath}`, tag).pipe(
-      catchError(this.handleError<StatusResponse<Tag>>('Unable to create new tag', this.errorResponse<Tag>(StatusResponseType.Create, new Tag())))
+      catchError(this.handleError<StatusResponse<Tag>>('Unable to create new tag', this.errorResponse<Tag>(StatusResponseType.Create, { tagId: 0, name: '', description: '' })))
     );
   }
   public updateTag(tag: Tag): Observable<StatusResponse<Tag>>  {
     return this.httpClient.put<StatusResponse<Tag>>(`${this.basePath}`, tag).pipe(
-      catchError(this.handleError<StatusResponse<Tag>>('Unable to update tag', this.errorResponse<Tag>(StatusResponseType.Update, new Tag())))
+      catchError(this.handleError<StatusResponse<Tag>>('Unable to update tag', this.errorResponse<Tag>(StatusResponseType.Update, { tagId: 0, name: '', description: '' })))
     );
   }
   public deleteTag(id: number): Observable<StatusResponse<Tag[]>>  {

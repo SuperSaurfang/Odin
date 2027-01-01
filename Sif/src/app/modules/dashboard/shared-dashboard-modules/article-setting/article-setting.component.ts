@@ -23,7 +23,7 @@ export class ArticleSettingComponent implements OnInit, OnDestroy {
 
   public isSettingOpen = true;
   public iconStatus = faAngleUp.iconName;
-  public article: Article = new Article();
+  public article: Article = {};
   public displayedDate: string;
 
   private subscription: Subscription;

@@ -3,7 +3,7 @@ import { Article } from './article';
 
 export type CommentStatus = 'new' | 'released' | 'spam' | 'trash'
 
-export class Comment {
+export type Comment = {
     commentId?: number;
     articleId?: number;
     article?: Article;

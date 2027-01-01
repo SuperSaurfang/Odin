@@ -1,4 +1,4 @@
-export class StatusResponse<TModel> {
+export type StatusResponse<TModel> = {
   change: ChangeResponse;
   responseType: StatusResponseType;
   model: TModel;

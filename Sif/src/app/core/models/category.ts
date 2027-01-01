@@ -1,4 +1,4 @@
-export class Category {
+export type Category = {
   categoryId: number;
   name: string;
   description: string;

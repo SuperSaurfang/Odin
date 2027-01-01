@@ -1,4 +1,4 @@
-export class NavMenu {
+export type NavMenu = {
   navmenuId?: number;
   parentId?: number;
   link?: string;

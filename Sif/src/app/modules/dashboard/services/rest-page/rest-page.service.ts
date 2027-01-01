@@ -19,7 +19,7 @@ export class RestPageService extends RestBase {
   public getPageByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load page', new Article()))
+      catchError(this.handleError<Article>('Failed to load page', {}))
     );
   }
 
@@ -32,13 +32,13 @@ export class RestPageService extends RestBase {
 
   public savePage(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.post<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Unable to save page', this.errorResponse(StatusResponseType.Create, new Article())))
+      catchError(this.handleError<StatusResponse<Article>>('Unable to save page', this.errorResponse(StatusResponseType.Create, {})))
     );
   }
 
   public updatePage(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.put<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Unable to update page', this.errorResponse(StatusResponseType.Update, new Article)))
+      catchError(this.handleError<StatusResponse<Article>>('Unable to update page', this.errorResponse(StatusResponseType.Update, {})))
     );
   }
 

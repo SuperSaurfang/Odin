@@ -31,19 +31,19 @@ export class RestPostsService extends RestBase {
   public getArticleByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load blog', new Article()))
+      catchError(this.handleError<Article>('Failed to load blog', {}))
     );
   }
 
   public createBlog(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.post<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Create, new Article())))
+      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Create, {})))
     );
   }
 
   public updateBlog(article: Article): Observable<StatusResponse<Article>> {
     return this.httpClient.put<StatusResponse<Article>>(`${this.basePath}`, article).pipe(
-      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Update, new Article)))
+      catchError(this.handleError<StatusResponse<Article>>('Failed to load blog', this.errorResponse(StatusResponseType.Update, {})))
     );
   }
 

@@ -25,13 +25,13 @@ export class RestCommentService extends RestBase {
 
   public putComment(comment: Comment): Observable<StatusResponse<Comment>> {
     return this.httpClient.put<StatusResponse<Comment>>(`${this.basePath}`, comment).pipe(
-      catchError(this.handleError<StatusResponse<Comment>>('Unable to update comment', this.errorResponse(StatusResponseType.Update, new Comment())))
+      catchError(this.handleError<StatusResponse<Comment>>('Unable to update comment', this.errorResponse(StatusResponseType.Update, {})))
     );
   }
 
   public postComment(comment: Comment): Observable<StatusResponse<Comment>> {
     return this.httpClient.post<StatusResponse<Comment>>(`${this.basePath}`, comment).pipe(
-      catchError(this.handleError<StatusResponse<Comment>>('Unable to create comment', this.errorResponse(StatusResponseType.Create, new Comment())))
+      catchError(this.handleError<StatusResponse<Comment>>('Unable to create comment', this.errorResponse(StatusResponseType.Create, {})))
     );
   }
 

@@ -1,6 +1,6 @@
 import { Paging } from "@app/core/models/paging";
 
-export class ArticleRequest {
+export type ArticleRequest = {
   name: string;
   paging: Paging;
 }

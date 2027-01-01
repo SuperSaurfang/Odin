@@ -33,14 +33,14 @@ export class RestService extends RestBase {
         response.articles = this.parseDates(response.articles)
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to load blog', new ArticleResponse()))
+      catchError(this.handleError<ArticleResponse>('Failed to load blog', {}))
     );
   }
 
   public getBlogByTitle(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/blog/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load blog', new Article()))
+      catchError(this.handleError<Article>('Failed to load blog', {}))
     );
   }
 
@@ -50,7 +50,7 @@ export class RestService extends RestBase {
         response.articles = this.parseDates(response.articles)
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to blog by category', new ArticleResponse))
+      catchError(this.handleError<ArticleResponse>('Failed to blog by category', {}))
     );
   }
 
@@ -60,14 +60,14 @@ export class RestService extends RestBase {
         response.articles =this.parseDates(response.articles);
         return response;
       }),
-      catchError(this.handleError<ArticleResponse>('Failed to load blog by tag', new ArticleResponse))
+      catchError(this.handleError<ArticleResponse>('Failed to load blog by tag', {}))
     );
   }
 
   public getPage(title: string): Observable<Article> {
     return this.httpClient.get<Article>(`${this.basePath}/page/${title}`).pipe(
       map(article => this.parseDate(article)),
-      catchError(this.handleError<Article>('Failed to load page', new Article()))
+      catchError(this.handleError<Article>('Failed to load page', {}))
     );
   }
 
@@ -101,7 +101,7 @@ export class RestService extends RestBase {
         }
         return result;
       }),
-      catchError(this.handleError<SearchResult>('Search failed', new SearchResult()))
+      catchError(this.handleError<SearchResult>('Search failed', {}))
     );
   }
 

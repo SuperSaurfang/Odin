@@ -61,7 +61,12 @@ export class CategorySettingComponent implements OnInit, OnDestroy {
   }
 
   private createNewCategory(): void {
-    let category = new Category();
+    let category: Category = {
+      categoryId: 0,
+      name: '',
+      description: '',
+      articleCount: 0
+    };
     category.name = this.selectedCategory;
     this.categoryService.createCategory(category).subscribe(result => {
       if (result) {
