@@ -14,19 +14,19 @@
   }
 
   .comment-answer-container {
-    padding: 0 0 0 margin(4);
+    padding: 0 0 0 sif.margin(4);
   }
 
   .comment-actionline-smallspace {
-    margin-right: margin(0.5);
+    margin-right: sif.margin(0.5);
   }
 
   .comment-actionline-space {
-    margin-right: margin(1);
+    margin-right: sif.margin(1);
   }
 
   .comment-content-container {
-    padding-bottom: padding(2);
+    padding-bottom: sif.padding(2);
     border-bottom: 1px solid sif.$black;
   }
 }

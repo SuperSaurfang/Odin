@@ -6,20 +6,20 @@
   .navmenu-entry {
     border: 1px solid sif.$dark-1;
     border-radius: sif.$radius;
-    margin-bottom: margin(1);
+    margin-bottom: sif.margin(1);
     max-width: 500px;
   }
 
   .header-container {
     display: flex;
     align-items: center;
-    padding: padding(1);
+    padding: sif.padding(1);
     justify-content: space-between;
     background-color: sif.$grey-1;
   }
 
   .form-container {
-    padding: padding(1);
+    padding: sif.padding(1);
   }
 
   .action-container {
@@ -28,6 +28,6 @@
   }
 
   .child-entry-list {
-    padding-left: padding(3);
+    padding-left: sif.padding(3);
   }
 }

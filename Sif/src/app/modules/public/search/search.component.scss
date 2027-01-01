@@ -14,7 +14,7 @@
     display: flex;
 
     >:not(:last-child) {
-      margin-right: margin(1);
+      margin-right: sif.margin(1);
     }
   }
 
@@ -25,6 +25,6 @@
   }
 
   .header-icon fa-icon {
-    margin-right: margin(0.5);
+    margin-right: sif.margin(0.5);
   }
 }

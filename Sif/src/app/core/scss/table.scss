@@ -37,25 +37,25 @@ thead, tfoot {
 }
 
 th {
-  padding: padding(2) 0;
+  padding: sif.padding(2) 0;
   border-bottom: 1px solid sif.$grey-1;
 }
 
 td {
-  padding: padding(1) 0;
+  padding: sif.padding(1) 0;
   border-bottom: 1px solid sif.$grey-1;
 }
 
 tr {
   th:first-child, 
   td:first-child {
-    padding-left: padding(2);
+    padding-left: sif.padding(2);
     border-left: 1px solid sif.$grey-1;
   }
 
   th:last-child,
   td:last-child {
-    padding-right: padding(2);
+    padding-right: sif.padding(2);
     border-right: 1px solid sif.$grey-1;
   }
 }

@@ -7,11 +7,11 @@
   .hintbox-container {
     display: flex;
     align-items: first baseline;
-    padding: padding(1) padding(2);
+    padding: sif.padding(1) sif.padding(2);
     border-radius: sif.$radius;
   }
 
   .hintbox-container > :not(:last-child) {
-    margin-right: margin(1.5);
+    margin-right: sif.margin(1.5);
   }
 }

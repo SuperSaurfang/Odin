@@ -3,14 +3,14 @@
 :host {
   .page-header {
     margin: 0;
-    margin-bottom: margin(2);
+    margin-bottom: sif.margin(2);
     font-size: 2rem;
     text-align: center;
   }
 
   .page-content,
   .page-footer {
-    margin-top: margin(4)
+    margin-top: sif.margin(4)
   }
 
   .page-info,

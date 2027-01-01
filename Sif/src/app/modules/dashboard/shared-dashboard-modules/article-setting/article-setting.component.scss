@@ -5,7 +5,7 @@
     border-top: 1px solid sif.$grey-1;
 
     .setting-header{
-      padding: padding(1) padding(2);
+      padding: sif.padding(1) sif.padding(2);
       display: flex;
       justify-content: space-between;
     }
@@ -17,7 +17,7 @@
 
     .setting-body {
       display: none;
-      padding: padding(1) padding(2);
+      padding: sif.padding(1) sif.padding(2);
     }
 
     .open {

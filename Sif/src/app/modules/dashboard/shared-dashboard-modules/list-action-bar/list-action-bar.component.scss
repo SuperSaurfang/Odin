@@ -1,12 +1,12 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   .list-action-bar {
-    margin: margin(2) margin(0);
+    margin: sif.margin(2) sif.margin(0);
     display: flex;
     align-items: flex-end;
   }
 
   .list-action-bar > div:not(:last-child) {
-    margin-right: margin(2);
+    margin-right: sif.margin(2);
   }
 }

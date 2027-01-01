@@ -1,14 +1,14 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
-  padding: padding(1);
+  padding: sif.padding(1);
 
   .dashboard-sites-list-header {
     display: flex;
     align-items: center;
 
     h1 {
-      margin-right: margin(2);
+      margin-right: sif.margin(2);
     }
   }
 }

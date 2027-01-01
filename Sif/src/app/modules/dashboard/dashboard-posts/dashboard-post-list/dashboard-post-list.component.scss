@@ -1,24 +1,24 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
-  padding: padding(1);
+  padding: sif.padding(1);
 
   .dashboard-post-list-header {
     display: flex;
     align-items: center;
 
     h1 {
-      margin-right: margin(2);
+      margin-right: sif.margin(2);
     } 
   }
   .dashboard-post-list-action-bar {
-    margin: margin(2) margin(0);
+    margin: sif.margin(2) sif.margin(0);
     display: flex;
     align-items: flex-end;    
   }
   
   .dashboard-post-list-action-bar > div:not(:last-child) {
-    margin-right: margin(2);
+    margin-right: sif.margin(2);
   }
 
 }

@@ -12,7 +12,7 @@
   .tag-list-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-gap: padding(2)
+    grid-gap: sif.padding(2)
   }
 
   .tag-list-item {
@@ -28,10 +28,10 @@
 
   .tag-list-text-container > p,
   .tag-list-text-container > a {
-    margin: margin(1) 0;
+    margin: sif.margin(1) 0;
   }
 
   .tag-list-icon {
-    padding: padding(2);
+    padding: sif.padding(2);
   }
 }

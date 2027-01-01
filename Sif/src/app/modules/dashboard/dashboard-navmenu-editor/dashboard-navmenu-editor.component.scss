@@ -1,16 +1,16 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
-  padding: padding(1);
+  padding: sif.padding(1);
 
   .outer-container {
     flex: 1 1 auto;
-    padding: padding(1);
+    padding: sif.padding(1);
   }
 
   .form-field {
     display: block;
-    margin-bottom: margin(2);
+    margin-bottom: sif.margin(2);
   }
 
   .w-400 {

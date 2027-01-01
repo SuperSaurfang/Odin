@@ -1,7 +1,7 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
-  padding: padding(1);
+  padding: sif.padding(1);
 
   .editor-head-container {
     display: flex;
@@ -9,7 +9,7 @@
 
     .status-container {
       border-radius: sif.$radius;
-      padding: padding(1) padding(2);
+      padding: sif.padding(1) sif.padding(2);
     }
   }
 
@@ -27,7 +27,7 @@
 
     h2 {
       margin: 0;
-      padding: padding(1) padding(2);
+      padding: sif.padding(1) sif.padding(2);
     }
   }
 }

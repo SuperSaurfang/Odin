@@ -12,12 +12,12 @@
 
     .comment-container:not(:last-child) {
         border-bottom: 1px solid #cccccc;
-        margin-bottom: margin(2);
-        padding-bottom: padding(1);
+        margin-bottom: sif.margin(2);
+        padding-bottom: sif.padding(1);
     }
 
     .commen-article-info {
-        padding: padding(1);
+        padding: sif.padding(1);
         font-size: larger;
         font-weight: 500;
     }
@@ -35,7 +35,7 @@
     }
 
     .comment-text {
-        padding: padding(2) 0;
+        padding: sif.padding(2) 0;
     }
 
     .actions {

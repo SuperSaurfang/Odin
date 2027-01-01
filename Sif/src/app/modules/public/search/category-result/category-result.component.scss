@@ -13,7 +13,7 @@
   .category-list-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-gap: padding(2)
+    grid-gap: sif.padding(2)
   }
 
   .category-list-item {
@@ -21,7 +21,7 @@
     align-items: center;
     border: 1px solid sif.$grey-2;
     border-radius: sif.$radius;
-    padding: padding(1);
+    padding: sif.padding(1);
   }
 
   .category-list-text-container > a {
@@ -30,10 +30,10 @@
 
   .category-list-text-container > p,
   .category-list-text-container > a {
-    margin: margin(1) 0;
+    margin: sif.margin(1) 0;
   }
 
   .category-list-icon {
-    padding: padding(2);
+    padding: sif.padding(2);
   }
 }

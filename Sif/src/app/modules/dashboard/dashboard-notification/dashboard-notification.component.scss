@@ -9,14 +9,14 @@
   }
 
   .left-site-status-container {
-    padding: padding(.5);
+    padding: sif.padding(.5);
   }
 
   .right-site-status-container {
-    padding-right: padding(.5);
+    padding-right: sif.padding(.5);
     display: grid;
     grid-template-columns: auto;
-    grid-gap: padding(1);
+    grid-gap: sif.padding(1);
   }
 
   .notification-container {

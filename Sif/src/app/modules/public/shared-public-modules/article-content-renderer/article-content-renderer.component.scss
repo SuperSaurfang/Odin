@@ -3,13 +3,13 @@
 :host {
   .article-header {
     margin: 0;
-    margin-bottom: margin(2);
+    margin-bottom: sif.margin(2);
     font-size: 2rem;
   }
 
   .article-content,
   .article-footer {
-    margin-top: margin(4);
+    margin-top: sif.margin(4);
   }
 
   .article-footer {
@@ -26,11 +26,11 @@
   }
 
   .spacer {
-    margin: 0 margin(0.5);
+    margin: 0 sif.margin(0.5);
   }
 
   .icon-label > fa-icon {
-    margin-right: margin(0.5);
+    margin-right: sif.margin(0.5);
   }
 
   .inline {

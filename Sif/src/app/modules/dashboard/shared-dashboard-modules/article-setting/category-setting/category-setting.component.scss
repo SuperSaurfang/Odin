@@ -2,7 +2,7 @@
 
 :host {
     .badge-container {
-        padding: padding(2) 0;
+        padding: sif.padding(2) 0;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between
@@ -10,14 +10,14 @@
 
     .badge {
         border: 1px solid black;
-        padding: padding(0.5) 0;
+        padding: sif.padding(0.5) 0;
         border-radius: sif.$radius;
         background-color: sif.$grey-1;
-        margin-bottom: margin(1);
+        margin-bottom: sif.margin(1);
     }
 
     .badge-content {
-      padding-left: padding(0.5);
+      padding-left: sif.padding(0.5);
     }
 
     .badge-remove {
@@ -25,6 +25,6 @@
         cursor: pointer;
         border: none;
         background-color: transparent;
-        padding: 0 padding(0.5);
+        padding: 0 sif.padding(0.5);
     }
 }

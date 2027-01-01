@@ -12,12 +12,12 @@
 
   .article-result-container {
     border: 1px solid sif.$grey-2;
-    padding: padding(2);
+    padding: sif.padding(2);
     border-radius: sif.$radius;
   }
 
   .article-result-container:not(:last-child) {
-    margin-bottom: margin(1);
+    margin-bottom: sif.margin(1);
   }
 
   .article-info {
@@ -25,11 +25,11 @@
   }
 
   .spacer {
-    margin: 0 margin(0.5);
+    margin: 0 sif.margin(0.5);
   }
 
   .icon-label > fa-icon,
   .icon-label > .text-label {
-    margin-right: margin(0.5);
+    margin-right: sif.margin(0.5);
   }
 }

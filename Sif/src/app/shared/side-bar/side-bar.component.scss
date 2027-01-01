@@ -1,5 +1,5 @@
 @use 'app/core/scss/variables.scss' as sif;
 :host {
   display: block;
-  padding-left: padding(3);
+  padding-left: sif.padding(3);
 }

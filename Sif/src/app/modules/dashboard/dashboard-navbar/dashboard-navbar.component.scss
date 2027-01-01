@@ -5,7 +5,7 @@
   justify-content: space-between;
   flex-direction: column;
   background-color: sif.$dark-1;
-  padding-top: padding(2);
+  padding-top: sif.padding(2);
   min-width: 160px;
 
   .nav-list {
@@ -17,12 +17,12 @@
   .nav-child-list {
     list-style-type: none;
     margin: 0;
-    padding: 0 0 0 padding(2);
+    padding: 0 0 0 sif.padding(2);
   }
 
   .nav-entry {
     display: block;
-    padding: padding(1) padding(2);
+    padding: sif.padding(1) sif.padding(2);
     color: sif.$grey-2;
     text-decoration: none;
   }
