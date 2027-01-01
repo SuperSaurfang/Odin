@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { AnimationProp, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSpinner, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -17,7 +17,7 @@ export class DashboardNotificationComponent implements OnInit, OnDestroy {
 
 
   public spinnerIcon = faCheck.iconName;
-  public isSpinning = false;
+  public isSpinning: AnimationProp | undefined = 'spin';
   public processingMessage = 'Keine Daten zu verarbeiten';
 
   public statusIcon = faCircleCheck.iconName;
@@ -45,7 +45,7 @@ export class DashboardNotificationComponent implements OnInit, OnDestroy {
       this.date = notification.date;
     }));
     this.subscriptions.push(this.notificationService.getProcessState().subscribe(dataProcessState => {
-      this.isSpinning = dataProcessState.isProcessing;
+      this.isSpinning = dataProcessState.isProcessing ? 'spin' : undefined;
       this.spinnerIcon = dataProcessState.isProcessing ? faSpinner.iconName : faCheck.iconName;
       this.processingMessage = dataProcessState.message;
     }));
