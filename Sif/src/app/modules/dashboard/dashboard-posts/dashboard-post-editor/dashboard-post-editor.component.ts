@@ -11,12 +11,13 @@ import { ArticleEditorService } from '@app/core/baseClass';
 import { Subscription } from 'rxjs';
 import { ImageUploadAdapter } from '@app/core/adapters/upload-adapter';
 import { ImageUploadService } from '@app/core/services/image-upload/image-upload.service';
+import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard-modules/article-setting/article-setting.component';
 
 @Component({
     selector: 'app-dashboard-post-editor',
     templateUrl: './dashboard-post-editor.component.html',
     styleUrls: ['./dashboard-post-editor.component.scss'],
-    imports: [FormsModule]
+    imports: [FormsModule, ArticleSettingComponent]
 })
 export class DashboardPostEditorComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);

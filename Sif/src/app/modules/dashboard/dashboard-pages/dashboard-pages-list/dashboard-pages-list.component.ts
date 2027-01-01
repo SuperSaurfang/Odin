@@ -7,12 +7,15 @@ import { Article, ArticleStatus, ChangeResponse } from '@app/core';
 import { RestPageService } from '@app/modules/dashboard/services';
 import { Subscription } from 'rxjs';
 import { DateFilter } from '@app/core/baseClass';
+import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
+import { StatusChangeMenuComponent } from '@app/modules/dashboard/shared-dashboard-modules/status-change-menu/status-change-menu.component';
 
 @Component({
     selector: 'app-dashboard-pages-list',
     templateUrl: './dashboard-pages-list.component.html',
     styleUrls: ['./dashboard-pages-list.component.scss'],
-    imports: [FontAwesomeModule, RouterLink]
+    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent]
 })
 export class DashboardPagesListComponent implements OnInit, OnChanges {
   private articleFilter = inject(ArticleFilterService);

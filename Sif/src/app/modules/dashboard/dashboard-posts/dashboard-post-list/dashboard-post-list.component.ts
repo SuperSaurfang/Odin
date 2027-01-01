@@ -8,12 +8,15 @@ import { Subscription } from 'rxjs';
 import { ListFilterEvent, FilterType } from '@app/modules/dashboard/shared-dashboard-modules/list-action-bar/list-action-bar.component';
 import { DateFilter } from '@app/core/baseClass';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { CheckboxComponent } from '@app/shared/checkbox/checkbox.component';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
+import { StatusChangeMenuComponent } from '@app/modules/dashboard/shared-dashboard-modules/status-change-menu/status-change-menu.component';
 
 @Component({
     selector: 'app-dashboard-post-list',
     templateUrl: './dashboard-post-list.component.html',
     styleUrls: ['./dashboard-post-list.component.scss'],
-    imports: [FontAwesomeModule, RouterLink]
+    imports: [FontAwesomeModule, RouterLink, CheckboxComponent, TooltipComponent, StatusChangeMenuComponent]
 })
 export class DashboardPostListComponent implements OnInit {
   private restService = inject(RestPostsService);

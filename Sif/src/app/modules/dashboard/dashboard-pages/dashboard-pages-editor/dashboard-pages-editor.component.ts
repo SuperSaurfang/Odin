@@ -11,13 +11,14 @@ import { UserService } from '@app/core/services';
 import { ArticleEditorService } from '@app/core';
 import { ImageUploadAdapter } from '@app/core/adapters/upload-adapter';
 import { ImageUploadService } from '@app/core/services/image-upload/image-upload.service';
+import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard-modules/article-setting/article-setting.component';
 
 
 @Component({
     selector: 'app-dashboard-pages-editor',
     templateUrl: './dashboard-pages-editor.component.html',
     styleUrls: ['./dashboard-pages-editor.component.scss'],
-    imports: [FormsModule]
+    imports: [FormsModule, ArticleSettingComponent]
 })
 export class DashboardPagesEditorComponent implements OnInit, OnDestroy {
   private activatedRoute = inject(ActivatedRoute);

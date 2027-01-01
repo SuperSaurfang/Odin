@@ -5,12 +5,14 @@ import { faCheck, faExclamationCircle, faExclamationTriangle, faCircleInfo, faSp
 import { Subscription } from 'rxjs';
 import { Status } from '@app/core';
 import { NotificationService } from '@app/modules/dashboard/services/notification/notification.service';
+import { TooltipComponent } from '@app/shared/tooltip/tooltip.component';
+import { DashboardNotificationLogComponent } from './dashboard-notification-log/dashboard-notification-log.component';
 
 @Component({
     selector: 'app-dashboard-notification',
     templateUrl: './dashboard-notification.component.html',
     styleUrls: ['./dashboard-notification.component.scss'],
-    imports: [FontAwesomeModule]
+    imports: [FontAwesomeModule, TooltipComponent, DashboardNotificationLogComponent]
 })
 export class DashboardNotificationComponent implements OnInit, OnDestroy {
   private notificationService = inject(NotificationService);
