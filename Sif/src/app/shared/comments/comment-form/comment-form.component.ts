@@ -21,8 +21,8 @@ export class CommentFormComponent implements OnInit {
 
   public readonly commentId = input<number | null>(null);
 
-  public isAuthenticated = false;
-  public user: User | null = null;
+  public isAuthenticated = this.userService.isAuthenticated;
+  public user = this.userService.user;
   public infoIcon = faInfo;
 
   public comment = new FormControl('', Validators.required)
@@ -32,15 +32,15 @@ export class CommentFormComponent implements OnInit {
   
 
   ngOnInit() {
-    this.userService.getUser().subscribe(user => {
-      if (user) {
-        this.isAuthenticated = true;
-        this.user = user;
-      } else {
-        this.isAuthenticated = false;
-        this.user = null;
-      }
-    });
+    // this.userService.getUser().subscribe(user => {
+    //   if (user) {
+    //     this.isAuthenticated = true;
+    //     this.user = user;
+    //   } else {
+    //     this.isAuthenticated = false;
+    //     this.user = null;
+    //   }
+    // });
   }
 
   public abortComment() {
@@ -65,7 +65,7 @@ export class CommentFormComponent implements OnInit {
       answerOfId: this.commentId() ?? undefined,
       commentText: this.comment.value ?? '',
       creationDate: new Date(Date.now()),
-      userId: this.isAuthenticated && this.user ? this.user.sub : 'guest',
+      userId: this.isAuthenticated() && this.user() ? this.user()!.sub : 'guest',
       replies: []
     };
     this.commentService.saveComment(comment);

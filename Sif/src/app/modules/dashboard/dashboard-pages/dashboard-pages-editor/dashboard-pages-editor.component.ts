@@ -45,11 +45,11 @@ export class DashboardPagesEditorComponent implements OnInit {
       if (params['title']) {
         this.articleEditor.setArticleByTitle(params['title']);
       } else {
-        this.userService.getUser().subscribe(user => {
-          if (user) {
-            this.articleEditor.createArticle(user);
-          }
-        });
+        // this.userService.getUser().subscribe(user => {
+        //   if (user) {
+        //     this.articleEditor.createArticle(user);
+        //   }
+        // });
       }
     });
   }

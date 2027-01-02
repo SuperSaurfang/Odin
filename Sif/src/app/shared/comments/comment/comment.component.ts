@@ -14,7 +14,6 @@ import { CommentFormComponent } from '@app/shared/comments/comment-form/comment-
 export class CommentComponent {
   private commentService = inject(CommentService);
 
-
   public readonly comment = input<Comment | undefined>(undefined);
 
   public readonly isAnswerTo = computed(() =>

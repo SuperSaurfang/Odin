@@ -1,13 +1,13 @@
 <form class="comment-form content-container">
   <app-hintbox class="mb-2">
-    @if (isAuthenticated) {
+    @if (isAuthenticated()) {
       <div>
         <span class="mr-1">Du bist angemeldet als:</span>
-        <span class="mr-1">{{user?.nickname}}</span>
+        <span class="mr-1">{{user()?.nickname}}</span>
         <a class="btn btn-link" (click)="logout()">Abmelden</a>
       </div>
     }
-    @if (!isAuthenticated) {
+    @if (!isAuthenticated()) {
       <div>
         Du schreibst deinen Beitrag als Gast. Bedenke, das dein Beitrag erst geprüft wird bevor du ihn lesen kannst.
         <a class="btn btn-link" (click)="login()">Anmelden</a>

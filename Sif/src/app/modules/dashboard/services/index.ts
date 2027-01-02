@@ -10,3 +10,4 @@ export * from './rest-tag/rest-tag.service';
 export * from './tag/tag.service';
 export * from './category/category.service';
 export * from './rest-category/rest-category.service';
+export * from './notification/notification.service';

@@ -43,11 +43,11 @@ export class DashboardPostEditorComponent implements OnInit {
       if (params['title']) {
         this.articleService.setArticleByTitle(params['title']);
       } else {
-        this.userService.getUser().subscribe(user => {
-          if (user) {
-            this.articleService.createArticle(user);
-          }
-        });
+        // this.userService.getUser().subscribe(user => {
+        //   if (user) {
+        //     this.articleService.createArticle(user);
+        //   }
+        // });
       }
     });
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { UserService } from '@app/core/services';
 import { ApplicationBarComponent } from '@app/shared/application-bar/application-bar.component';
 import { HeaderComponent } from './header/header.component';
@@ -11,20 +11,8 @@ import { FooterComponent } from './footer/footer.component';
     styleUrls: ['./public.component.scss'],
     imports: [ApplicationBarComponent, HeaderComponent, RouterOutlet, FooterComponent]
 })
-export class PublicComponent implements OnInit {
+export class PublicComponent {
   private userService = inject(UserService);
 
-  
-
-
-  
-
-  public isAuthenticated = false;
-
-  ngOnInit() {
-    this.userService.isAuthenticated().subscribe(isAuthenticated => {
-      this.isAuthenticated = isAuthenticated;
-    });
-  }
-
+  public isAuthenticated = this.userService.isAuthenticated;
 }

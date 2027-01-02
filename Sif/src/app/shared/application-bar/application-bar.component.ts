@@ -13,11 +13,6 @@ export class ApplicationBarComponent implements OnInit {
   private userService = inject(UserService);
   private route = inject(Router);
 
-  
-
-
-  
-
   public isAdmin = false;
   public showStartpageLink = false;
   public showAdminpageLink = false;

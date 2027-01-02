@@ -9,9 +9,6 @@ import { RestBase } from '@app/core/baseClass';
 export class RestCommentService extends RestBase {
   protected httpClient = inject(HttpClient);
 
-  
-
-
   constructor() {
     super('dashboard/comment');
   }

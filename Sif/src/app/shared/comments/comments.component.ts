@@ -1,5 +1,4 @@
-import { Component, OnChanges, SimpleChanges, computed, inject, input, signal } from '@angular/core';
-import { Comment } from '@app/core';
+import { Component, computed, effect, inject, input, } from '@angular/core';
 import { CommentService } from './services';
 import { CommentComponent } from './comment/comment.component';
 import { CommentFormComponent } from './comment-form/comment-form.component';
@@ -10,23 +9,20 @@ import { CommentFormComponent } from './comment-form/comment-form.component';
     styleUrls: ['./comments.component.scss'],
     imports: [CommentComponent, CommentFormComponent]
 })
-export class CommentsComponent implements OnChanges {
+export class CommentsComponent{
   private commentService = inject(CommentService);
-
 
   public readonly articleId = input<number | undefined>(undefined);
 
   public readonly isNotAnswer = computed(() => this.commentService.isAnswerTo()() === null);
-  public readonly comments = signal<Comment[]>([]);
-
   
+  public readonly comments = this.commentService.commentsResource.value.asReadonly();
 
-  
-
-  ngOnChanges(changes: SimpleChanges) {
-    const articleId = this.articleId();
-    if (articleId) {
-      this.comments.set(this.commentService.loadComments(articleId)());
-    }
+  constructor() {
+    effect(() => {
+      // Immer wenn sich der Input ändert, wird das Signal im Service aktualisiert
+      this.commentService.setArticleId(this.articleId() ?? null);
+    });
   }
 }
+

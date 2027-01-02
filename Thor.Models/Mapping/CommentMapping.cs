@@ -52,7 +52,7 @@ public static class CommentMapping
         var commentDb = new CommentDb 
         {
             Id = comment.CommentId,
-            UserId = comment.UserId ?? comment.User.UserId,
+            UserId = comment.UserId ?? comment.User!.UserId,
             CommentText = comment.CommentText,
             CreationDate = DateTime.UtcNow,
             ArticleId = comment.ArticleId,
@@ -95,7 +95,7 @@ public static class CommentMapping
     {
         var statusResponse = StatusResponse<CommentDto>.UpdateResponse();
         statusResponse.Change = comment is null ? Change.NoChange : Change.Change;
-        statusResponse.Model = comment.ToCommentDto();
+        statusResponse.Model = comment!.ToCommentDto();
         return statusResponse;
     }
 
@@ -103,7 +103,7 @@ public static class CommentMapping
     {
         var statusResponse = StatusResponse<CommentDto>.CreateResponse();
         statusResponse.Change = comment is null ? Change.NoChange : Change.Change;
-        statusResponse.Model = comment.ToCommentDto();
+        statusResponse.Model = comment!.ToCommentDto();
         return statusResponse;
     }
 
@@ -111,7 +111,7 @@ public static class CommentMapping
     {
         var statusResponse = StatusResponse<IEnumerable<CommentDto>>.DeleteResponse();
         statusResponse.Change = comment is null ? Change.NoChange : Change.Change;
-        statusResponse.Model = comment.ToCommentDtos();
+        statusResponse.Model = comment!.ToCommentDtos();
         return statusResponse;
     }
 }

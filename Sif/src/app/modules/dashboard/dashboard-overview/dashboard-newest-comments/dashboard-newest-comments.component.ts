@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DashboardItemComponent } from '@app/core/baseClass';
 import { RestCommentService } from '@app/modules/dashboard/services';
 import { ChangeResponse, Comment, CommentStatus, Status } from '@app/core/models';
@@ -20,13 +20,8 @@ import { CommentStatusPipe } from '@app/core/pipes/comment-status/comment-status
 export class DashboardNewestCommentsComponent extends DashboardItemComponent implements OnInit {
   private commentService = inject(RestCommentService);
   private notificationService = inject(NotificationService);
-
-
-  public comments: Comment[] = [];
-  public statusmenuopen = -1;
-
-  
-  
+  public comments = signal<Comment[]>([]);
+  public statusmenuopen = signal<number>(-1);
 
   ngOnInit() {
     this.commentService.getCommentList().pipe(
@@ -41,26 +36,26 @@ export class DashboardNewestCommentsComponent extends DashboardItemComponent imp
       }),
       take(5)
     ).subscribe(comments => {
-      this.comments = comments;
+      this.comments.set(comments);
     })
   }
 
   openMenu(index: number) {
-    if(this.statusmenuopen === index) {
+    if(this.statusmenuopen() === index) {
       this.onClose();
       return;
     }
-    this.statusmenuopen = index;
+    this.statusmenuopen.set(index);
   }
 
   onClose(): void {
-    this.statusmenuopen = -1;
+    this.statusmenuopen.set(-1);
   }
 
   updateStatus(index: number, status: CommentStatus): void {
-    this.comments[index].status = status;
+    this.comments()[index].status = status;
     this.onClose();
-    this.commentService.putComment(this.comments[index]).subscribe(response => {
+    this.commentService.putComment(this.comments()[index]).subscribe(response => {
       switch (response.change) {
         case ChangeResponse.Change:
           this.pushNotification('Der Status wurde aktualisiert.', Status.Ok);

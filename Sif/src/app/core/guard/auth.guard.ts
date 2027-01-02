@@ -1,29 +1,22 @@
-import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
+import { Router, CanActivateFn } from '@angular/router';
 import { UserService } from '@app/core/services';
-import { Injectable, inject } from '@angular/core';
+import { inject } from '@angular/core';
 
-@Injectable()
-export class AuthGuard  {
-  private router = inject(Router);
-  private userService = inject(UserService);
+export const authGuard: CanActivateFn = (route, state) => {
+  const router = inject(Router);
+  const userService = inject(UserService);
 
-  
+  const hasPermission = userService.hasUserPermission(route.data['roles']);
 
-
-  constructor() {}
-
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    const hasPermission = this.userService.hasUserPermission(route.data.roles);
-    if (hasPermission) {
-      return true;
-    } else {
-      this.userService.isAuthenticated().subscribe(isAuthenticated => {
-        if (!isAuthenticated) {
-          this.userService.loginWithRedirect();
-        }
-      });
-      this.router.navigate(['/blog']);
-      return false;
-    }
+  if (hasPermission) {
+    return true;
   }
-}
+
+  if(!userService.isAuthenticated()) { 
+    userService.loginWithRedirect();
+    return false;
+  }
+
+  // In modernem Angular gibt man statt router.navigate() oft direkt eine UrlTree zurück:
+  return router.createUrlTree(['/blog']);
+};

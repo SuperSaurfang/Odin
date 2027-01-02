@@ -1,29 +1,48 @@
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthService, User } from '@auth0/auth0-angular';
 import { ACCESS_TOKEN_KEY } from '@app/core/const';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable()
 export class UserService {
   private authService = inject(AuthService);
-  private helper = inject(JwtHelperService);
+  private jwtHelper = inject(JwtHelperService);
 
-  
+  public readonly user = toSignal(this.authService.user$, { initialValue: null });
+  public readonly isAuthenticated = toSignal(this.authService.isAuthenticated$, { initialValue: false });
+  public readonly isLoading = toSignal(this.authService.isLoading$, {initialValue: true});
 
+  private readonly accessToken = signal<string | null>(localStorage.getItem(ACCESS_TOKEN_KEY));
+
+  public readonly permissions = computed<string[]>(() => {
+    const token = this.accessToken();
+    if (!token) return [];
+    const decoded = this.jwtHelper.decodeToken(token);
+    return Array.isArray(decoded?.['permissions']) ? decoded['permissions'] : [];
+  });
 
   constructor() {
-    this.authService.isAuthenticated$.subscribe(isAuthenticated => {
-      if (isAuthenticated) {
-        this.authService.getAccessTokenSilently().subscribe(token => {
-          if (token) {
-            localStorage.setItem(ACCESS_TOKEN_KEY, token);
-          }
+    this.authService.isAuthenticated$.subscribe(isAuth => {
+      if (isAuth) {
+        this.authService.getAccessTokenSilently().subscribe({
+          next: token => {
+            if (token) {
+              localStorage.setItem(ACCESS_TOKEN_KEY, token);
+              this.accessToken.set(token);
+            }
+          },
+          error: () => this.clearToken(),
         });
       } else {
-            localStorage.removeItem(ACCESS_TOKEN_KEY);
-          }
+        this.clearToken();
+      }
     });
+  }
+
+  private clearToken(): void {
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    this.accessToken.set(null);
   }
 
   public loginWithRedirect() {
@@ -31,42 +50,17 @@ export class UserService {
   }
 
   public logout() {
+    this.clearToken();
     this.authService.logout();
   }
 
-  public getUser(): Observable<User | null | undefined> {
-    return this.authService.user$;
-  }
-
-  public isAuthenticated() {
-    return this.authService.isAuthenticated$;
-  }
-
-  public isLoading() {
-    return this.authService.isLoading$;
-  }
-
   public hasUserPermission(permission: string | string[]): boolean {
-    const decodedToken = this.helper.decodeToken();
-    // if the helper does not return a token abort check and return false
-    if (!decodedToken) {
-      return false;
-    }
+    const userPerms = this.permissions();
+    if (!userPerms.length) return false;
 
-    const permissions: string[] = decodedToken['permissions'];
-
-    // check if the parameter is an array
     if (Array.isArray(permission)) {
-      let isInclude = false;
-      for (let index = 0; index < permissions.length; index++) {
-        isInclude = permission.includes(permissions[index]);
-        if (isInclude) {
-          break;
-        }
-      }
-      return isInclude;
-    } else {
-      return permissions.includes(permission);
+      return permission.some(p => userPerms.includes(p));
     }
+    return userPerms.includes(permission);
   }
 }

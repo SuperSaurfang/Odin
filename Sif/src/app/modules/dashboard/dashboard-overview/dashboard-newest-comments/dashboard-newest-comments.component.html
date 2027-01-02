@@ -1,10 +1,10 @@
 <div class="content-container">
   <h3>Neuste Kommentare</h3>
   <div>
-    @for (comment of comments; track comment; let i = $index) {
+    @for (comment of comments(); track comment.commentId; let i = $index) {
       <div class="comment-container">
         <div class="commen-article-info">
-          <span>Neuer Kommentar zu {{comment.article?.title ?? ''}}</span>
+          <span>Neuer Kommentar zu {{ comment.article?.title ?? '' }}</span>
         </div>
         <div class="comment-info-container">
           @if (comment.userId === 'guest') {
@@ -18,41 +18,44 @@
           }
           @if (comment.userId !== 'guest') {
             <div class="comment-user">
-              <img class="user-profile-picture-small" [src]="comment.user?.picture">
-              <span class="ml-1">{{comment.user?.nickname ?? 'Gast'}}</span>
+              <img class="user-profile-picture-small" [src]="comment.user?.picture" />
+              <span class="ml-1">{{ comment.user?.nickname ?? 'Gast' }}</span>
             </div>
           }
           <div class="comment-date">
             <fa-icon [icon]="['fas', 'calendar-day']"></fa-icon>
-            <span class="ml-1">{{comment.creationDate | date : 'dd.MM.YYYY'}}</span>
+            <span class="ml-1">{{ comment.creationDate | date: 'dd.MM.yyyy' }}</span>
           </div>
         </div>
         <div class="comment-text">
-          {{comment.commentText}}
+          {{ comment.commentText }}
         </div>
         <div class="action-bar">
           @if (comment.answerOf) {
-            <span>Antwort auf Kommentar von {{comment.answerOf}}</span>
+            <span>Antwort auf Kommentar von {{ comment.answerOf }}</span>
           }
           <div class="actions">
             <div #tooltipTrigger class="pos-relative">
-              <button class="btn btn-icon " (click)="openMenu(i)">
+              <button class="btn btn-icon" (click)="openMenu(i)">
                 @if (comment.status !== 'trash') {
-<fa-icon [icon]="['fas', 'circle']" [class]="{
-              'danger-text': comment.status === 'spam',
-              'warn-text': comment.status === 'new',
-              'ok-text': comment.status === 'released'
-            }"></fa-icon>
+                  <fa-icon
+                    [icon]="['fas', 'circle']"
+                    [class]="{
+                      'danger-text': comment.status === 'spam',
+                      'warn-text': comment.status === 'new',
+                      'ok-text': comment.status === 'released',
+                    }"
+                  ></fa-icon>
                 }
               </button>
               @if (comment.status === 'trash') {
                 <fa-icon class="danger-text" [icon]="['fas', 'trash']"></fa-icon>
               }
               <app-tooltip [triggerElement]="tooltipTrigger" position="left">
-                {{comment.status | commentstatus}}
+                {{ comment.status | commentstatus }}
               </app-tooltip>
             </div>
-            <app-menu [isOpen]="statusmenuopen === i" menuTitle="Status ändern" (close)="onClose()">
+            <app-menu [isOpen]="statusmenuopen() === i" menuTitle="Status ändern" (close)="onClose()">
               <div appMenuContent class="control-group vertical-group">
                 <button class="btn btn-light text-left" (click)="updateStatus(i, 'spam')">
                   <fa-icon class="danger-text" [icon]="['fas', 'circle']"></fa-icon>
