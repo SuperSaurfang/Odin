@@ -2,11 +2,9 @@
 
 <div class="grid-container">
   <gridster class="gridster" [options]="config">
-    @for (item of items(); track item) {
+    @for (item of items(); track $index) {
       <gridster-item [item]="item">
-        <div class="gridster-item-content">
-          <ng-template *dashboardItem="item.component"></ng-template>
-        </div>
+        <ng-template [dashboardItem]="item.component"></ng-template>
       </gridster-item>
     }
   </gridster>

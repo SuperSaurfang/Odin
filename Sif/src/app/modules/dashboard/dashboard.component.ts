@@ -3,7 +3,8 @@ import { ApplicationBarComponent } from '@app/shared/application-bar/application
 import { DashboardNavbarComponent } from './dashboard-navbar/dashboard-navbar.component';
 import { DashboardNotificationComponent } from './dashboard-notification/dashboard-notification.component';
 import { RouterOutlet } from '@angular/router';
-import { RestPostsService, NotificationService, RestCommentService } from './services';
+import { RestPostsService, NotificationService, RestCommentService, ArticleFilterService, TagService, CategoryService, RestTagService, RestCategoryService } from './services';
+import { ImageUploadService } from '@app/core/services';
 
 @Component({
     selector: 'app-dashboard',
@@ -13,7 +14,13 @@ import { RestPostsService, NotificationService, RestCommentService } from './ser
     providers: [
       NotificationService,
       RestPostsService,
-      RestCommentService
+      RestCommentService,
+      ArticleFilterService,
+      TagService,
+      RestTagService,
+      CategoryService,
+      RestCategoryService,
+      ImageUploadService,
     ]
 })
 export class DashboardComponent implements OnInit {

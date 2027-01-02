@@ -11,12 +11,16 @@ import { ArticleEditorService } from '@app/core/baseClass';
 import { ImageUploadAdapter } from '@app/core/adapters/upload-adapter';
 import { ImageUploadService } from '@app/core/services/image-upload/image-upload.service';
 import { ArticleSettingComponent } from '@app/modules/dashboard/shared-dashboard-modules/article-setting/article-setting.component';
+import { PostEditorService } from '@app/modules/dashboard/services';
 
 @Component({
     selector: 'app-dashboard-post-editor',
     templateUrl: './dashboard-post-editor.component.html',
     styleUrls: ['./dashboard-post-editor.component.scss'],
-    imports: [FormsModule, ArticleSettingComponent, CKEditorModule]
+    imports: [FormsModule, ArticleSettingComponent, CKEditorModule],
+    providers: [
+      { provide: ArticleEditorService, useClass: PostEditorService }
+    ]
 })
 export class DashboardPostEditorComponent implements OnInit {
   private route = inject(ActivatedRoute);

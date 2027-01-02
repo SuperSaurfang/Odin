@@ -1,25 +1,16 @@
-import { Directive, effect, input, Type, ViewContainerRef, inject } from '@angular/core';
+import { Directive, effect, input, Type, ViewContainerRef, inject, signal } from '@angular/core';
 import { DashboardItemComponent } from '@app/core/baseClass';
 
 @Directive({ selector: '[dashboardItem]' })
 export class DashboardItemDirective {
   private viewContainerRef = inject(ViewContainerRef);
-
-  private isViewCreated = false;
-
-  public readonly dashboardItem = input<Type<DashboardItemComponent> | undefined>(undefined);
+  public readonly dashboardItem = input.required<Type<DashboardItemComponent>>();
 
   constructor() {
     effect(() => {
       const component = this.dashboardItem();
-      if (!component) {
-        return;
-      }
-
-      if (!this.isViewCreated) {
-        this.viewContainerRef.createComponent(component);
-        this.isViewCreated = true;
-      }
+      this.viewContainerRef.clear();
+      this.viewContainerRef.createComponent(component);
     });
   }
 }

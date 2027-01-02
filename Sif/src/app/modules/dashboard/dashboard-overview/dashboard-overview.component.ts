@@ -15,18 +15,18 @@ import { DashboardItemDirective } from '@app/core/directive/dashboard-item.direc
 export class DashboardOverviewComponent {
   public readonly config: GridsterConfig = {
     displayGrid: 'none',
-    initCallback: (gridster) => this.init(gridster),
-    maxCols: 5,
     minCols: 2,
     margin: 8,
-    itemChangeCallback: (item, itemComponent) => this.itemChanged(item, itemComponent),
+    pushItems: true,
+    pushResizeItems: true,    
+    swap: true,
+    swapWhileDragging: true,
     draggable: {
       enabled: true
     },
     resizable: {
       enabled: true
-    },
-    swapWhileDragging: true
+    }
   };
 
   public readonly items = signal<GridsterItemWithComponent[]>([
@@ -35,6 +35,7 @@ export class DashboardOverviewComponent {
         rows: 3, 
         y: 0, 
         x: 0,
+
         component: DashboardQuickCreateComponent,
       },
       {
@@ -52,16 +53,4 @@ export class DashboardOverviewComponent {
         component: DashboardNoticesComponent
       },
   ]);
-
-  private init(gridster: Gridster): void {
-    console.log(gridster);
-  }
-
-  private itemChanged(item: GridsterItemConfig, itemComponent: GridsterItem): void {
-    console.log('item:');
-    console.log(item);
-    console.log('itemComponent:');
-    console.log(itemComponent);
-  }
-
 }
